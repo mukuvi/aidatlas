@@ -59,5 +59,6 @@ AI tools helped me draft code, tests, and documentation, and I reviewed and test
 
 - File: public/aidatlas-demo.mp4
 - Length: 2:39
-- URL: https://aidatlas-seven.vercel.app/aidatlas-demo.mp4
-- Note: if Devpost requires a YouTube or Vimeo URL, upload the same file there and replace the form link.
+- Local hosted URL: https://aidatlas-seven.vercel.app/aidatlas-demo.mp4
+- YouTube (unlisted): https://youtu.be/Fy2gcDSFJxk
+- Devpost video field uses the YouTube link.

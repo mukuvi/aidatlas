@@ -8,7 +8,8 @@ Add up to four college and major offers, adjust outside scholarships, and see
 real loan plans from the **GradBuddy Plan API** next to each other.
 
 - **Live demo:** https://aidatlas-seven.vercel.app
-- **Demo video (2:39):** https://aidatlas-seven.vercel.app/aidatlas-demo.mp4
+- **Demo video (2:39):** https://youtu.be/Fy2gcDSFJxk
+- **Devpost page:** https://devpost.com/software/aidatlas-ojpwbt
 - **Repository:** https://github.com/mukuvi/cosmo-hacks-2026
 - **Event:** Cosmo Hacks 2026, Tech for Student and Community Life
 - **Division:** College+
@@ -244,7 +245,8 @@ scripts/smoke.mjs      Live deployment smoke test
 
 ## Cosmo Hacks 2026 submission links
 
-- Devpost: https://cosmohacks.devpost.com/
+- Devpost project: https://devpost.com/software/aidatlas-ojpwbt
+- Devpost hackathon: https://cosmohacks.devpost.com/
 - Event site: https://cosmohacks.com/
 - Judging rubric: https://cosmohacks.com/judging.html
 - Builder guide: https://cosmohacks.com/builder-guide.html

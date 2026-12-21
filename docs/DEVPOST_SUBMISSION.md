@@ -1,6 +1,9 @@
 # Devpost submission copy
 
-Use this as the source of truth for the Devpost form.
+Status: submitted as a draft-complete entry on December 21, 2026.
+Public project page: https://devpost.com/software/aidatlas-ojpwbt
+
+Use this as the source of truth for edits to the submitted project.
 
 ## Project name
 
@@ -21,7 +24,9 @@ James Ngandu (@mukuvi), solo. One team member, same division.
 ## "Try it out" links
 
 - Live demo: https://aidatlas-seven.vercel.app
-- Demo video (2:39): https://aidatlas-seven.vercel.app/aidatlas-demo.mp4
+- Demo video, YouTube unlisted: https://youtu.be/Fy2gcDSFJxk
+- Demo video, direct MP4: https://aidatlas-seven.vercel.app/aidatlas-demo.mp4
+- Public Devpost page: https://devpost.com/software/aidatlas-ojpwbt
 - GitHub repository: https://github.com/mukuvi/cosmo-hacks-2026
 - GradBuddy API docs: https://uat.gradbuddy.io/developers
 
