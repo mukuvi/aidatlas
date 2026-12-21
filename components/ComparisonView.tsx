@@ -92,6 +92,19 @@ export function ComparisonView({
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
     >
       <section className="compare-top">
+        <video
+          className="compare-top-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/backgrounds/earth-horizon-poster.jpg"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src="/backgrounds/earth-horizon.mp4" type="video/mp4" />
+        </video>
         <div className="compare-heading">
           <h1>
             {scenario.offers.length === 1

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Live smoke test for a deployed AidAtlas instance.
-// Usage: npm run smoke -- https://aidatlas-seven.vercel.app
+// Usage: npm run smoke -- https://getaidatlas.vercel.app
 
 const baseUrl = (
   process.argv[2] ||

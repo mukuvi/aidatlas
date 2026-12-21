@@ -4,7 +4,7 @@
 
 AidAtlas helps students and families compare college aid offers by showing the real loan outcome of each choice. Instead of comparing sticker prices in a spreadsheet, you can see what you will actually borrow, pay each month, repay over time, and owe after graduation, side by side.
 
-[Live demo](https://getaidatlas.vercel.app) · [Demo video](https://youtu.be/Ph6TiVXtl2M) · [Devpost](https://devpost.com/software/aidatlas-ojpwbt) · [Repository](https://github.com/mukuvi/cosmo-hacks-2026)
+[Live demo](https://getaidatlas.vercel.app) · [Demo video](https://youtu.be/Ph6TiVXtl2M) · [Devpost](https://devpost.com/software/aidatlas-ojpwbt) · [Repository](https://github.com/mukuvi/aidatlas)
 
 ![AidAtlas home page](public/screenshots/thumbnail.png)
 
@@ -56,61 +56,4 @@ GradBuddy docs: https://uat.gradbuddy.io/developers
 | --- | --- |
 | ![AidAtlas offer editor with an outside scholarship](public/screenshots/editor.png) | ![AidAtlas mobile landing page](public/screenshots/mobile-landing.png) |
 
-## Design
-
-AidAtlas uses the colors from its logo: deep navy, electric blue, sky blue, sparkling white, and orange accents used sparingly. Pages combine white and light blue-grey sections, Inter typography, clean editorial cards, subtle shadows, and a deep navy footer. Animated brand backdrops appear on the landing page, How it works, Privacy, and footer, with deep navy overlays for readable text. The landing headline reveals word by word, scrolling is smooth, and motion respects reduced-motion settings.
-
-## Tech stack
-
-- **Framework:** Next.js 16 App Router, React 19, TypeScript
-- **Validation:** Zod
-- **API routes:** `/api/plan`, `/api/colleges`, `/api/colleges/[unitId]/majors`, `/api/health`
-- **Motion:** Framer Motion reveals and transitions, Lenis smooth scrolling
-- **PDF reports:** jsPDF with embedded Poppins fonts
-- **Fonts:** Inter for the site, Poppins for PDF reports
-- **Testing:** 48 Vitest tests and 8 Playwright browser tests
-- **Deployment:** Vercel with GitHub Actions
-
-There is no database, no sign-up, and no runtime AI model. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full data flow and design decisions.
-
-## Run locally
-
-Requires Node.js 20.9 or newer.
-
-```bash
-git clone https://github.com/mukuvi/cosmo-hacks-2026.git
-cd cosmo-hacks-2026
-npm install
-npm run dev
-```
-
-Open http://localhost:3000.
-
-The app uses `https://plan.gradbuddy.io` by default. No `.env` file is needed. To point at another GradBuddy environment:
-
-```bash
-GRADBUDDY_API_URL=https://plan.gradbuddy.io
-```
-
-## Scripts
-
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the local development server |
-| `npm run build` | Build the production app |
-| `npm run start` | Run the production build |
-| `npm run typecheck` | Run TypeScript checks |
-| `npm test` | Run unit, API, and component tests |
-| `npm run test:e2e` | Run Playwright tests against a production build |
-| `npm run smoke -- <url>` | Run live checks against a deployed instance |
-| `npm run check` | Typecheck, test, and build |
-
-## Privacy and limits
-
-- AidAtlas has no server database. Your profile and plans stay in browser memory and `localStorage`.
-- Requests go to GradBuddy only to build a plan. GradBuddy provides the cost, aid, salary, and loan estimates.
-- Share links include the profile numbers needed to reopen a comparison, so only share them with people you trust.
-- Estimates are for planning only and are not official financial aid offers. Confirm all costs, grants, scholarships, and loan terms with each college's financial aid office.
-- Rate limiting runs in memory per server instance as a safety guard.
-
-MIT licensed. GradBuddy API docs: https://uat.gradbuddy.io/developers
+MIT licensed.

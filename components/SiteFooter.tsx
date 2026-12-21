@@ -45,7 +45,7 @@ export function SiteFooter() {
             GradBuddy Plan API
           </a>
           <a
-            href="https://github.com/mukuvi/cosmo-hacks-2026"
+            href="https://github.com/mukuvi/aidatlas"
             target="_blank"
             rel="noreferrer"
           >

@@ -29,7 +29,7 @@ James Ngandu (@mukuvi), solo. One team member, same division.
 - Live demo: https://getaidatlas.vercel.app
 - Demo video, YouTube unlisted: https://youtu.be/Ph6TiVXtl2M
 - Demo video, direct MP4: https://getaidatlas.vercel.app/aidatlas-demo.mp4
-- GitHub repository: https://github.com/mukuvi/cosmo-hacks-2026
+- GitHub repository: https://github.com/mukuvi/aidatlas
 - GradBuddy API docs: https://uat.gradbuddy.io/developers
 - Public Devpost page: https://devpost.com/software/aidatlas-ojpwbt
 
@@ -57,7 +57,7 @@ Up to 25 tags, each 64 characters or fewer:
 
 **Live demo:** https://getaidatlas.vercel.app
 **Demo video:** https://youtu.be/Ph6TiVXtl2M
-**Code:** https://github.com/mukuvi/cosmo-hacks-2026
+**Code:** https://github.com/mukuvi/aidatlas
 
 ## Inspiration
 

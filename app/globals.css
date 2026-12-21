@@ -8108,3 +8108,306 @@ html {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Manrope headings, full-screen page heroes, aligned compare cards
+   ========================================================================== */
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/manrope-latin.woff2") format("woff2");
+}
+
+:root {
+  --font-display: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+.brand-word,
+.home-title {
+  font-family: var(--font-display) !important;
+}
+
+.site-header {
+  border-bottom: 0;
+  box-shadow: 0 6px 22px -20px rgba(0, 21, 72, 0.28);
+}
+
+/* Secondary landing action: clear orange outline, no fill */
+
+.home-hero .btn-secondary {
+  background: transparent !important;
+  border: 1px solid var(--orange) !important;
+  color: var(--orange) !important;
+  box-shadow: none;
+}
+
+.home-hero .btn-secondary:hover {
+  background: rgba(253, 128, 2, 0.1) !important;
+  border-color: var(--orange) !important;
+}
+
+/* Full-height How it works and Privacy heroes */
+
+.subpage-hero-orbit,
+.subpage-hero-arcs {
+  min-height: calc(100vh - 71px);
+  min-height: calc(100svh - 71px);
+  display: flex;
+  align-items: center;
+  padding: 76px 24px;
+}
+
+.subpage-hero-orbit .subpage-hero-inner,
+.subpage-hero-arcs .subpage-hero-inner {
+  width: 100%;
+}
+
+.subpage-hero-orbit .subpage-title,
+.subpage-hero-arcs .subpage-title {
+  font-size: clamp(40px, 5.4vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.subpage-hero-orbit .subpage-lede,
+.subpage-hero-arcs .subpage-lede {
+  max-width: 70ch;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.65;
+}
+
+/* Compare page hero band */
+
+.compare-top {
+  position: relative;
+  overflow: hidden;
+  padding: 34px 36px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  background: var(--navy);
+  align-items: center;
+}
+
+.compare-top-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.compare-top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(0, 21, 72, 0.95) 0%, rgba(0, 21, 72, 0.84) 52%, rgba(0, 21, 72, 0.58) 100%);
+}
+
+.compare-heading,
+.compare-actions {
+  position: relative;
+  z-index: 2;
+}
+
+.compare-heading h1 {
+  color: #ffffff;
+  font-family: var(--font-display) !important;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.06;
+  margin-bottom: 10px;
+}
+
+.compare-sub {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 15px;
+  max-width: 58ch;
+}
+
+.compare-actions .btn-secondary {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  box-shadow: none;
+}
+
+.compare-actions .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.compare-actions .btn-primary {
+  background: var(--orange) !important;
+  color: var(--navy) !important;
+}
+
+/* Align the three offer cards column by column */
+
+.offer-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.offer-grid-motion {
+  display: flex;
+  height: auto;
+  min-width: 0;
+}
+
+.offer-grid-motion > .offer-card {
+  width: 100%;
+  height: 100%;
+}
+
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  min-width: 0;
+}
+
+.offer-badges {
+  min-height: 32px;
+  align-content: flex-start;
+  margin-bottom: 0;
+}
+
+.offer-card-head h3 {
+  min-height: 2.3em;
+  font-size: 24px;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.offer-location {
+  margin-bottom: 9px;
+}
+
+.offer-main {
+  min-height: 112px;
+  justify-content: center;
+  padding: 2px 0;
+}
+
+.offer-main strong {
+  font-size: 38px;
+}
+
+.offer-main-warning strong {
+  font-size: 32px;
+}
+
+.offer-metrics {
+  min-height: 86px;
+  align-content: start;
+}
+
+.offer-lead {
+  flex: 1 1 auto;
+  min-height: 58px;
+  font-size: 13.2px;
+  line-height: 1.55;
+}
+
+.offer-link-button {
+  margin-top: 0;
+}
+
+.offer-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  margin-top: 0;
+}
+
+.offer-card-actions .btn {
+  width: 100%;
+  justify-content: center;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.secondary-actions {
+  grid-template-columns: 1fr 1fr;
+}
+
+.privacy-list-card li {
+  border-bottom: 0;
+}
+
+@media (max-width: 1000px) {
+  .offer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .subpage-hero-orbit,
+  .subpage-hero-arcs {
+    min-height: calc(100vh - 61px);
+    min-height: calc(100svh - 61px);
+    padding: 64px 24px;
+  }
+}
+
+@media (max-width: 680px) {
+  .subpage-hero-orbit,
+  .subpage-hero-arcs {
+    padding: 52px 18px;
+  }
+
+  .compare-top {
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+
+  .compare-heading h1 {
+    font-size: clamp(30px, 8.5vw, 38px);
+  }
+
+  .compare-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .offer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offer-card-head h3 {
+    min-height: 0;
+  }
+
+  .offer-badges {
+    min-height: 0;
+  }
+
+  .offer-main {
+    min-height: 0;
+  }
+
+  .offer-metrics {
+    min-height: 0;
+  }
+
+  .offer-lead {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compare-top-video {
+    display: none;
+  }
+}

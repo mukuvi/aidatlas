@@ -12,7 +12,7 @@ export const GRADBUDDY_BASE_URL =
   process.env.GRADBUDDY_API_URL?.replace(/\/$/, "") || "https://plan.gradbuddy.io";
 
 const USER_AGENT =
-  "AidAtlas/1.0 (Cosmo Hacks 2026; https://github.com/mukuvi/cosmo-hacks-2026)";
+  "AidAtlas/1.0 (Cosmo Hacks 2026; https://github.com/mukuvi/aidatlas)";
 
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 25_000;

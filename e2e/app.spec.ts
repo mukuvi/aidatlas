@@ -434,7 +434,7 @@ test("multipage navigation, production copy, and SEO routes work", async ({
 test("mobile layout and navigation have no horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await mockApis(page);
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "networkidle" });
   await expect(
     page.getByRole("heading", { name: /the college offer is real/i }),
   ).toBeVisible();

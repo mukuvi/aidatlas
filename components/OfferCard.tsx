@@ -51,21 +51,19 @@ function CardHeader({
   const allBadges = badges ?? [];
   return (
     <header className="offer-card-head">
-      {allBadges.length > 0 || kind === "no-plan" || kind === "no-loans" ? (
-        <div className="offer-badges">
-          {allBadges.map((badge) => (
-            <span className={`badge badge-${badge.id}`} key={badge.id}>
-              {badge.label}
-            </span>
-          ))}
-          {kind === "no-plan" ? (
-            <span className="badge badge-warning">Needs attention</span>
-          ) : null}
-          {kind === "no-loans" ? (
-            <span className="badge badge-success">No loans needed</span>
-          ) : null}
-        </div>
-      ) : null}
+      <div className="offer-badges">
+        {allBadges.map((badge) => (
+          <span className={`badge badge-${badge.id}`} key={badge.id}>
+            {badge.label}
+          </span>
+        ))}
+        {kind === "no-plan" ? (
+          <span className="badge badge-warning">Needs attention</span>
+        ) : null}
+        {kind === "no-loans" ? (
+          <span className="badge badge-success">No loans needed</span>
+        ) : null}
+      </div>
       <h3>{offer.college.name}</h3>
       <p className="offer-location">
         {locationLine(offer)}
@@ -172,20 +170,6 @@ export function OfferCard({
       <CardHeader offer={offer} badges={badges} kind={metrics.kind} />
 
       {noPlan ? (
-        <div className="plan-banner plan-banner-warning">
-          <strong>{plan.explanation.title}</strong>
-          <p>{plan.explanation.lead}</p>
-        </div>
-      ) : null}
-
-      {noLoans ? (
-        <div className="plan-banner plan-banner-success">
-          <strong>{plan.explanation.title}</strong>
-          <p>{plan.explanation.lead}</p>
-        </div>
-      ) : null}
-
-      {noPlan ? (
         <div className="offer-main offer-main-warning">
           <span>Monthly budget gap</span>
           <strong>
@@ -285,13 +269,13 @@ export function OfferCard({
         )}
       </dl>
 
-      {noPlan ? (
-        <p className="offer-lead">
-          {plan.explanation.reason ?? plan.explanation.lead}
-        </p>
-      ) : !noLoans ? (
-        <p className="offer-lead">{plan.explanation.lead}</p>
-      ) : null}
+      <p className="offer-lead">
+        {noPlan
+          ? `${plan.explanation.title}. ${plan.explanation.reason ?? plan.explanation.lead}`
+          : noLoans
+            ? `${plan.explanation.title}. ${plan.explanation.lead}`
+            : plan.explanation.lead}
+      </p>
 
       <a
         className="btn btn-primary btn-block offer-link-button"
