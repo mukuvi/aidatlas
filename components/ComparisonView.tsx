@@ -226,7 +226,10 @@ export function ComparisonView({
           </p>
         </div>
         <div
-          className={`offer-grid ${
+          className={`offer-grid offer-grid-${Math.min(
+            scenario.offers.length,
+            4,
+          )} ${
             scenario.offers.length === 1 ? "offer-grid-single" : ""
           }`}
         >

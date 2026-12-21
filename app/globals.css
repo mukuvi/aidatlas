@@ -8657,3 +8657,52 @@ h4,
 .offer-card-no-plan .offer-lead {
   color: var(--muted);
 }
+
+/* Offer grid adapts cleanly to one, two, three, or four offers */
+
+.offer-grid-1,
+.offer-grid-single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 640px;
+}
+
+.offer-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 860px;
+}
+
+.offer-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: none;
+}
+
+.offer-grid-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: none;
+}
+
+@media (max-width: 1000px) {
+  .offer-grid-1,
+  .offer-grid-single,
+  .offer-grid-2,
+  .offer-grid-3,
+  .offer-grid-4 {
+    max-width: none;
+  }
+
+  .offer-grid-3,
+  .offer-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .offer-grid-1,
+  .offer-grid-single,
+  .offer-grid-2,
+  .offer-grid-3,
+  .offer-grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+  }
+}
