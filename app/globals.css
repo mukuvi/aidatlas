@@ -7397,3 +7397,448 @@ a {
   position: relative;
   z-index: 1;
 }
+
+/* ==========================================================================
+   Animated GIF backdrops, smooth reveal headline, and ultra clean cards
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 78px;
+}
+
+.home-hero {
+  background: var(--navy);
+}
+
+.home-hero-bg {
+  object-position: center 48%;
+}
+
+.home-hero-scrim {
+  background:
+    linear-gradient(90deg, rgba(0, 21, 72, 0.96) 0%, rgba(0, 21, 72, 0.9) 34%, rgba(0, 21, 72, 0.58) 58%, rgba(0, 21, 72, 0.16) 84%, rgba(0, 21, 72, 0.08) 100%),
+    linear-gradient(180deg, rgba(0, 21, 72, 0.3) 0%, rgba(0, 21, 72, 0.04) 45%, rgba(0, 21, 72, 0.42) 100%);
+}
+
+/* Non-typing headline reveal */
+
+.home-title .headline-line {
+  display: block;
+  overflow: hidden;
+}
+
+.headline-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.headline-word-mask + .headline-word-mask {
+  margin-left: 0.22em;
+}
+
+.headline-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.home-title-accent .headline-word {
+  color: var(--orange);
+}
+
+/* Subpage hero backgrounds */
+
+.subpage-hero-orbit,
+.subpage-hero-arcs {
+  position: relative;
+  overflow: hidden;
+  padding: 86px 24px 68px;
+  background: var(--navy);
+  border-bottom: 0;
+}
+
+.subpage-hero-orbit::before,
+.subpage-hero-arcs::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.subpage-hero-orbit::before {
+  background-image: url("/backgrounds/global-orbit.gif");
+}
+
+.subpage-hero-arcs::before {
+  background-image: url("/backgrounds/horizon-arcs.gif");
+}
+
+.subpage-hero-orbit::after,
+.subpage-hero-arcs::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(0, 21, 72, 0.72) 0%, rgba(0, 21, 72, 0.76) 52%, rgba(0, 21, 72, 0.94) 100%);
+}
+
+.subpage-hero-orbit .subpage-hero-inner,
+.subpage-hero-arcs .subpage-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.subpage-hero-orbit .subpage-title,
+.subpage-hero-arcs .subpage-title {
+  color: #ffffff;
+}
+
+.subpage-hero-orbit .subpage-lede,
+.subpage-hero-arcs .subpage-lede {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.subpage-hero-orbit .text-gradient,
+.subpage-hero-arcs .text-gradient {
+  color: var(--orange);
+}
+
+/* Workflow and CTA panels use the remaining brand artwork */
+
+.workflow-panel {
+  background:
+    linear-gradient(90deg, rgba(0, 21, 72, 0.97) 0%, rgba(0, 21, 72, 0.92) 48%, rgba(0, 21, 72, 0.68) 100%),
+    url("/backgrounds/landing-dashboard.webp") center / cover no-repeat;
+}
+
+.cta-panel {
+  background:
+    linear-gradient(120deg, rgba(0, 21, 72, 0.95) 0%, rgba(0, 21, 72, 0.82) 55%, rgba(0, 21, 72, 0.6) 100%),
+    url("/backgrounds/earth-horizon.gif") center / cover no-repeat;
+}
+
+.site-footer {
+  background:
+    linear-gradient(180deg, rgba(0, 21, 72, 0.92) 0%, rgba(0, 21, 72, 0.97) 68%, #001548 100%),
+    url("/backgrounds/earth-horizon.gif") center / cover no-repeat;
+  border-top: 0;
+}
+
+.not-found-page {
+  background:
+    linear-gradient(rgba(0, 21, 72, 0.82), rgba(0, 21, 72, 0.9)),
+    url("/backgrounds/earth-horizon.gif") center / cover no-repeat;
+}
+
+.not-found-card {
+  border: 0;
+}
+
+/* Remove colored borders and background blocks from cards and short labels */
+
+.feature-card,
+.step-card,
+.metric-explain-card,
+.privacy-card,
+.privacy-list-card,
+.insight-card,
+.chart-card,
+.offer-card,
+.profile-panel,
+.next-card,
+.compare-empty,
+.not-found-card,
+.faq-item,
+.offer-form,
+.offers-list-view,
+.privacy-flow-step,
+.api-callout,
+.profile-summary {
+  border: 0 !important;
+  background-color: #ffffff;
+  box-shadow: 0 14px 34px -28px rgba(0, 21, 72, 0.22);
+}
+
+.home-stats-inner {
+  border: 0;
+  box-shadow: 0 18px 44px -30px rgba(0, 21, 72, 0.25);
+}
+
+.preview-pill,
+.preview-badge,
+.offer-count-pill,
+.tiny-badge,
+.faq-toggle,
+.api-endpoints span {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: var(--navy);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.api-endpoints {
+  gap: 10px 18px;
+}
+
+.api-endpoints span {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.faq-toggle {
+  color: var(--navy) !important;
+}
+
+/* Clean editorial offer cards: no inner boxes, pill backgrounds, or colored borders */
+
+.offer-card {
+  background: #ffffff !important;
+  border: 0 !important;
+  box-shadow: 0 14px 34px -28px rgba(0, 21, 72, 0.24);
+}
+
+.offer-card:hover {
+  border: 0 !important;
+  box-shadow: 0 20px 42px -28px rgba(0, 21, 72, 0.3);
+}
+
+.offer-card-no-plan,
+.offer-card-no-loans,
+.offer-card-error {
+  background: #ffffff !important;
+}
+
+.offer-badges {
+  gap: 14px;
+  margin-bottom: 9px;
+}
+
+.badge,
+.badge-lowest-borrowing,
+.badge-lowest-monthly,
+.badge-fastest-payoff,
+.badge-most-aid,
+.badge-success,
+.badge-warning {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: var(--navy) !important;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.offer-meta-tags {
+  gap: 0;
+  color: var(--muted);
+}
+
+.offer-meta-tags span {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: var(--muted) !important;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.offer-meta-tags span:not(:last-child)::after {
+  content: ",";
+  margin-right: 5px;
+}
+
+.offer-main {
+  padding: 10px 0 6px;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.offer-main > span {
+  color: var(--muted);
+}
+
+.offer-main strong {
+  color: var(--navy);
+  font-size: 40px;
+}
+
+.offer-main em {
+  color: var(--muted);
+}
+
+.offer-main-warning {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.offer-main-warning > span,
+.offer-main-warning strong {
+  color: var(--navy);
+}
+
+.offer-metrics {
+  gap: 15px 24px;
+  margin: 2px 0;
+}
+
+.offer-metrics div {
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.offer-metrics dt {
+  color: var(--muted);
+}
+
+.offer-metrics dd {
+  margin-top: 3px;
+  color: var(--navy);
+  font-size: 16px;
+}
+
+.offer-lead {
+  color: var(--ink-soft);
+}
+
+.plan-banner,
+.plan-banner-warning,
+.plan-banner-success {
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--navy);
+}
+
+.offer-details {
+  padding: 12px 0 0;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.detail-block h4 {
+  color: var(--muted);
+}
+
+.fix-list li {
+  box-shadow: none !important;
+}
+
+.detail-disclaimer {
+  box-shadow: inset 0 1px 0 rgba(0, 21, 72, 0.08);
+}
+
+/* Profile stats stay clean and flat */
+
+.profile-chip-grid {
+  gap: 14px 20px;
+}
+
+.profile-chip-grid div {
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+/* Tabs and status */
+
+.chart-tabs {
+  border: 0;
+}
+
+.chart-tab.is-active {
+  background: var(--blue);
+  color: var(--navy);
+  box-shadow: none;
+}
+
+.status-pill,
+.status-pill.is-ready,
+.status-pill.is-loading,
+.status-pill.is-warning {
+  background: #ffffff;
+  border: 0;
+  color: var(--navy);
+  box-shadow: 0 10px 26px -22px rgba(0, 21, 72, 0.25);
+}
+
+/* Mobile GIF hero framing */
+
+@media (max-width: 920px) {
+  .subpage-hero-orbit,
+  .subpage-hero-arcs {
+    padding: 68px 24px 56px;
+  }
+
+  .home-hero-scrim {
+    background:
+      linear-gradient(180deg, rgba(0, 21, 72, 0.94) 0%, rgba(0, 21, 72, 0.86) 46%, rgba(0, 21, 72, 0.92) 100%);
+  }
+}
+
+@media (max-width: 680px) {
+  .subpage-hero-orbit,
+  .subpage-hero-arcs {
+    padding: 56px 18px 46px;
+  }
+
+  .home-hero-bg {
+    object-position: 62% center;
+  }
+
+  .offer-main strong {
+    font-size: 36px;
+  }
+
+  .offer-metrics {
+    gap: 14px 18px;
+  }
+}
+
+/* Flat editorial notes and clean data tables */
+
+.method-note {
+  padding: 0;
+  margin-top: 16px;
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--muted);
+}
+
+.method-note a {
+  color: var(--navy);
+  text-decoration-color: rgba(0, 21, 72, 0.35);
+}
+
+.data-table th,
+.data-table td {
+  box-shadow: none;
+  padding: 6px 8px;
+}
+
+.data-table thead th {
+  background: transparent;
+  color: var(--muted);
+}
+
+.data-table tbody tr + tr th,
+.data-table tbody tr + tr td {
+  padding-top: 4px;
+}

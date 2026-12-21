@@ -71,7 +71,7 @@ const flowSteps = [
 export default function PrivacyPage() {
   return (
     <main className="subpage">
-      <section className="subpage-hero">
+      <section className="subpage-hero subpage-hero-arcs">
         <div className="subpage-hero-inner">
           <h1 className="subpage-title">
             Your numbers are{" "}

@@ -25,8 +25,12 @@ https://getaidatlas.vercel.app.
   electric blue (#018AF6), sky blue (#19B0FB), and sparing orange (#FD8002)
   accents. White and light blue-grey sections use subtle borders and shadows,
   self-hosted Inter typography, and a deep navy footer.
-- The home hero uses an optimized on-brand image with a deep navy gradient
-  overlay for text contrast.
+- The home hero uses an animated campus and globe GIF; the How it works and
+  Privacy heroes use the other brand GIFs, the footer uses the earth horizon
+  GIF, and the workflow and CTA panels use the dashboard artwork, all behind
+  deep navy overlays for contrast.
+- Lenis adds smooth scrolling on desktop and respects reduced motion.
+- The home headline uses a masked word reveal rather than a typing effect.
 - The home headline uses a typed text animation without a blinking cursor.
 - The header opens a full-screen mobile menu that slides in from right to left.
 - Numbers use tabular figures and `AnimatedNumber` count-up formatting.

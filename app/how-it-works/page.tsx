@@ -111,7 +111,7 @@ export default function HowItWorksPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <section className="subpage-hero">
+      <section className="subpage-hero subpage-hero-orbit">
         <div className="subpage-hero-inner">
           <h1 className="subpage-title">
             From confusing letters to a plan you can{" "}
@@ -221,14 +221,16 @@ export default function HowItWorksPage() {
           </div>
         </Reveal>
         <div className="faq-list">
-          {faqs.map((faq) => (
-            <details className="faq-item" key={faq.question}>
-              <summary>
-                <span>{faq.question}</span>
-                <span className="faq-toggle" aria-hidden="true" />
-              </summary>
-              <p>{faq.answer}</p>
-            </details>
+          {faqs.map((faq, index) => (
+            <Reveal key={faq.question} delay={index * 0.04} y={14}>
+              <details className="faq-item">
+                <summary>
+                  <span>{faq.question}</span>
+                  <span className="faq-toggle" aria-hidden="true" />
+                </summary>
+                <p>{faq.answer}</p>
+              </details>
+            </Reveal>
           ))}
         </div>
       </section>

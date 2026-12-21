@@ -8,6 +8,7 @@ respective authors.
 - Next.js, React, React DOM: MIT License
 - Framer Motion: MIT License
 - Zod: MIT License
+- Lenis: MIT License
 
 ## Development dependencies
 

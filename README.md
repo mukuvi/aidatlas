@@ -53,7 +53,7 @@ and the counselors or mentors who sit with them.
   comparison table, key insights, and offer details, and no browser URL.
 - **Multi-page product site:** dedicated Home, Compare, How it works, and Privacy pages with a shared navigation and footer.
 - **Smooth, accessible motion:** Framer Motion page transitions, scroll reveals, animated numbers, animated chart bars, drawer springs, and a toast notification system, all respecting reduced motion.
-- **Premium brand presentation:** deep navy, electric blue, sky blue, and sparing orange accents match the logo. White and light blue-grey sections use Inter typography, an icon-free interface, subtle shadows, a deep navy footer, and a full-screen mobile menu that slides in from the right. The home hero uses an optimized on-brand hero image with a deep navy gradient for readable text. The layout is responsive for phones, tablets, and desktops with metadata, Open Graph image, sitemap, robots rules, manifest, and structured data.
+- **Premium brand presentation:** deep navy, electric blue, sky blue, and sparing orange accents match the logo. White and light blue-grey sections use Inter typography, an icon-free interface, subtle shadows, a deep navy footer, and a full-screen mobile menu that slides in from the right. The home hero uses an animated on-brand campus and globe GIF, with matching GIF backdrops on the How it works and Privacy heroes, the footer, and brand artwork in the workflow and CTA panels. Headlines use a masked word reveal instead of a typing effect, Lenis smooths desktop scrolling, and every section uses subtle scroll motion with reduced-motion support. Comparison cards are flat and editorial with no pill backgrounds or colored borders. The layout is responsive for phones, tablets, and desktops with metadata, Open Graph image, sitemap, robots rules, manifest, and structured data.
 
 ![AidAtlas comparison results](public/screenshots/comparison.png)
 
@@ -95,7 +95,7 @@ The GradBuddy docs are at https://uat.gradbuddy.io/developers.
 ## Tech stack
 
 - **Framework:** Next.js 16 App Router with multipage routes, React 19, TypeScript
-- **Motion:** Framer Motion for page transitions, reveals, animated values, chart bars, and toasts
+- **Motion:** Framer Motion for page transitions, masked word reveals, animated values, chart bars, and toasts, plus Lenis smooth scrolling
 - **Validation:** Zod strict request schemas
 - **API proxy:** Next.js route handlers for `/api/plan`, `/api/colleges`,
   `/api/colleges/[unitId]/majors`, and `/api/health`

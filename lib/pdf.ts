@@ -11,12 +11,10 @@ const MARGIN = 44;
 const CONTENT_W = PAGE_W - MARGIN * 2;
 const FOOTER_Y = PAGE_H - 42;
 
-const NAVY: [number, number, number] = [13, 27, 46];
-const SLATE: [number, number, number] = [66, 78, 94];
-const MUTED: [number, number, number] = [116, 128, 142];
-const LINE: [number, number, number] = [220, 226, 233];
-const SOFT: [number, number, number] = [244, 247, 250];
-const ORANGE: [number, number, number] = [220, 104, 24];
+const NAVY: [number, number, number] = [0, 21, 72];
+const SLATE: [number, number, number] = [51, 74, 107];
+const MUTED: [number, number, number] = [92, 111, 140];
+const ORANGE: [number, number, number] = [253, 128, 2];
 
 async function fetchBase64(url: string): Promise<string> {
   const response = await fetch(url);
@@ -98,22 +96,14 @@ export async function generateComparisonPdf(
     doc.setTextColor(color[0], color[1], color[2]);
   };
 
-  const text = (
-    value: string,
-    x: number,
-    y: number,
-    options?: { align?: "left" | "right" | "center" },
-  ) => {
-    if (options?.align === "right") {
-      doc.text(value, x, y, { align: "right" });
-    } else if (options?.align === "center") {
-      doc.text(value, x, y, { align: "center" });
-    } else {
-      doc.text(value, x, y);
+  let y = 0;
+
+  const ensureSpace = (needed: number) => {
+    if (y + needed > FOOTER_Y - 18) {
+      doc.addPage();
+      drawPageHeader(true);
     }
   };
-
-  let y = 0;
 
   const paragraph = (
     value: string,
@@ -121,7 +111,7 @@ export async function generateComparisonPdf(
     color: [number, number, number],
     style: "normal" | "bold" = "normal",
     width = CONTENT_W,
-    lineHeight = 1.45,
+    lineHeight = 1.42,
     x = MARGIN,
   ) => {
     setFont(style, size, color);
@@ -135,57 +125,42 @@ export async function generateComparisonPdf(
   };
 
   const sectionTitle = (label: string) => {
-    ensureSpace(30);
-    y += 4;
-    setFont("bold", 9.5, ORANGE);
-    doc.setCharSpace(0.8);
+    ensureSpace(28);
+    y += 5;
+    setFont("bold", 9.1, ORANGE);
+    doc.setCharSpace(0.7);
     doc.text(label.toUpperCase(), MARGIN, y);
     doc.setCharSpace(0);
-    y += 10;
-    doc.setDrawColor(LINE[0], LINE[1], LINE[2]);
-    doc.setLineWidth(0.6);
-    doc.line(MARGIN, y, PAGE_W - MARGIN, y);
-    y += 12;
+    y += 14;
   };
 
-  const drawPageHeader = (continuation = false) => {
+  function drawPageHeader(continuation = false) {
     if (!continuation && logoData) {
-      doc.addImage(logoData, "PNG", MARGIN, 30, 44, 44);
+      doc.addImage(logoData, "PNG", MARGIN, 30, 42, 42);
     }
     if (!continuation) {
-      setFont("bold", 18, NAVY);
-      doc.text("AidAtlas", MARGIN + 54, 52);
-      setFont("normal", 9.8, MUTED);
-      doc.text("College Offer Comparison", MARGIN + 54, 68);
+      setFont("bold", 17.5, NAVY);
+      doc.text("AidAtlas", MARGIN + 52, 52);
+      setFont("normal", 9.4, MUTED);
+      doc.text("College Offer Comparison", MARGIN + 52, 67);
       const date = new Date().toLocaleDateString("en-US", {
         month: "long",
         day: "numeric",
         year: "numeric",
       });
-      setFont("normal", 8, MUTED);
-      doc.text(`Prepared ${date}`, PAGE_W - MARGIN, 50, { align: "right" });
-      doc.setDrawColor(LINE[0], LINE[1], LINE[2]);
-      doc.setLineWidth(0.7);
-      doc.line(MARGIN, 86, PAGE_W - MARGIN, 86);
-      y = 110;
+      setFont("normal", 7.8, MUTED);
+      doc.text(`Prepared ${date}`, PAGE_W - MARGIN, 52, { align: "right" });
+      y = 108;
     } else {
-      setFont("bold", 8.5, MUTED);
+      setFont("bold", 8.6, MUTED);
       doc.text("AidAtlas", MARGIN, 38);
       setFont("normal", 8.2, MUTED);
-      doc.text("College Offer Comparison", PAGE_W - MARGIN, 38, { align: "right" });
-      doc.setDrawColor(LINE[0], LINE[1], LINE[2]);
-      doc.setLineWidth(0.5);
-      doc.line(MARGIN, 48, PAGE_W - MARGIN, 48);
-      y = 68;
+      doc.text("College Offer Comparison", PAGE_W - MARGIN, 38, {
+        align: "right",
+      });
+      y = 66;
     }
-  };
-
-  const ensureSpace = (needed: number) => {
-    if (y + needed > FOOTER_Y - 16) {
-      doc.addPage();
-      drawPageHeader(true);
-    }
-  };
+  }
 
   drawPageHeader(false);
 
@@ -196,22 +171,24 @@ export async function generateComparisonPdf(
   const yearlyContribution =
     profile.parentContribution + profile.studentContribution;
 
-  setFont("bold", 20, NAVY);
-  const heading =
+  setFont("bold", 21, NAVY);
+  doc.text(
     items.length === 1
       ? "Your offer, turned into a real plan."
-      : `${items.length} offers, one clear comparison.`;
-  doc.text(heading, MARGIN, y);
+      : `${items.length} offers, one clear comparison.`,
+    MARGIN,
+    y,
+  );
   y += 22;
   paragraph(
     `Prepared for a student from ${stateName} with ${formatCurrency(profile.familyIncome)} in household income and ${formatCurrency(yearlyContribution)} in yearly contributions.`,
-    9.4,
+    9.2,
     SLATE,
     "normal",
     CONTENT_W,
-    1.45,
+    1.42,
   );
-  y += 6;
+  y += 5;
 
   sectionTitle("Student profile");
   const profileCols = [
@@ -223,179 +200,129 @@ export async function generateComparisonPdf(
   const colW = CONTENT_W / 4;
   profileCols.forEach(([label, value], index) => {
     const x = MARGIN + index * colW;
-    setFont("normal", 7, MUTED);
+    setFont("normal", 6.8, MUTED);
     doc.text(label.toUpperCase(), x, y);
-    setFont("bold", 10, NAVY);
-    doc.text(value, x, y + 15);
+    setFont("bold", 10.2, NAVY);
+    doc.text(value, x, y + 14);
   });
-  y += 32;
+  y += 30;
 
   sectionTitle("Offer comparison");
-  const colX = {
-    offer: MARGIN,
-    debtFree: PAGE_W - MARGIN,
-  };
-  const colRight = {
-    borrowed: MARGIN + 238,
-    monthly: MARGIN + 324,
-    repaid: MARGIN + 402,
-    aid: MARGIN + 470,
-    debtFree: colX.debtFree,
-  };
-
-  const drawTableHeader = () => {
-    ensureSpace(30);
-    doc.setFillColor(SOFT[0], SOFT[1], SOFT[2]);
-    doc.rect(MARGIN, y - 11, CONTENT_W, 19, "F");
-    setFont("bold", 6.5, MUTED);
-    doc.text("COLLEGE", colX.offer + 4, y + 1);
-    doc.text("BORROWED", colRight.borrowed, y + 1, { align: "right" });
-    doc.text("LOWEST / MO", colRight.monthly, y + 1, { align: "right" });
-    doc.text("REPAID", colRight.repaid, y + 1, { align: "right" });
-    doc.text("AID/YR", colRight.aid, y + 1, { align: "right" });
-    doc.text("PAID OFF", colRight.debtFree - 2, y + 1, { align: "right" });
-    y += 22;
-  };
-
-  drawTableHeader();
   for (const item of items) {
-    ensureSpace(38);
+    ensureSpace(58);
     const { offer, metrics } = item;
-    const nameLines = doc.splitTextToSize(offer.college.name, 160) as string[];
-    setFont("bold", 8.9, NAVY);
-    const firstLine = nameLines[0] ?? offer.college.name;
-    doc.text(firstLine, colX.offer + 4, y);
-    if (nameLines[1]) {
-      setFont("normal", 7.4, MUTED);
-      doc.text(nameLines[1], colX.offer + 4, y + 10);
-    }
-    setFont("normal", 7.3, MUTED);
-    doc.text(planSubtitle(item), colX.offer + 4, y + (nameLines[1] ? 20 : 11));
+    setFont("bold", 10.2, NAVY);
+    doc.text(offer.college.name, MARGIN, y);
+    y += 11;
+    setFont("normal", 7.6, MUTED);
+    doc.text(planSubtitle(item), MARGIN, y);
+    y += 14;
 
-    const rowY = y + 2;
     if (metrics.feasible) {
-      setFont("bold", 8.9, NAVY);
-      doc.text(
-        formatCurrency(metrics.borrowed),
-        colRight.borrowed,
-        rowY,
-        { align: "right" },
-      );
-      doc.text(
-        metrics.lowestMonthlyPayment !== null
-          ? formatMonthly(metrics.lowestMonthlyPayment)
-          : "Not available",
-        colRight.monthly,
-        rowY,
-        { align: "right" },
-      );
-      doc.text(
-        formatCurrency(metrics.totalRepaid),
-        colRight.repaid,
-        rowY,
-        { align: "right" },
-      );
-      doc.text(
-        formatCurrency(metrics.aidPerYear),
-        colRight.aid,
-        rowY,
-        { align: "right" },
-      );
-      doc.text(
-        metrics.kind === "no-loans"
-          ? "No loans"
-          : metrics.debtFreeYear
-            ? String(metrics.debtFreeYear)
-            : "See plan",
-        colRight.debtFree - 2,
-        rowY,
-        { align: "right" },
-      );
-    } else {
-      setFont("bold", 8.4, [174, 72, 48]);
-      doc.text("No workable plan", colRight.borrowed + 6, rowY, {
-        align: "right",
+      const metricsRow: [string, string][] = [
+        ["Borrowed", formatCurrency(metrics.borrowed)],
+        [
+          "Lowest / mo",
+          metrics.lowestMonthlyPayment !== null
+            ? formatMonthly(metrics.lowestMonthlyPayment)
+            : "Not available",
+        ],
+        ["Repaid", formatCurrency(metrics.totalRepaid)],
+        ["Aid / yr", formatCurrency(metrics.aidPerYear)],
+        [
+          "Paid off",
+          metrics.kind === "no-loans"
+            ? "No loans"
+            : metrics.debtFreeYear
+              ? String(metrics.debtFreeYear)
+              : "See plan",
+        ],
+      ];
+      metricsRow.forEach(([label, value], index) => {
+        const x = MARGIN + index * colW;
+        setFont("normal", 6.4, MUTED);
+        doc.text(label.toUpperCase(), x, y);
+        setFont("bold", 8.8, NAVY);
+        doc.text(value, x, y + 11);
       });
+      y += 26;
+    } else {
+      setFont("bold", 8.8, NAVY);
+      doc.text("No workable plan for this offer with the current profile.", MARGIN, y + 2);
+      y += 18;
     }
-    y += nameLines[1] ? 36 : 28;
-    doc.setDrawColor(LINE[0], LINE[1], LINE[2]);
-    doc.setLineWidth(0.4);
-    doc.line(MARGIN, y - 8, PAGE_W - MARGIN, y - 8);
   }
 
   if (insights.length > 0) {
     sectionTitle("Key insights");
     for (const insight of insights) {
-      ensureSpace(46);
-      paragraph(insight.title, 9.6, NAVY, "bold", CONTENT_W, 1.35);
-      paragraph(insight.body, 8.6, SLATE, "normal", CONTENT_W, 1.45);
-      y += 7;
+      ensureSpace(34);
+      paragraph(insight.title, 9.3, NAVY, "bold", CONTENT_W, 1.28);
+      paragraph(insight.body, 8.3, SLATE, "normal", CONTENT_W, 1.4);
+      y += 5;
     }
   }
 
   sectionTitle("Offer details");
   for (const item of items) {
-    ensureSpace(76);
+    ensureSpace(64);
     const { offer, plan, metrics } = item;
-    paragraph(offer.college.name, 10.6, NAVY, "bold", CONTENT_W, 1.25);
-    paragraph(planSubtitle(item), 8.2, MUTED, "normal", CONTENT_W, 1.35);
+    paragraph(offer.college.name, 10.2, NAVY, "bold", CONTENT_W, 1.25);
+    paragraph(planSubtitle(item), 7.8, MUTED, "normal", CONTENT_W, 1.3);
     y += 2;
     if (metrics.feasible) {
-      paragraph(
-        `Total borrowed: ${formatCurrency(metrics.borrowed)}   |   Lowest fixed monthly: ${
-          metrics.lowestMonthlyPayment !== null
-            ? formatMonthly(metrics.lowestMonthlyPayment)
-            : "Not available"
-        }   |   Total repaid: ${formatCurrency(metrics.totalRepaid)}`,
-        8.6,
-        SLATE,
-        "normal",
-        CONTENT_W,
-        1.45,
-      );
-      paragraph(
-        `Aid per year: ${formatCurrency(metrics.aidPerYear)}   |   Debt-free by: ${
-          metrics.kind === "no-loans"
-            ? "No loans needed"
-            : metrics.debtFreeYear
-              ? metrics.debtFreeYear
-              : "See plan"
-        }`,
-        8.6,
-        SLATE,
-        "normal",
-        CONTENT_W,
-        1.45,
-      );
+      setFont("normal", 8.3, SLATE);
+      const detailLine = `Total borrowed ${formatCurrency(metrics.borrowed)}   ·   Lowest fixed monthly ${
+        metrics.lowestMonthlyPayment !== null
+          ? formatMonthly(metrics.lowestMonthlyPayment)
+          : "Not available"
+      }   ·   Total repaid ${formatCurrency(metrics.totalRepaid)}`;
+      const detailLines = doc.splitTextToSize(detailLine, CONTENT_W) as string[];
+      for (const line of detailLines) {
+        ensureSpace(12);
+        doc.text(line, MARGIN, y);
+        y += 12;
+      }
+      setFont("normal", 8.3, SLATE);
+      const secondLine = `Aid per year ${formatCurrency(metrics.aidPerYear)}   ·   Debt-free by ${
+        metrics.kind === "no-loans"
+          ? "No loans needed"
+          : metrics.debtFreeYear
+            ? metrics.debtFreeYear
+            : "See plan"
+      }`;
+      const secondLines = doc.splitTextToSize(secondLine, CONTENT_W) as string[];
+      for (const line of secondLines) {
+        ensureSpace(12);
+        doc.text(line, MARGIN, y);
+        y += 12;
+      }
     } else {
       paragraph(
-        `Aid per year: ${formatCurrency(metrics.aidPerYear)}   |   Net price per year: ${formatCurrency(metrics.netPricePerYear)}   |   Monthly gap: ${
+        `Aid per year ${formatCurrency(metrics.aidPerYear)}   ·   Net price per year ${formatCurrency(metrics.netPricePerYear)}   ·   Monthly gap ${
           metrics.monthlyGap !== null
             ? `${formatCurrency(metrics.monthlyGap)}/mo`
             : "Not available"
         }`,
-        8.6,
+        8.3,
         SLATE,
         "normal",
         CONTENT_W,
-        1.45,
+        1.4,
       );
     }
-    y += 3;
     const explanation =
       plan.explanation.kind === "no-plan"
         ? `${plan.explanation.title}. ${plan.explanation.reason ?? plan.explanation.lead}`
         : plan.explanation.lead;
-    paragraph(explanation, 8.6, SLATE, "normal", CONTENT_W, 1.42);
-    y += 8;
+    y += 2;
+    paragraph(explanation, 8.3, SLATE, "normal", CONTENT_W, 1.4);
+    y += 7;
   }
 
   const totalPages = doc.getNumberOfPages();
   for (let page = 1; page <= totalPages; page += 1) {
     doc.setPage(page);
-    doc.setDrawColor(LINE[0], LINE[1], LINE[2]);
-    doc.setLineWidth(0.5);
-    doc.line(MARGIN, FOOTER_Y - 14, PAGE_W - MARGIN, FOOTER_Y - 14);
     setFont("normal", 7.1, MUTED);
     doc.text(
       "Estimates generated by the GradBuddy Plan API. Not official financial aid offers.",

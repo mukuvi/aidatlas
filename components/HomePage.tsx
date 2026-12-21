@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { Reveal } from "./Reveal";
-import { TypedHeadline } from "./TypedHeadline";
+import { HeroHeadline } from "./HeroHeadline";
 
 const features = [
   {
@@ -31,12 +31,10 @@ export function HomePage() {
       <section className="home-hero">
         <img
           className="home-hero-bg"
-          src="/hero-landing.webp"
-          srcSet="/hero-landing-960.webp 960w, /hero-landing.webp 1672w"
-          sizes="100vw"
+          src="/backgrounds/campus-globe.gif"
           alt=""
-          width={1672}
-          height={941}
+          width={552}
+          height={309}
           fetchPriority="high"
           decoding="async"
           aria-hidden="true"
@@ -49,7 +47,7 @@ export function HomePage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
-            <TypedHeadline />
+            <HeroHeadline />
             <p className="home-lede">
               AidAtlas turns confusing college aid letters into a clear
               side-by-side comparison. See what you&apos;ll actually borrow, pay
@@ -74,11 +72,22 @@ export function HomePage() {
             { value: "4", label: "Offers compared side by side" },
             { value: "0", label: "Accounts required" },
             { value: "1", label: "Profile across every offer" },
-          ].map((stat) => (
-            <div className="stat-item" key={stat.label}>
+          ].map((stat, index) => (
+            <motion.div
+              className="stat-item"
+              key={stat.label}
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{
+                duration: 0.55,
+                delay: index * 0.07,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
               <strong>{stat.value}</strong>
               <span>{stat.label}</span>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>
