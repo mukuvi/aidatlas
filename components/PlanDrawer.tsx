@@ -2,17 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Check,
-  GraduationCap,
-  MapPin,
-  Pencil,
-  Plus,
-  ShieldCheck,
-  Trash2,
-  X,
-} from "lucide-react";
 import { formatCurrency } from "@/lib/format";
 import { DEGREE_LABELS, HOUSING_OPTIONS, US_STATES } from "@/lib/schemas";
 import type { OfferInput, Scenario, StudentProfile } from "@/lib/types";
@@ -221,11 +210,11 @@ export function PlanDrawer({
           </div>
           <button
             type="button"
-            className="icon-button"
+            className="btn btn-small btn-ghost"
             onClick={onClose}
             aria-label="Close plan setup"
           >
-            <X size={20} aria-hidden="true" />
+            Close
           </button>
         </header>
 
@@ -237,9 +226,6 @@ export function PlanDrawer({
             className={`progress-step ${tab === "profile" ? "is-active" : ""}`}
             onClick={() => setTab("profile")}
           >
-            <span className="progress-number">
-              {profileCheck.ok ? <Check size={13} aria-hidden="true" /> : "1"}
-            </span>
             Your profile
           </button>
           <span className="progress-line" aria-hidden="true" />
@@ -250,13 +236,7 @@ export function PlanDrawer({
             className={`progress-step ${tab === "offers" ? "is-active" : ""}`}
             onClick={() => setTab("offers")}
           >
-            <span className={`progress-number ${offers.length > 0 ? "is-done" : ""}`}>
-              {offers.length > 0 ? <Check size={13} aria-hidden="true" /> : "2"}
-            </span>
-            Offers
-            {offers.length > 0 ? (
-              <span className="progress-count">{offers.length}/4</span>
-            ) : null}
+            Offers {offers.length > 0 ? `(${offers.length}/4)` : ""}
           </button>
         </div>
 
@@ -264,9 +244,6 @@ export function PlanDrawer({
           {tab === "profile" ? (
             <div className="profile-step">
               <div className="profile-step-intro">
-                <span className="step-icon">
-                  <GraduationCap size={22} aria-hidden="true" />
-                </span>
                 <div>
                   <h3>Tell us who the plan is for</h3>
                   <p>
@@ -393,7 +370,6 @@ export function PlanDrawer({
               </div>
 
               <div className="privacy-callout">
-                <ShieldCheck size={19} aria-hidden="true" />
                 <div>
                   <strong>Your numbers stay in your browser</strong>
                   <p>
@@ -418,7 +394,6 @@ export function PlanDrawer({
                     className="btn btn-small btn-ghost"
                     onClick={() => setTab("profile")}
                   >
-                    <Pencil size={13} aria-hidden="true" />
                     Edit
                   </button>
                 </div>
@@ -490,9 +465,6 @@ export function PlanDrawer({
 
                     {offers.length === 0 ? (
                       <div className="offers-empty">
-                        <span className="offers-empty-icon">
-                          <GraduationCap size={24} aria-hidden="true" />
-                        </span>
                         <h4>Start with the school on your mind</h4>
                         <p>
                           Pick a college, choose a major, and add outside
@@ -504,26 +476,24 @@ export function PlanDrawer({
                       <ul className="offer-list">
                         {offers.map((offer) => (
                           <li className="offer-list-item" key={offer.id}>
-                            <div className="offer-list-icon">
-                              <GraduationCap size={18} aria-hidden="true" />
-                            </div>
                             <div className="offer-list-body">
                               <strong>{offer.college.name}</strong>
                               <span className="offer-list-major">
                                 {offer.major.name}
                               </span>
                               <span className="offer-list-meta">
-                                <MapPin size={12} aria-hidden="true" />
-                                {[offer.college.city, offer.college.state]
+                                {[
+                                  [offer.college.city, offer.college.state]
+                                    .filter(Boolean)
+                                    .join(", "),
+                                  DEGREE_LABELS[offer.degreeType] ?? offer.degreeType,
+                                  housingLabel(offer.housing),
+                                  offer.scholarships.length > 0
+                                    ? `${offer.scholarships.length} outside award${offer.scholarships.length === 1 ? "" : "s"}`
+                                    : "",
+                                ]
                                   .filter(Boolean)
                                   .join(", ")}
-                                {" · "}
-                                {DEGREE_LABELS[offer.degreeType] ?? offer.degreeType}
-                                {" · "}
-                                {housingLabel(offer.housing)}
-                                {offer.scholarships.length > 0
-                                  ? ` · ${offer.scholarships.length} outside award${offer.scholarships.length === 1 ? "" : "s"}`
-                                  : ""}
                               </span>
                             </div>
                             <div className="offer-list-actions">
@@ -532,16 +502,15 @@ export function PlanDrawer({
                                 className="btn btn-small btn-ghost"
                                 onClick={() => setActiveOfferId(offer.id)}
                               >
-                                <Pencil size={13} aria-hidden="true" />
                                 Edit
                               </button>
                               <button
                                 type="button"
-                                className="icon-button icon-button-danger"
+                                className="btn btn-small btn-ghost"
                                 aria-label={`Remove ${offer.college.name}`}
                                 onClick={() => removeOffer(offer.id)}
                               >
-                                <Trash2 size={15} aria-hidden="true" />
+                                Remove
                               </button>
                             </div>
                           </li>
@@ -555,9 +524,6 @@ export function PlanDrawer({
                         className="add-offer-button"
                         onClick={() => setActiveOfferId("new")}
                       >
-                        <span>
-                          <Plus size={18} aria-hidden="true" />
-                        </span>
                         <span>
                           <strong>Add another offer</strong>
                           <em>
@@ -597,7 +563,6 @@ export function PlanDrawer({
                 disabled={!profileCheck.ok}
               >
                 Continue to offers
-                <ArrowRight size={16} aria-hidden="true" />
               </button>
             ) : (
               <button
@@ -607,7 +572,6 @@ export function PlanDrawer({
                 disabled={offers.length === 0 || !profileCheck.ok}
               >
                 Save comparison
-                <ArrowRight size={16} aria-hidden="true" />
               </button>
             )}
           </footer>

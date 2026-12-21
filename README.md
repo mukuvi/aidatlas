@@ -8,7 +8,7 @@ Add up to four college and major offers, adjust outside scholarships, and see
 real loan plans from the **GradBuddy Plan API** next to each other.
 
 - **Live demo:** https://getaidatlas.vercel.app
-- **Demo video (2:21):** https://youtu.be/WMrN1hLU1sI
+- **Demo video (2:30):** https://youtu.be/Ph6TiVXtl2M
 - **Devpost page:** https://devpost.com/software/aidatlas-ojpwbt
 - **Repository:** https://github.com/mukuvi/cosmo-hacks-2026
 - **Event:** Cosmo Hacks 2026, Tech for Student and Community Life
@@ -47,12 +47,13 @@ and the counselors or mentors who sit with them.
   changed offer is recalculated.
 - **Open the signed GradBuddy plan** for every offer, with the exact plan that
   matches the numbers in AidAtlas.
-- **Share or print** a comparison. Share links encode the scenario in the URL,
-  and printing produces a clean report.
+- **Share or download a report.** Share links encode the scenario in the URL
+  while the visible `/compare` address stays clean. The Download PDF action
+  builds a one or two page report with the AidAtlas logo, Poppins typography,
+  comparison table, key insights, and offer details, and no browser URL.
 - **Multi-page product site:** dedicated Home, Compare, How it works, and Privacy pages with a shared navigation and footer.
 - **Smooth, accessible motion:** Framer Motion page transitions, scroll reveals, animated numbers, animated chart bars, drawer springs, and a toast notification system, all respecting reduced motion.
-- **Production-ready presentation:** new logo and favicons, no section borders, responsive layout for phones, tablets, and desktops, SEO metadata, Open Graph image, sitemap, robots rules, manifest, and structured data.
-- **Works on mobile**, with no account required.
+- **Production-ready presentation:** user-provided logo and PNG favicons, Poppins typography, an icon-free icon, clean neutral dark panels, a full-screen mobile menu that slides in from the right, and an automatic copyright year. The layout is responsive for phones, tablets, and desktops with metadata, Open Graph image, sitemap, robots rules, manifest, and structured data.
 
 ![AidAtlas comparison results](public/screenshots/comparison.png)
 
@@ -98,11 +99,12 @@ The GradBuddy docs are at https://uat.gradbuddy.io/developers.
 - **Validation:** Zod strict request schemas
 - **API proxy:** Next.js route handlers for `/api/plan`, `/api/colleges`,
   `/api/colleges/[unitId]/majors`, and `/api/health`
-- **UI:** custom dark glass design system, self-hosted Fraunces and DM Sans fonts,
-  lucide icons, custom accessible chart and tables, responsive at every breakpoint
+- **UI:** custom dark neutral design system with self-hosted Poppins fonts, an
+  icon-free interface, custom accessible charts and tables, and responsive
+  layouts at every breakpoint
 - **SEO:** metadata, canonical URLs, Open Graph and Twitter cards, JSON-LD,
   sitemap, robots, manifest, and generated icons
-- **Tests:** 48 Vitest tests plus 7 Playwright browser tests
+- **Tests:** 48 Vitest tests plus 8 Playwright browser tests
 - **Hosting:** Vercel
 - **CI:** GitHub Actions
 
@@ -156,11 +158,11 @@ The repository has three test layers:
 - **API route tests:** mock GradBuddy responses verify request construction,
   the two-call scholarship flow, error forwarding, 413 and 400 handling, and
   rate limiting. No real GradBuddy quota is used by the test suite.
-- **Browser tests:** 7 Playwright tests verify the sample flow, chart tabs,
+- **Browser tests:** 8 Playwright tests verify the sample flow, clean compare URL, chart tabs,
   details disclosure, share links, editing an offer with an outside
   scholarship, building a comparison from scratch, retrying a failed solver
-  call, a no-plan warning, multipage navigation, production copy, SEO routes,
-  and mobile overflow.
+  call, a no-plan warning, PDF report download, multipage navigation,
+  production copy, SEO routes, and mobile overflow.
 
 Run them locally:
 
@@ -225,7 +227,7 @@ app/
   api/                 API route handlers and health check
   compare/             Dedicated comparison workspace page
   how-it-works/        Methodology, GradBuddy API, metric guide, FAQ
-  privacy/             Privacy and trust page
+  privacy/             Privacy page
   page.tsx             Production home page
   layout.tsx           Root metadata, structured data, header, footer, toasts
   template.tsx         Framer Motion page transition

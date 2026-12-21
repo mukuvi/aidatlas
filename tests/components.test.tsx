@@ -23,7 +23,8 @@ describe("HomePage", () => {
     expect(
       screen.getByRole("heading", { name: /the college offer is real/i }),
     ).toBeInTheDocument();
-    expect(screen.getAllByText(/No account needed/i).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/No account needed/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/College planning, made clear/i)).not.toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /start comparing/i })[0]).toHaveAttribute(
       "href",
       "/compare?start=1",

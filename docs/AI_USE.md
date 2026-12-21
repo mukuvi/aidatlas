@@ -27,9 +27,8 @@ so judges, mentors, and future contributors can evaluate the work fairly.
 
 - GradBuddy Plan API docs, OpenAPI spec, and live API:
   https://uat.gradbuddy.io/developers
-- Next.js, React, Framer Motion, Zod, lucide-react, Vitest, Playwright,
+- Next.js, React, Framer Motion, Zod, jsPDF, Vitest, Playwright,
   Testing Library, and jsdom, under their respective open-source licenses.
-- DM Sans and Fraunces fonts from Google Fonts, under the SIL Open Font
-  License 1.1.
+- Poppins from Google Fonts, under the SIL Open Font License 1.1.
 - No previous hackathon project was reused. Work in this repository was built
   during the Cosmo Hacks 2026 build window, starting December 21, 2026.

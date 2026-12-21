@@ -9,7 +9,7 @@ https://getaidatlas.vercel.app.
 | Route | Purpose |
 | --- | --- |
 | `/` | Production home page with hero, sample preview, stats, feature cards, workflow panel, and CTA |
-| `/compare` | Comparison workspace with onboarding, results, charts, cards, share, print, and scenario editor |
+| `/compare` | Comparison workspace with onboarding, results, charts, cards, share, PDF report download, and scenario editor |
 | `/how-it-works` | Methodology, GradBuddy API flow, metric explanations, and FAQ with FAQPage structured data |
 | `/privacy` | Privacy, share link behavior, GradBuddy data flow, and limitations |
 | `/api/*` | Plan proxy, college lookup, major lookup, and health check |
@@ -21,9 +21,11 @@ https://getaidatlas.vercel.app.
   and count-up numbers.
 - All motion respects `prefers-reduced-motion` through `useReducedMotion` and a
   global reduced-motion CSS rule.
-- The visual system is a dark night-sky theme with lime, sky, coral, and gold
-  accents. Cards and sections use surface fills, gradients, and soft shadows
-  instead of outlines.
+- The visual system is a dark neutral theme with lime, sky, coral, and gold
+  accents, self-hosted Poppins typography, the provided AidAtlas logo, an
+  icon-free interface, and neutral panel fills instead of green gradients.
+- The home headline uses a typed text animation without a blinking cursor.
+- The header opens a full-screen mobile menu that slides in from right to left.
 - Numbers use tabular figures and `AnimatedNumber` count-up formatting.
 
 ## SEO and metadata
@@ -36,7 +38,7 @@ https://getaidatlas.vercel.app.
   the How it works page.
 - `app/sitemap.ts` lists all public pages.
 - `app/robots.ts` allows crawling and points to the sitemap.
-- `app/manifest.ts` and generated PNG/SVG icons provide install metadata.
+- `app/manifest.ts` and PNG icons derived from the provided logo provide install metadata.
 - `public/og.png` is a 1200x630 social preview image.
 
 ## High-level flow
@@ -102,8 +104,22 @@ cards, prioritizing a no-plan warning when one exists.
 - A share link stores the scenario as URL-safe base64 in `/compare?s=`. It
   includes the profile numbers so the receiver can rerun the same comparison.
   The UI warns about this when sharing.
+- The Download PDF action uses jsPDF in the browser to generate a clean report
+  with embedded Poppins fonts, the AidAtlas logo, comparison metrics, insights,
+  and offer details. It does not include the page URL or browser headers.
+- On `/compare`, the address bar is cleaned to `/compare` after loading the
+  sample, local scenario, or shared scenario, so the long encoded URL is never
+  left visible while copyable share links still preserve the scenario.
 - Plan results are cached only in memory by request key. If one offer changes,
   unchanged offers do not need a new GradBuddy call.
+
+## PDF reports
+
+`lib/pdf.ts` runs client side with jsPDF. It embeds the Poppins regular and
+semibold TTF files plus `public/logo-pdf.png`, draws the student profile,
+offer comparison table, key insights, and offer details, and paginates only
+when needed. The report does not include the page URL, and the browser print
+stylesheet is also reduced to a clean white summary.
 
 ## Reliability and privacy
 

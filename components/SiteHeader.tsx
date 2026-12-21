@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BrandLink } from "./AtlasMark";
 
 const NAV_LINKS = [
@@ -36,90 +35,118 @@ export function SiteHeader() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
   return (
-    <header className="site-header">
-      <div className="site-header-inner">
-        <BrandLink />
+    <>
+      <header className="site-header">
+        <div className="site-header-inner">
+          <BrandLink />
 
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {NAV_LINKS.map((link) => {
-            const active = isActive(pathname, link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`nav-link ${active ? "is-active" : ""}`}
-                aria-current={active ? "page" : undefined}
-              >
-                {active ? (
-                  <motion.span
-                    layoutId="nav-active-pill"
-                    className="nav-active-pill"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  />
-                ) : null}
-                <span>{link.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="header-actions-wrap">
-          {!onCompare ? (
-            <Link
-              href="/compare?start=1"
-              className="btn btn-primary btn-small header-cta"
-            >
-              Start comparing
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </Link>
-          ) : null}
-          <button
-            type="button"
-            className="menu-toggle"
-            onClick={() => setOpen((value) => !value)}
-            aria-expanded={open}
-            aria-controls="mobile-navigation"
-            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          >
-            {open ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
-          </button>
-        </div>
-
-        <AnimatePresence initial={false}>
-          {open ? (
-            <motion.nav
-              id="mobile-navigation"
-              className="mobile-nav"
-              aria-label="Mobile navigation"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div className="mobile-nav-links">
-                {NAV_LINKS.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`mobile-nav-link ${
-                      isActive(pathname, link.href) ? "is-active" : ""
-                    }`}
-                  >
-                    {link.label}
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </Link>
-                ))}
-              </div>
-              {!onCompare ? (
-                <Link href="/compare?start=1" className="btn btn-primary btn-block">
-                  Start comparing
+          <nav className="desktop-nav" aria-label="Primary navigation">
+            {NAV_LINKS.map((link) => {
+              const active = isActive(pathname, link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`nav-link ${active ? "is-active" : ""}`}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {active ? (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      className="nav-active-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  ) : null}
+                  <span>{link.label}</span>
                 </Link>
-              ) : null}
-            </motion.nav>
-          ) : null}
-        </AnimatePresence>
-      </div>
-    </header>
+              );
+            })}
+          </nav>
+
+          <div className="header-actions-wrap">
+            {!onCompare ? (
+              <Link
+                href="/compare?start=1"
+                className="btn btn-primary btn-small header-cta"
+              >
+                Start comparing
+              </Link>
+            ) : null}
+            <button
+              type="button"
+              className="menu-toggle"
+              onClick={() => setOpen(true)}
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
+              aria-label="Open navigation menu"
+            >
+              <span className="hamburger-line" />
+              <span className="hamburger-line" />
+              <span className="hamburger-line" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            id="mobile-navigation"
+            className="mobile-menu-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="mobile-menu-top">
+              <BrandLink />
+              <button
+                type="button"
+                className="mobile-menu-close"
+                onClick={() => setOpen(false)}
+              >
+                Close
+              </button>
+            </div>
+            <nav className="mobile-menu-links" aria-label="Mobile navigation links">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`mobile-menu-link ${
+                    isActive(pathname, link.href) ? "is-active" : ""
+                  }`}
+                  onClick={() => setOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+            {!onCompare ? (
+              <Link
+                href="/compare?start=1"
+                className="btn btn-primary btn-large mobile-menu-cta"
+                onClick={() => setOpen(false)}
+              >
+                Start comparing
+              </Link>
+            ) : null}
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </>
   );
 }

@@ -1,7 +1,8 @@
 # Devpost submission copy
 
-Status: submitted on Devpost. This file reflects the updated production UI,
-new domain, new multi-page architecture, and new demo video.
+Status: submitted on Devpost. This file reflects the production UI with Poppins
+typography, the provided logo, an icon-free interface, clean /compare URLs,
+PDF report download, and the new Kenyan voiceover demo video.
 
 Public project page: https://devpost.com/software/aidatlas-ojpwbt
 
@@ -24,7 +25,7 @@ James Ngandu (@mukuvi), solo. One team member, same division.
 ## "Try it out" links
 
 - Live demo: https://getaidatlas.vercel.app
-- Demo video, YouTube unlisted: https://youtu.be/WMrN1hLU1sI
+- Demo video, YouTube unlisted: https://youtu.be/Ph6TiVXtl2M
 - Demo video, direct MP4: https://getaidatlas.vercel.app/aidatlas-demo.mp4
 - GitHub repository: https://github.com/mukuvi/cosmo-hacks-2026
 - GradBuddy API docs: https://uat.gradbuddy.io/developers
@@ -43,7 +44,7 @@ Up to 25 tags, each 64 characters or fewer:
 7. GradBuddy Plan API
 8. Node.js
 9. CSS
-10. lucide-react
+10. jsPDF
 11. Framer Motion
 12. Vitest
 13. Playwright
@@ -53,7 +54,7 @@ Up to 25 tags, each 64 characters or fewer:
 ## Project story
 
 **Live demo:** https://getaidatlas.vercel.app
-**Demo video:** https://youtu.be/WMrN1hLU1sI
+**Demo video:** https://youtu.be/Ph6TiVXtl2M
 **Code:** https://github.com/mukuvi/cosmo-hacks-2026
 
 ## Inspiration
@@ -73,13 +74,13 @@ AidAtlas turns up to four college and major offers into a side-by-side compariso
 - Compare offers with an accessible chart that switches between borrowed, repaid, monthly payment, and yearly aid.
 - Read automatic insights such as lowest borrowing, lowest monthly payment, where paying minimums costs more, and a warning when an offer has no workable plan.
 - Open the signed GradBuddy plan for every offer.
-- Share a comparison link or print a clean report. The app works on mobile and needs no account.
+- Share a comparison link or download a clean PDF report with the logo, comparison table, insights, and offer details. The address bar stays clean on /compare.
 
-The product is a multi-page site with dedicated Home, Compare, How it works, and Privacy pages, a shared navigation with animated active states, and a production-ready footer.
+The product is a multi-page site with dedicated Home, Compare, How it works, and Privacy pages, a shared navigation with animated active states, a full-screen mobile menu, and a production-ready footer with an automatic copyright year.
 
 ## How I built it
 
-AidAtlas is a Next.js 16 App Router app written in TypeScript with React 19. Validation uses Zod. Styling is a custom dark glass CSS system with self-hosted Fraunces and DM Sans fonts, lucide icons, and custom accessible charts and tables. Framer Motion powers page transitions, scroll reveals, animated numbers, chart bars, drawer springs, and toast notifications while respecting reduced motion.
+AidAtlas is a Next.js 16 App Router app written in TypeScript with React 19. Validation uses Zod. Styling is a custom dark neutral CSS system with self-hosted Poppins typography, the provided AidAtlas logo and PNG favicons, an icon-free interface, and custom accessible charts and tables. Framer Motion powers page transitions, scroll reveals, a typed home headline, animated numbers, chart bars, drawer springs, and toast notifications while respecting reduced motion. jsPDF generates the downloadable report with embedded Poppins fonts and the AidAtlas logo.
 
 The server has four route handlers:
 
@@ -88,9 +89,9 @@ The server has four route handlers:
 - GET /api/colleges/[unitId]/majors loads majors for a college and degree type.
 - GET /api/health checks the app and GradBuddy health.
 
-The browser stores the current scenario in localStorage and can encode it in a share URL under /compare. There is no database and no login. Plan results are cached in memory by request key so editing one offer does not recalculate the others.
+The browser stores the current scenario in localStorage and can encode it in a share URL under /compare. Opening a sample or editing a comparison keeps the visible /compare address clean, while copying a share link still provides a link that reopens the scenario. There is no database and no login. Plan results are cached in memory by request key so editing one offer does not recalculate the others.
 
-The site also includes SEO metadata, canonical URLs, Open Graph and Twitter cards, a 1200x630 social image, JSON-LD structured data, a sitemap, robots rules, a web manifest, and generated favicons.
+The site also includes SEO metadata, canonical URLs, Open Graph and Twitter cards, a 1200x630 social image, JSON-LD structured data, a sitemap, robots rules, a web manifest, and PNG favicons built from the provided logo.
 
 ## How the GradBuddy API is used
 
@@ -106,7 +107,7 @@ AidAtlas also uses GradBuddy's own explanation text, estimate metadata, signed p
 - Preserving GradBuddy's estimated grant when adding outside scholarships.
 - Handling no-plan results honestly instead of displaying fake zeros.
 - Keeping family income and profile data out of server storage while still allowing shareable comparisons.
-- Building a multipage experience with smooth motion that still stays fast, accessible, readable on phones, and printable for counselors.
+- Building a multipage experience with smooth motion that still stays fast, accessible, readable on phones, and easy to hand to counselors as a clean PDF.
 - Validating inputs and limiting request rates without making the experience feel heavy.
 
 ## What I learned
@@ -121,7 +122,7 @@ AidAtlas also uses GradBuddy's own explanation text, estimate metadata, signed p
 
 - Save multiple named scenarios in the browser for a student to revisit.
 - Add a side-by-side award letter checklist for counselors.
-- Add optional PDF export for a comparison report.
+- Add saved report history for comparing award letters over time.
 - Add a comparison of in-state and out-of-state housing scenarios in one view.
 - Add a counselor mode with a simpler read-only share page.
 
@@ -137,11 +138,11 @@ Solo entry by James Ngandu (@mukuvi), competing in the College+ division. All wo
 
 - [x] Project name: AidAtlas
 - [x] Elevator pitch: 150 characters
-- [x] Thumbnail: public/screenshots/thumbnail.png, 3:2 ratio, updated to new UI
+- [x] Thumbnail: public/screenshots/thumbnail.png, 3:2 ratio, updated to the icon-free Poppins UI with the new logo
 - [x] Image gallery: updated comparison, editor, and mobile screenshots
 - [x] Built with tags added, including Framer Motion and SEO
 - [x] Try it out links: live demo, YouTube video, and GitHub
-- [x] Video demo: 2:21, male narrator, states College+ division in first 15 seconds
+- [x] Video demo: 2:30, Kenyan male narrator, states College+ division in first 15 seconds
 - [x] Public GitHub repository linked
 - [x] Division selected: College+
 - [x] Teammates confirmed: solo, James Ngandu

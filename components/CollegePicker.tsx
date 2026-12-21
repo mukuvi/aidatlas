@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Landmark, LoaderCircle, MapPin, Search } from "lucide-react";
 import { searchColleges } from "@/lib/client";
 import { DEGREE_LABELS } from "@/lib/schemas";
 import type { CollegeSummary } from "@/lib/types";
@@ -58,19 +57,19 @@ export function CollegePicker({
   if (selected) {
     return (
       <div className="selected-entity">
-        <div className="selected-entity-icon">
-          <Landmark size={20} aria-hidden="true" />
-        </div>
         <div className="selected-entity-body">
           <span className="field-label">College</span>
           <strong>{selected.name}</strong>
           <span className="muted-line">
-            <MapPin size={13} aria-hidden="true" />
-            {[selected.city, selected.state].filter(Boolean).join(", ")}
-            {selected.sector ? ` · ${selected.sector === "public" ? "Public" : "Private"}` : ""}
-            {selected.degrees?.length
-              ? ` · ${selected.degrees.map((d) => DEGREE_LABELS[d] ?? d).join(", ")}`
-              : ""}
+            {[
+              [selected.city, selected.state].filter(Boolean).join(", "),
+              selected.sector === "public" ? "Public" : selected.sector === "private" ? "Private" : "",
+              selected.degrees?.length
+                ? selected.degrees.map((d) => DEGREE_LABELS[d] ?? d).join(", ")
+                : "",
+            ]
+              .filter(Boolean)
+              .join(", ")}
           </span>
         </div>
         <button
@@ -90,7 +89,6 @@ export function CollegePicker({
         College
       </label>
       <div className="search-input-wrap">
-        <Search size={17} aria-hidden="true" />
         <input
           id={inputId}
           type="search"
@@ -100,14 +98,13 @@ export function CollegePicker({
           onChange={(event) => setQuery(event.target.value)}
           autoComplete="off"
         />
-        {status === "loading" ? (
-          <LoaderCircle className="spin" size={17} aria-hidden="true" />
-        ) : null}
       </div>
       <p className="field-hint">
-        {query.trim()
-          ? `Showing matches for "${query.trim()}".`
-          : "Popular starting points. Search all 5,900+ US colleges and universities."}
+        {status === "loading"
+          ? "Loading colleges..."
+          : query.trim()
+            ? `Showing matches for "${query.trim()}".`
+            : "Popular starting points. Search all 5,900+ US colleges and universities."}
       </p>
       {status === "error" ? (
         <div className="inline-alert" role="alert">
@@ -132,9 +129,12 @@ export function CollegePicker({
                 <span className="picker-option-main">
                   <strong>{college.name}</strong>
                   <span>
-                    <MapPin size={12} aria-hidden="true" />
-                    {[college.city, college.state].filter(Boolean).join(", ")}
-                    {college.sector ? ` · ${college.sector === "public" ? "Public" : "Private"}` : ""}
+                    {[
+                      [college.city, college.state].filter(Boolean).join(", "),
+                      college.sector === "public" ? "Public" : college.sector === "private" ? "Private" : "",
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}
                   </span>
                 </span>
                 <span className="picker-option-meta">

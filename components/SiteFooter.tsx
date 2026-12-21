@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { AtlasMark } from "./AtlasMark";
+import { DynamicYear } from "./DynamicYear";
 
 export function SiteFooter() {
   return (
@@ -13,10 +13,6 @@ export function SiteFooter() {
             Clear, side-by-side college cost plans for students, families, and
             the people who guide them.
           </p>
-          <span className="footer-pill">
-            <span className="status-dot" aria-hidden="true" />
-            Live plans powered by GradBuddy
-          </span>
         </div>
 
         <div className="footer-column">
@@ -33,21 +29,17 @@ export function SiteFooter() {
             target="_blank"
             rel="noreferrer"
           >
-            GradBuddy Plan API <ExternalLink size={13} aria-hidden="true" />
+            GradBuddy Plan API
           </a>
           <a
             href="https://github.com/mukuvi/cosmo-hacks-2026"
             target="_blank"
             rel="noreferrer"
           >
-            GitHub repository <ExternalLink size={13} aria-hidden="true" />
+            GitHub repository
           </a>
-          <a
-            href="https://youtu.be/WMrN1hLU1sI"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Watch the demo <ArrowUpRight size={14} aria-hidden="true" />
+          <a href="https://youtu.be/Ph6TiVXtl2M" target="_blank" rel="noreferrer">
+            Watch the demo
           </a>
         </div>
 
@@ -58,14 +50,12 @@ export function SiteFooter() {
             official financial aid offers. Confirm aid, costs, and loan terms
             with each college.
           </p>
-          <p>
-            No account required. Profiles stay in your browser and are never
-            saved on our servers.
-          </p>
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 AidAtlas. All rights reserved.</span>
+        <span>
+          © <DynamicYear /> AidAtlas. All rights reserved.
+        </span>
         <span>Built for students, families, and counselors.</span>
       </div>
     </footer>

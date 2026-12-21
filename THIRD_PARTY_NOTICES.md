@@ -8,7 +8,6 @@ respective authors.
 - Next.js, React, React DOM: MIT License
 - Framer Motion: MIT License
 - Zod: MIT License
-- lucide-react: ISC License
 
 ## Development dependencies
 
@@ -17,11 +16,9 @@ respective authors.
 
 ## Fonts
 
-- DM Sans, Google Fonts: SIL Open Font License 1.1
-- Fraunces, Google Fonts: SIL Open Font License 1.1
+- Poppins, Google Fonts: SIL Open Font License 1.1
 
-Both font families are self-hosted from the Latin subsets served by Google
-Fonts.
+Poppins is self-hosted for the site interface and for generated PDF reports.
 
 ## Data and planning API
 

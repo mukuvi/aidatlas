@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronLeft, Plus, Trash2 } from "lucide-react";
 import { makeId } from "@/lib/client";
 import { DEGREE_LABELS, HOUSING_OPTIONS } from "@/lib/schemas";
 import type {
@@ -153,7 +152,6 @@ export function OfferForm({
           className="btn btn-small btn-ghost"
           onClick={onCancel}
         >
-          <ChevronLeft size={15} aria-hidden="true" />
           All offers
         </button>
       </div>
@@ -224,7 +222,6 @@ export function OfferForm({
                 onClick={addScholarship}
                 disabled={scholarships.length >= 5}
               >
-                <Plus size={14} aria-hidden="true" />
                 Add award
               </button>
             </div>
@@ -286,11 +283,11 @@ export function OfferForm({
                     </label>
                     <button
                       type="button"
-                      className="icon-button scholarship-remove"
+                      className="btn btn-small btn-ghost scholarship-remove"
                       aria-label={`Remove award ${index + 1}`}
                       onClick={() => removeScholarship(row.id)}
                     >
-                      <Trash2 size={16} aria-hidden="true" />
+                      Remove
                     </button>
                   </div>
                 ))}
@@ -333,7 +330,6 @@ export function OfferForm({
             majors from GradBuddy.
           </p>
           <button type="button" className="btn btn-ghost" onClick={onCancel}>
-            <ChevronLeft size={15} aria-hidden="true" />
             Back to offers
           </button>
         </div>

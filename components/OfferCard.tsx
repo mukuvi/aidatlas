@@ -2,16 +2,6 @@
 
 import { useId, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  BadgeCheck,
-  ChevronDown,
-  CircleAlert,
-  LoaderCircle,
-  MapPin,
-  Pencil,
-  RefreshCw,
-} from "lucide-react";
 import type { ComparisonItem, PlanMetrics } from "@/lib/compare";
 import { formatCurrency } from "@/lib/format";
 import { DEGREE_LABELS, HOUSING_OPTIONS } from "@/lib/schemas";
@@ -78,10 +68,9 @@ function CardHeader({
       ) : null}
       <h3>{offer.college.name}</h3>
       <p className="offer-location">
-        <MapPin size={14} aria-hidden="true" />
         {locationLine(offer)}
         {offer.college.sector
-          ? ` · ${offer.college.sector === "public" ? "Public" : "Private"}`
+          ? `, ${offer.college.sector === "public" ? "Public" : "Private"}`
           : ""}
       </p>
       <div className="offer-meta-tags">
@@ -123,10 +112,7 @@ export function OfferCard({
         data-testid={`offer-card-${offer.id}`}
       >
         <CardHeader offer={offer} />
-        <div className="loading-pill">
-          <LoaderCircle className="spin" size={15} aria-hidden="true" />
-          Building plan with GradBuddy
-        </div>
+        <div className="loading-pill">Building plan with GradBuddy</div>
         <div className="skeleton skeleton-main" />
         <div className="skeleton-grid">
           <div className="skeleton" />
@@ -154,11 +140,8 @@ export function OfferCard({
       >
         <CardHeader offer={offer} />
         <div className="offer-error" role="alert">
-          <CircleAlert size={20} aria-hidden="true" />
-          <div>
-            <strong>Could not build this plan</strong>
-            <p>{message}</p>
-          </div>
+          <strong>Could not build this plan</strong>
+          <p>{message}</p>
         </div>
         <p className="offer-error-note">
           Your other offers are still safe to compare. Try this plan again, or
@@ -166,11 +149,9 @@ export function OfferCard({
         </p>
         <div className="offer-card-actions secondary-actions">
           <button type="button" className="btn btn-primary" onClick={onRetry}>
-            <RefreshCw size={15} aria-hidden="true" />
             Try again
           </button>
           <button type="button" className="btn btn-ghost" onClick={onEdit}>
-            <Pencil size={14} aria-hidden="true" />
             Edit offer
           </button>
         </div>
@@ -192,21 +173,15 @@ export function OfferCard({
 
       {noPlan ? (
         <div className="plan-banner plan-banner-warning">
-          <CircleAlert size={19} aria-hidden="true" />
-          <div>
-            <strong>{plan.explanation.title}</strong>
-            <p>{plan.explanation.lead}</p>
-          </div>
+          <strong>{plan.explanation.title}</strong>
+          <p>{plan.explanation.lead}</p>
         </div>
       ) : null}
 
       {noLoans ? (
         <div className="plan-banner plan-banner-success">
-          <BadgeCheck size={19} aria-hidden="true" />
-          <div>
-            <strong>{plan.explanation.title}</strong>
-            <p>{plan.explanation.lead}</p>
-          </div>
+          <strong>{plan.explanation.title}</strong>
+          <p>{plan.explanation.lead}</p>
         </div>
       ) : null}
 
@@ -325,7 +300,6 @@ export function OfferCard({
         rel="noreferrer"
       >
         Open GradBuddy plan
-        <ArrowUpRight size={16} aria-hidden="true" />
       </a>
 
       <div className="offer-card-actions">
@@ -336,11 +310,6 @@ export function OfferCard({
           aria-controls={detailsId}
           onClick={() => setDetailsOpen((open) => !open)}
         >
-          <ChevronDown
-            size={15}
-            aria-hidden="true"
-            className={detailsOpen ? "chevron-open" : ""}
-          />
           {detailsOpen ? "Hide details" : "Why this plan?"}
         </button>
         <button
@@ -348,7 +317,6 @@ export function OfferCard({
           className="btn btn-ghost btn-small"
           onClick={onEdit}
         >
-          <Pencil size={14} aria-hidden="true" />
           Edit offer
         </button>
       </div>

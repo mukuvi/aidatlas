@@ -9,7 +9,6 @@ import {
   useState,
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertTriangle, CheckCircle2, Info, X } from "lucide-react";
 
 type ToastTone = "success" | "info" | "warning";
 
@@ -37,12 +36,6 @@ export function useToast(): ToastContextValue {
   return context;
 }
 
-const TONE_ICON = {
-  success: CheckCircle2,
-  info: Info,
-  warning: AlertTriangle,
-} as const;
-
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const counter = useRef(0);
@@ -66,15 +59,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div
-        className="toast-region"
-        aria-live="polite"
-        aria-atomic="false"
-      >
+      <div className="toast-region" aria-live="polite" aria-atomic="false">
         <AnimatePresence initial={false}>
           {toasts.map((toast) => {
             const tone = toast.tone ?? "success";
-            const Icon = TONE_ICON[tone];
             return (
               <motion.div
                 key={toast.id}
@@ -85,9 +73,6 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 transition={{ type: "spring", stiffness: 420, damping: 32 }}
                 layout
               >
-                <span className="toast-icon">
-                  <Icon size={18} aria-hidden="true" />
-                </span>
                 <div className="toast-copy">
                   <strong>{toast.title}</strong>
                   {toast.description ? <span>{toast.description}</span> : null}
@@ -96,9 +81,8 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                   type="button"
                   className="toast-close"
                   onClick={() => dismiss(toast.id)}
-                  aria-label="Dismiss notification"
                 >
-                  <X size={15} aria-hidden="true" />
+                  Close
                 </button>
                 <motion.span
                   className="toast-progress"

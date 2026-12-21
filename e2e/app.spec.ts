@@ -159,7 +159,7 @@ test("home page loads a live sample, compares offers, and shares the result", as
   await expectNoHorizontalOverflow(page);
 
   await page.getByRole("link", { name: /see a live sample/i }).click();
-  await expect(page).toHaveURL(/\/compare\?s=/);
+  await expect(page).toHaveURL(/\/compare$/);
   await expect(page.locator(".status-pill")).toContainText("All 3 plans updated", {
     timeout: 15000,
   });
@@ -288,7 +288,7 @@ test("builds a comparison from scratch with the drawer", async ({ page }) => {
   await expect(drawer.getByText("1 offer ready to compare")).toBeVisible();
 
   await drawer.getByRole("button", { name: /save comparison/i }).click();
-  await expect(page).toHaveURL(/\/compare\?s=/);
+  await expect(page).toHaveURL(/\/compare$/);
   await expect(page.locator(".status-pill")).toContainText("All 1 plan updated", {
     timeout: 15000,
   });
@@ -356,6 +356,26 @@ test("shows a warning insight for an offer without a workable plan", async ({ pa
     "does not have a workable plan yet",
   );
   await expect(page.locator(".chart-noplan")).toHaveCount(1);
+});
+
+test("downloads a clean PDF report without the long compare URL", async ({ page }) => {
+  await mockApis(page);
+  await page.goto("/compare?sample=1");
+  await expect(page.locator(".status-pill")).toContainText("All 3 plans updated", {
+    timeout: 15000,
+  });
+  await expect(page).toHaveURL(/\/compare$/);
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: /download pdf/i }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
+  const path = await download.path();
+  expect(path).toBeTruthy();
+  const fs = await import("node:fs/promises");
+  const stat = await fs.stat(path!);
+  expect(stat.size).toBeGreaterThan(8000);
+  const head = (await fs.readFile(path!)).subarray(0, 5).toString("utf8");
+  expect(head).toBe("%PDF-");
 });
 
 test("multipage navigation, production copy, and SEO routes work", async ({

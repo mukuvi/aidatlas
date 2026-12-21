@@ -1,27 +1,3 @@
-@font-face {
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "DM Sans";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/dm-sans-italic-latin.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 500 800;
-  font-display: swap;
-  src: url("/fonts/fraunces-latin.woff2") format("woff2");
-}
-
 :root {
   --bg: #06101d;
   --bg-deep: #040b14;
@@ -42,8 +18,8 @@
   --coral: #ff8e6b;
   --gold: #ffd166;
   --danger: #ff8b7d;
-  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --shadow-md: 0 24px 60px -34px rgba(0, 0, 0, 0.85);
   --shadow-lg: 0 36px 90px -34px rgba(0, 0, 0, 0.92);
   --glow-lime: 0 18px 44px -16px rgba(200, 242, 107, 0.55);
@@ -4480,5 +4456,690 @@ svg {
   .offer-metrics div,
   .profile-chip-grid div {
     background: #f5f5f5 !important;
+  }
+}
+
+/* Final typography, logo, menu, and icon free refinements */
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/poppins-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/poppins-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/poppins-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/poppins-700.woff2") format("woff2");
+}
+
+:root {
+  --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.brand {
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  display: block;
+  object-fit: contain;
+  flex: none;
+}
+
+.brand-word {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.brand-compact .brand-logo {
+  width: 38px;
+  height: 38px;
+}
+
+.btn {
+  border-radius: 12px;
+}
+
+.btn-primary {
+  background: var(--lime);
+  box-shadow: 0 14px 34px -18px rgba(200, 242, 107, 0.6);
+}
+
+.btn-primary:hover {
+  background: var(--lime-bright);
+  filter: none;
+  box-shadow: 0 18px 40px -20px rgba(200, 242, 107, 0.7);
+}
+
+.btn-secondary,
+.btn-glass {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-secondary:hover,
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.btn:disabled {
+  box-shadow: none;
+}
+
+.home-title {
+  font-family: var(--font-sans);
+  font-size: clamp(42px, 5.4vw, 74px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.home-title-accent {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--lime-bright);
+  padding-bottom: 0;
+}
+
+.subpage-title,
+.section-title,
+.compare-heading h1,
+.compare-empty-copy h1 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.text-gradient {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--lime-bright);
+}
+
+.hero-eyebrow {
+  display: none;
+}
+
+.hero-aurora-two {
+  background: radial-gradient(circle, rgba(111, 211, 255, 0.12), transparent 64%);
+}
+
+.home-stats-inner {
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: none;
+}
+
+.stat-item strong,
+.stat-item:nth-child(1) strong,
+.stat-item:nth-child(2) strong,
+.stat-item:nth-child(3) strong,
+.stat-item:nth-child(4) strong {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.feature-card,
+.step-card,
+.metric-explain-card,
+.privacy-card,
+.insight-card,
+.chart-card,
+.offer-card,
+.profile-panel,
+.workflow-panel,
+.api-panel,
+.privacy-flow-panel,
+.compare-empty,
+.cta-panel,
+.not-found-card,
+.compare-empty-panel,
+.profile-summary,
+.offers-list-view,
+.offer-form,
+.privacy-list-card {
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: none;
+}
+
+.feature-card:hover,
+.offer-card:hover {
+  box-shadow: none;
+}
+
+.feature-card,
+.workflow-point,
+.step-card,
+.metric-explain-card,
+.privacy-card,
+.insight-card,
+.next-card {
+  padding: 26px;
+}
+
+.feature-card h3 {
+  margin-bottom: 10px;
+}
+
+.workflow-points {
+  gap: 14px;
+}
+
+.workflow-point {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.api-flow-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+ul {
+  list-style: none;
+  margin-top: 0;
+  padding-left: 0;
+}
+
+.compare-empty-panel ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.compare-empty-panel li {
+  padding: 0;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.compare-empty-panel li::before {
+  display: none;
+  content: none;
+}
+
+.privacy-list-card ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.privacy-list-card li {
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+
+.privacy-flow-step {
+  display: block;
+}
+
+.privacy-flow-step h3 {
+  margin-top: 0;
+}
+
+.detail-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.fix-list li {
+  padding-left: 0;
+  box-shadow: none;
+}
+
+.fix-list li + li {
+  margin-top: 10px;
+}
+
+.api-flow i {
+  display: none;
+}
+
+.faq-item summary {
+  cursor: pointer;
+}
+
+.faq-toggle {
+  flex: none;
+  color: var(--lime-bright);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.faq-toggle::before {
+  content: "View";
+}
+
+.faq-item[open] .faq-toggle::before {
+  content: "Hide";
+}
+
+.faq-plus {
+  display: none;
+}
+
+.insight-card h3 {
+  margin-top: 8px;
+}
+
+.insight-card .insight-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.panel-label {
+  font-family: var(--font-sans);
+}
+
+.next-icon,
+.insight-icon,
+.feature-icon,
+.step-icon,
+.step-card-icon,
+.step-big-number,
+.offers-empty-icon,
+.offer-list-icon,
+.selected-entity-icon,
+.selected-major-check,
+.offers-empty-icon,
+.toast-icon,
+.hero-trust,
+.footer-pill {
+  display: none;
+}
+
+.offer-main,
+.offer-metrics div,
+.profile-chip-grid div {
+  background: rgba(6, 16, 29, 0.42);
+}
+
+.offer-badge,
+.offer-meta-tags span,
+.badge {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink-soft);
+}
+
+.badge-lowest-borrowing,
+.badge-success {
+  background: rgba(200, 242, 107, 0.14);
+  color: var(--lime-bright);
+}
+
+.badge-lowest-monthly {
+  background: rgba(111, 211, 255, 0.13);
+  color: var(--sky);
+}
+
+.badge-most-aid {
+  background: rgba(255, 209, 102, 0.13);
+  color: var(--gold);
+}
+
+.badge-warning {
+  background: rgba(255, 142, 107, 0.15);
+  color: var(--coral);
+}
+
+.offer-card-no-plan {
+  background: rgba(255, 142, 107, 0.07);
+}
+
+.offer-card-no-loans {
+  background: rgba(200, 242, 107, 0.06);
+}
+
+.status-pill {
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--ink-soft);
+}
+
+.status-pill.is-ready {
+  background: rgba(200, 242, 107, 0.1);
+  color: var(--lime-bright);
+}
+
+.status-pill.is-loading {
+  background: rgba(255, 209, 102, 0.09);
+  color: var(--gold);
+}
+
+.status-pill.is-warning {
+  background: rgba(255, 142, 107, 0.11);
+  color: var(--coral);
+}
+
+/* Full screen mobile navigation */
+
+.menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  flex: none;
+}
+
+.hamburger-line {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  width: 100vw;
+  height: 100dvh;
+  padding: 18px 22px 34px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-deep);
+  overflow-y: auto;
+}
+
+.mobile-menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.mobile-menu-close {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mobile-menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.mobile-menu-link {
+  padding: 13px 0;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: clamp(30px, 9vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.mobile-menu-link.is-active {
+  color: var(--ink);
+}
+
+.mobile-menu-cta {
+  width: 100%;
+  margin-top: 28px;
+}
+
+@media (max-width: 920px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+/* Drawer and form cleanup */
+
+.drawer-title-wrap .brand-logo {
+  width: 38px;
+  height: 38px;
+}
+
+.drawer-progress {
+  gap: 6px;
+}
+
+.progress-step {
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.progress-step.is-active {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+}
+
+.progress-number,
+.progress-count {
+  display: none;
+}
+
+.privacy-callout {
+  align-items: flex-start;
+}
+
+.search-input-wrap .search-input {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.search-input-wrap > svg:first-child,
+.search-input-wrap > .spin {
+  display: none;
+}
+
+.selected-entity {
+  padding: 12px 14px;
+}
+
+.selected-major {
+  padding: 10px 12px;
+}
+
+.add-offer-button > span:first-child {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  display: block;
+}
+
+.scholarship-row {
+  grid-template-columns: 1fr 148px auto 82px;
+}
+
+.scholarship-remove {
+  margin-bottom: 4px;
+}
+
+.offer-list-meta {
+  display: block;
+}
+
+/* Toasts without icons */
+
+.toast {
+  align-items: flex-start;
+  padding: 14px 16px 15px;
+}
+
+.toast-close {
+  width: auto;
+  height: auto;
+  padding: 2px 0;
+  border-radius: 6px;
+  color: var(--dim);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.toast-close:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  body::before,
+  body::after,
+  .site-header,
+  .site-footer,
+  .compare-actions,
+  .status-pill,
+  .chart-tabs,
+  .chart-table-details,
+  .offer-card-actions,
+  .offer-link-button,
+  .next-steps-section,
+  .method-note,
+  .toast-region,
+  .drawer-backdrop {
+    display: none !important;
+  }
+
+  .compare-page {
+    padding: 0;
+  }
+
+  .chart-card,
+  .insight-card,
+  .offer-card,
+  .profile-panel {
+    background: #fff !important;
+    color: #111 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .offer-grid {
+    display: block;
+  }
+
+  .offer-grid-motion {
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .offer-main,
+  .offer-metrics div,
+  .profile-chip-grid div {
+    background: #f4f6f8 !important;
+  }
+
+  .offer-main strong,
+  .offer-main > span,
+  .offer-card h3,
+  .offer-card strong,
+  .data-table th,
+  .data-table td,
+  .profile-panel h2,
+  .profile-chip-grid dd,
+  .insight-card h3,
+  .insight-card p,
+  .chart-head h2,
+  .chart-value,
+  .chart-name,
+  .offer-lead {
+    color: #111 !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-word {
+    font-size: 22px;
+  }
+
+  .home-title {
+    font-size: clamp(40px, 12vw, 56px);
+  }
+
+  .site-header {
+    padding: 10px 12px 0;
+  }
+
+  .site-header-inner {
+    padding: 8px 10px 8px 14px;
   }
 }

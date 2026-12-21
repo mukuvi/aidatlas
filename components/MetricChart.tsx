@@ -2,7 +2,6 @@
 
 import { useId, useState } from "react";
 import { motion } from "framer-motion";
-import { BarChart3 } from "lucide-react";
 import type { ComparisonItem, PlanMetrics } from "@/lib/compare";
 import { AnimatedNumber } from "./AnimatedNumber";
 
@@ -86,10 +85,7 @@ export function MetricChart({ items }: { items: ComparisonItem[] }) {
     >
       <div className="chart-head">
         <div>
-          <span className="panel-label">
-            <BarChart3 size={14} aria-hidden="true" />
-            Visual comparison
-          </span>
+          <span className="panel-label">Visual comparison</span>
           <h2 id={`${panelId}-title`}>{metric.label}</h2>
           <p className="chart-helper">{metric.helper}</p>
         </div>

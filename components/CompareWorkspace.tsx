@@ -3,19 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowRight,
-  BadgeCheck,
-  Layers,
-  LoaderCircle,
-  Play,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
-import {
   ApiClientError,
   offerRequestKey,
   requestPlan,
 } from "@/lib/client";
+import { generateComparisonPdf } from "@/lib/pdf";
 import { sampleScenario } from "@/lib/sample";
 import { decodeScenario, encodeScenario } from "@/lib/share";
 import type { OfferInput, PlanAnswer, Scenario } from "@/lib/types";
@@ -103,20 +95,15 @@ export function CompareWorkspace() {
     if (!hydrated) return;
     try {
       if (scenario) {
-        const encoded = encodeScenario(scenario);
-        window.localStorage.setItem(STORAGE_KEY, encoded);
-        const url = new URL(window.location.href);
-        url.pathname = "/compare";
-        url.search = "";
-        url.searchParams.set("s", encoded);
-        window.history.replaceState({}, "", url.toString());
+        window.localStorage.setItem(STORAGE_KEY, encodeScenario(scenario));
       } else {
         window.localStorage.removeItem(STORAGE_KEY);
-        const url = new URL(window.location.href);
-        url.pathname = "/compare";
-        url.search = "";
-        window.history.replaceState({}, "", url.toString());
       }
+      const url = new URL(window.location.href);
+      url.pathname = "/compare";
+      url.search = "";
+      url.hash = "";
+      window.history.replaceState({}, "", url.toString());
     } catch {
       // Keep working in memory when storage is unavailable.
     }
@@ -260,7 +247,6 @@ export function CompareWorkspace() {
     if (!scenario) return;
     const encoded = encodeScenario(scenario);
     const url = `${window.location.origin}/compare?s=${encoded}`;
-    window.history.replaceState({}, "", url);
     let copied = false;
     try {
       if (navigator.clipboard?.writeText) {
@@ -285,17 +271,37 @@ export function CompareWorkspace() {
         copied = false;
       }
     }
+    if (!copied) {
+      window.prompt("Copy your share link:", url);
+    }
     pushToast({
       title: copied ? "Share link copied" : "Share link ready",
       description: copied
         ? "It includes the profile numbers you entered."
-        : "The link is in your address bar.",
+        : "Copy the link from the prompt and share it with someone you trust.",
       tone: "success",
     });
   }
 
-  function handlePrint() {
-    window.print();
+  async function handleDownloadPdf() {
+    if (!scenario) return;
+    try {
+      await generateComparisonPdf(scenario, states);
+      pushToast({
+        title: "PDF downloaded",
+        description: "Your clean comparison report is ready.",
+        tone: "success",
+      });
+    } catch (error) {
+      pushToast({
+        title: "Could not create the PDF",
+        description:
+          error instanceof Error
+            ? error.message
+            : "Please try again in a moment.",
+        tone: "warning",
+      });
+    }
   }
 
   function handleRetry() {
@@ -311,9 +317,7 @@ export function CompareWorkspace() {
     return (
       <main className="compare-page">
         <div className="app-boot" role="status" aria-live="polite">
-          <span className="boot-mark" aria-hidden="true" />
-          <LoaderCircle className="spin" size={20} aria-hidden="true" />
-          <span>Opening AidAtlas...</span>
+          <span>Loading...</span>
         </div>
       </main>
     );
@@ -330,7 +334,7 @@ export function CompareWorkspace() {
             onEditProfile={openEditProfile}
             onEditOffer={openEditOffer}
             onShare={handleShare}
-            onPrint={handlePrint}
+            onDownloadPdf={handleDownloadPdf}
             onReset={handleReset}
             onRetry={handleRetry}
           />
@@ -344,17 +348,10 @@ export function CompareWorkspace() {
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="compare-empty-copy">
-              <span className="hero-eyebrow">
-                <Sparkles size={14} aria-hidden="true" />
-                Your comparison starts here
-              </span>
-              <h1>
-                See the real number behind every college offer.
-              </h1>
+              <h1>See the real number behind every college offer.</h1>
               <p>
                 Add one shared profile, bring up to four college offers, and
-                compare real GradBuddy loan plans side by side. No account and
-                nothing saved on our servers.
+                compare real GradBuddy loan plans side by side.
               </p>
               <div className="hero-actions">
                 <button
@@ -363,33 +360,17 @@ export function CompareWorkspace() {
                   onClick={openFirstRun}
                 >
                   Build my comparison
-                  <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   className="btn btn-secondary btn-large"
                   onClick={handleSample}
                 >
-                  <Play size={16} aria-hidden="true" />
                   Load a live sample
                 </button>
               </div>
-              <ul className="hero-trust">
-                <li>
-                  <ShieldCheck size={15} aria-hidden="true" />
-                  No account needed
-                </li>
-                <li>
-                  <BadgeCheck size={15} aria-hidden="true" />
-                  Real GradBuddy plans
-                </li>
-              </ul>
             </div>
             <div className="compare-empty-panel">
-              <div className="empty-panel-head">
-                <span className="stage-number">01</span>
-                <Layers size={19} aria-hidden="true" />
-              </div>
               <h2>What you will see</h2>
               <ul>
                 <li>Total borrowed for each offer</li>

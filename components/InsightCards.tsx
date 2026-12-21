@@ -1,22 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  CalendarClock,
-  CircleAlert,
-  CircleDollarSign,
-  PiggyBank,
-  TrendingUp,
-} from "lucide-react";
 import type { Insight } from "@/lib/compare";
-
-function InsightIcon({ id }: { id: string }) {
-  if (id === "borrowing") return <PiggyBank size={20} aria-hidden="true" />;
-  if (id === "monthly") return <CalendarClock size={20} aria-hidden="true" />;
-  if (id === "minimums") return <TrendingUp size={20} aria-hidden="true" />;
-  if (id === "no-plan") return <CircleAlert size={20} aria-hidden="true" />;
-  return <CircleDollarSign size={20} aria-hidden="true" />;
-}
 
 export function InsightCards({ insights }: { insights: Insight[] }) {
   if (insights.length === 0) return null;
@@ -46,12 +31,7 @@ export function InsightCards({ insights }: { insights: Insight[] }) {
             }}
             whileHover={{ y: -4 }}
           >
-            <div className="insight-top">
-              <span className="insight-icon">
-                <InsightIcon id={insight.id} />
-              </span>
-              <span className="insight-eyebrow">{insight.eyebrow}</span>
-            </div>
+            <span className="insight-eyebrow">{insight.eyebrow}</span>
             <h3>{insight.title}</h3>
             <p>{insight.body}</p>
           </motion.article>

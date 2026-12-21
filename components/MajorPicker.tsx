@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { Check, LoaderCircle, Search } from "lucide-react";
 import { loadMajors } from "@/lib/client";
 import { formatCurrency } from "@/lib/format";
 import type { CollegeSummary, DegreeType, MajorSummary } from "@/lib/types";
@@ -97,22 +96,18 @@ export function MajorPicker({
       </label>
       {selected ? (
         <div className="selected-major">
-          <span className="selected-major-check">
-            <Check size={14} aria-hidden="true" />
-          </span>
           <div>
             <strong>{selected.name}</strong>
             <span>
               CIP {selected.cip_code}
               {selected.pay?.amount
-                ? ` · ${formatCurrency(selected.pay.amount)} first-year pay estimate`
+                ? `, ${formatCurrency(selected.pay.amount)} first-year pay estimate`
                 : ""}
             </span>
           </div>
         </div>
       ) : null}
       <div className="search-input-wrap">
-        <Search size={17} aria-hidden="true" />
         <input
           id={inputId}
           type="search"
@@ -126,9 +121,6 @@ export function MajorPicker({
           onChange={(event) => setQuery(event.target.value)}
           autoComplete="off"
         />
-        {status === "loading" ? (
-          <LoaderCircle className="spin" size={17} aria-hidden="true" />
-        ) : null}
       </div>
       {status === "loading" ? (
         <p className="field-hint">Loading majors from GradBuddy...</p>

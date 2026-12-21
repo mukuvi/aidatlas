@@ -2,25 +2,14 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BadgeCheck,
-  Calculator,
-  Compass,
-  Layers,
-  Play,
-  ShieldCheck,
-  Sparkles,
-  TrendingDown,
-} from "lucide-react";
 import { Reveal } from "./Reveal";
 import { AnimatedNumber } from "./AnimatedNumber";
+import { TypedHeadline } from "./TypedHeadline";
 
 const previewOffers = [
   {
     name: "Carleton College",
-    subtitle: "Economics · Private",
+    subtitle: "Economics, Private",
     amount: 19265,
     width: 60,
     color: "lime",
@@ -28,14 +17,14 @@ const previewOffers = [
   },
   {
     name: "University of Minnesota",
-    subtitle: "Economics · Public",
+    subtitle: "Economics, Public",
     amount: 28752,
     width: 89,
     color: "sky",
   },
   {
     name: "Macalester College",
-    subtitle: "Economics · Private",
+    subtitle: "Economics, Private",
     amount: 32303,
     width: 100,
     color: "coral",
@@ -44,25 +33,19 @@ const previewOffers = [
 
 const features = [
   {
-    icon: Layers,
     accent: "sky",
     title: "One place for every offer",
     body: "Put up to four college and major combinations next to each other. Same profile, same assumptions, no spreadsheet guesswork.",
-    tag: "Side-by-side clarity",
   },
   {
-    icon: Calculator,
     accent: "lime",
     title: "Real plans, not rough guesses",
     body: "Every card comes from GradBuddy's optimizer, with estimated costs, aid, salary, borrowing, repayment, and a signed plan link.",
-    tag: "Powered by GradBuddy",
   },
   {
-    icon: Compass,
     accent: "coral",
     title: "Built to help you act",
     body: "See which offer borrows least, which has the lowest fixed monthly payment, and where paying only the minimum quietly costs more.",
-    tag: "Clear next steps",
   },
 ];
 
@@ -81,14 +64,7 @@ export function HomePage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="hero-eyebrow">
-              <Sparkles size={14} aria-hidden="true" />
-              College planning, made clear
-            </span>
-            <h1 className="home-title">
-              The college offer is real.
-              <span className="home-title-accent">The plan should be too.</span>
-            </h1>
+            <TypedHeadline />
             <p className="home-lede">
               AidAtlas turns confusing college aid letters into a clear
               side-by-side comparison. See what you&apos;ll actually borrow, pay
@@ -97,27 +73,11 @@ export function HomePage() {
             <div className="hero-actions">
               <Link href="/compare?start=1" className="btn btn-primary btn-large">
                 Start comparing
-                <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link href="/compare?sample=1" className="btn btn-secondary btn-large">
-                <Play size={16} aria-hidden="true" />
                 See a live sample
               </Link>
             </div>
-            <ul className="hero-trust" aria-label="Product highlights">
-              <li>
-                <ShieldCheck size={15} aria-hidden="true" />
-                No account needed
-              </li>
-              <li>
-                <ShieldCheck size={15} aria-hidden="true" />
-                Nothing saved on our servers
-              </li>
-              <li>
-                <BadgeCheck size={15} aria-hidden="true" />
-                Real GradBuddy plans
-              </li>
-            </ul>
           </motion.div>
 
           <motion.div
@@ -181,10 +141,7 @@ export function HomePage() {
                       />
                     </div>
                     {offer.badge ? (
-                      <span className="preview-badge">
-                        <TrendingDown size={12} aria-hidden="true" />
-                        {offer.badge}
-                      </span>
+                      <span className="preview-badge">{offer.badge}</span>
                     ) : null}
                   </motion.div>
                 ))}
@@ -215,9 +172,6 @@ export function HomePage() {
               animate={reduce ? undefined : { y: [0, -8, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <span className="floating-note-icon">
-                <BadgeCheck size={17} aria-hidden="true" />
-              </span>
               <div>
                 <strong>Carleton: $19,265 borrowed</strong>
                 <span>Private aid can beat the sticker price</span>
@@ -234,9 +188,6 @@ export function HomePage() {
                 delay: 0.7,
               }}
             >
-              <span className="floating-note-icon floating-note-icon-coral">
-                <Calculator size={17} aria-hidden="true" />
-              </span>
               <div>
                 <strong>Paying minimums costs more</strong>
                 <span>See the savings on every plan</span>
@@ -278,21 +229,14 @@ export function HomePage() {
         </Reveal>
 
         <div className="feature-grid">
-          {features.map((feature, index) => {
-            const Icon = feature.icon;
-            return (
-              <Reveal key={feature.title} delay={index * 0.08}>
-                <article className={`feature-card feature-${feature.accent}`}>
-                  <div className="feature-icon">
-                    <Icon size={22} aria-hidden="true" />
-                  </div>
-                  <span className="feature-tag">{feature.tag}</span>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.body}</p>
-                </article>
-              </Reveal>
-            );
-          })}
+          {features.map((feature, index) => (
+            <Reveal key={feature.title} delay={index * 0.08}>
+              <article className={`feature-card feature-${feature.accent}`}>
+                <h3>{feature.title}</h3>
+                <p>{feature.body}</p>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </section>
 
@@ -313,62 +257,31 @@ export function HomePage() {
               <div className="workflow-actions">
                 <Link href="/compare?sample=1" className="btn btn-primary">
                   Try the live sample
-                  <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 <Link href="/how-it-works" className="btn btn-secondary">
                   See how it works
-                  <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
               </div>
             </div>
             <div className="workflow-points">
               <div className="workflow-point">
-                <span>01</span>
                 <div>
                   <strong>Add your profile once</strong>
                   <p>Home state, income, and yearly contributions shape every offer.</p>
                 </div>
               </div>
               <div className="workflow-point">
-                <span>02</span>
                 <div>
                   <strong>Bring up to four offers</strong>
                   <p>Choose a college, degree, major, housing plan, and outside awards.</p>
                 </div>
               </div>
               <div className="workflow-point">
-                <span>03</span>
                 <div>
                   <strong>Compare and act</strong>
-                  <p>Open the signed GradBuddy plan, share a link, or print the report.</p>
+                  <p>Open the signed GradBuddy plan, share a link, or download the report.</p>
                 </div>
               </div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      <section className="home-section home-cta-section">
-        <Reveal>
-          <div className="cta-panel">
-            <div>
-              <span className="section-kicker">Ready when you are</span>
-              <h2 className="section-title">
-                Compare the offers. See the real monthly number.
-              </h2>
-              <p>
-                Start with your own numbers or load a sample comparison to see
-                the full experience in action.
-              </p>
-            </div>
-            <div className="cta-panel-actions">
-              <Link href="/compare?start=1" className="btn btn-primary btn-large">
-                Start comparing
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-              <Link href="/compare?sample=1" className="btn btn-glass btn-large">
-                Load the sample
-              </Link>
             </div>
           </div>
         </Reveal>

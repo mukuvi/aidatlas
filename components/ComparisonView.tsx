@@ -3,19 +3,6 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  BookOpen,
-  Check,
-  CircleAlert,
-  Info,
-  LoaderCircle,
-  Pencil,
-  Plus,
-  Printer,
-  Scale,
-  Share2,
-  SlidersHorizontal,
-} from "lucide-react";
 import { offerRequestKey } from "@/lib/client";
 import { buildInsights, compareResults, type OfferResult } from "@/lib/compare";
 import { formatCurrency } from "@/lib/format";
@@ -32,7 +19,7 @@ export function ComparisonView({
   onEditProfile,
   onEditOffer,
   onShare,
-  onPrint,
+  onDownloadPdf,
   onReset,
   onRetry,
 }: {
@@ -41,7 +28,7 @@ export function ComparisonView({
   onEditProfile: () => void;
   onEditOffer: (offerId: string) => void;
   onShare: () => void;
-  onPrint: () => void;
+  onDownloadPdf: () => void;
   onReset: () => void;
   onRetry: () => void;
 }) {
@@ -123,7 +110,6 @@ export function ComparisonView({
             className="btn btn-small btn-secondary"
             onClick={onEditProfile}
           >
-            <SlidersHorizontal size={15} aria-hidden="true" />
             Edit plan
           </button>
           <button
@@ -131,23 +117,21 @@ export function ComparisonView({
             className="btn btn-small btn-secondary"
             onClick={onShare}
           >
-            <Share2 size={15} aria-hidden="true" />
             Share
           </button>
           <button
             type="button"
             className="btn btn-small btn-secondary"
-            onClick={onPrint}
+            onClick={onDownloadPdf}
+            disabled={loadingCount > 0 || successCount === 0}
           >
-            <Printer size={15} aria-hidden="true" />
-            Print
+            Download PDF
           </button>
           <button
             type="button"
             className="btn btn-small btn-primary"
             onClick={onReset}
           >
-            <Plus size={15} aria-hidden="true" />
             New
           </button>
         </div>
@@ -165,7 +149,6 @@ export function ComparisonView({
               className="btn btn-small btn-ghost"
               onClick={onEditProfile}
             >
-              <Pencil size={13} aria-hidden="true" />
               Edit profile
             </button>
           </div>
@@ -191,29 +174,20 @@ export function ComparisonView({
 
         <div className={`status-pill ${statusTone}`} role="status" aria-live="polite">
           {loadingCount > 0 ? (
-            <>
-              <LoaderCircle className="spin" size={17} aria-hidden="true" />
-              <span>
-                GradBuddy is solving {loadingCount} of {scenario.offers.length}{" "}
-                plan{scenario.offers.length === 1 ? "" : "s"}...
-              </span>
-            </>
+            <span>
+              GradBuddy is solving {loadingCount} of {scenario.offers.length}{" "}
+              plan{scenario.offers.length === 1 ? "" : "s"}...
+            </span>
           ) : errorCount > 0 ? (
-            <>
-              <CircleAlert size={17} aria-hidden="true" />
-              <span>
-                {successCount} plan{successCount === 1 ? "" : "s"} ready.{" "}
-                {errorCount} need attention.
-              </span>
-            </>
+            <span>
+              {successCount} plan{successCount === 1 ? "" : "s"} ready.{" "}
+              {errorCount} need attention.
+            </span>
           ) : (
-            <>
-              <Check size={17} aria-hidden="true" />
-              <span>
-                All {scenario.offers.length} plan
-                {scenario.offers.length === 1 ? "" : "s"} updated with GradBuddy.
-              </span>
-            </>
+            <span>
+              All {scenario.offers.length} plan
+              {scenario.offers.length === 1 ? "" : "s"} updated with GradBuddy.
+            </span>
           )}
         </div>
       </section>
@@ -277,9 +251,6 @@ export function ComparisonView({
         </div>
         <div className="next-grid">
           <article className="next-card">
-            <span className="next-icon">
-              <BookOpen size={19} aria-hidden="true" />
-            </span>
             <h3>Confirm renewal rules</h3>
             <p>
               Ask whether each grant renews for all four years and what GPA,
@@ -287,9 +258,6 @@ export function ComparisonView({
             </p>
           </article>
           <article className="next-card">
-            <span className="next-icon next-icon-coral">
-              <Scale size={19} aria-hidden="true" />
-            </span>
             <h3>Compare net price, not sticker price</h3>
             <p>
               A private college with a large grant can cost less than a public
@@ -297,9 +265,6 @@ export function ComparisonView({
             </p>
           </article>
           <article className="next-card">
-            <span className="next-icon next-icon-sky">
-              <Info size={19} aria-hidden="true" />
-            </span>
             <h3>Use the signed plan when you call</h3>
             <p>
               Open the GradBuddy link for the offer you are discussing, so a
@@ -308,7 +273,7 @@ export function ComparisonView({
           </article>
         </div>
         <div className="method-note">
-          <strong>How AidAtlas works:</strong> AidAtlas sends your profile to
+          <strong>About these estimates:</strong> AidAtlas sends your profile to
           the GradBuddy Plan API for each offer. GradBuddy estimates costs,
           aid, and salary, solves the loan plan, and signs a share link.
           AidAtlas turns up to four results into this side-by-side view.
