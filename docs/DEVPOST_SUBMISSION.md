@@ -1,8 +1,10 @@
 # Devpost submission copy
 
-Status: submitted on Devpost. This file reflects the production UI with Poppins
-typography, the provided logo, an icon-free interface, clean /compare URLs,
-PDF report download, and the new Kenyan voiceover demo video.
+Status: submitted on Devpost; this file holds the copy for the next update after
+the brand refresh is approved. It reflects the deep navy, electric blue, sky
+blue, and sparing orange brand system, Inter typography, the provided logo, an
+icon-free interface, a clean home hero background video, clean /compare URLs,
+and PDF report download.
 
 Public project page: https://devpost.com/software/aidatlas-ojpwbt
 
@@ -80,7 +82,7 @@ The product is a multi-page site with dedicated Home, Compare, How it works, and
 
 ## How I built it
 
-AidAtlas is a Next.js 16 App Router app written in TypeScript with React 19. Validation uses Zod. Styling is a custom dark neutral CSS system with self-hosted Poppins typography, the provided AidAtlas logo and PNG favicons, an icon-free interface, and custom accessible charts and tables. Framer Motion powers page transitions, scroll reveals, a typed home headline, animated numbers, chart bars, drawer springs, and toast notifications while respecting reduced motion. jsPDF generates the downloadable report with embedded Poppins fonts and the AidAtlas logo.
+AidAtlas is a Next.js 16 App Router app written in TypeScript with React 19. Validation uses Zod. Styling is a custom dark neutral CSS system with self-hosted Inter typography, the provided AidAtlas logo and PNG favicons, an icon-free interface, and custom accessible charts and tables. Framer Motion powers page transitions, scroll reveals, a typed home headline, animated numbers, chart bars, drawer springs, and toast notifications while respecting reduced motion. jsPDF generates the downloadable report with embedded Inter fonts and the AidAtlas logo.
 
 The server has four route handlers:
 
@@ -138,7 +140,7 @@ Solo entry by James Ngandu (@mukuvi), competing in the College+ division. All wo
 
 - [x] Project name: AidAtlas
 - [x] Elevator pitch: 150 characters
-- [x] Thumbnail: public/screenshots/thumbnail.png, 3:2 ratio, updated to the icon-free Poppins UI with the new logo
+- [x] Thumbnail: public/screenshots/thumbnail.png, 3:2 ratio, updated to the branded Inter UI with the new logo
 - [x] Image gallery: updated comparison, editor, and mobile screenshots
 - [x] Built with tags added, including Framer Motion and SEO
 - [x] Try it out links: live demo, YouTube video, and GitHub

@@ -12,7 +12,7 @@ const previewOffers = [
     subtitle: "Economics, Private",
     amount: 19265,
     width: 60,
-    color: "lime",
+    color: "blue",
     badge: "Lowest borrowing",
   },
   {
@@ -27,23 +27,20 @@ const previewOffers = [
     subtitle: "Economics, Private",
     amount: 32303,
     width: 100,
-    color: "coral",
+    color: "navy",
   },
 ];
 
 const features = [
   {
-    accent: "sky",
     title: "One place for every offer",
     body: "Put up to four college and major combinations next to each other. Same profile, same assumptions, no spreadsheet guesswork.",
   },
   {
-    accent: "lime",
     title: "Real plans, not rough guesses",
     body: "Every card comes from GradBuddy's optimizer, with estimated costs, aid, salary, borrowing, repayment, and a signed plan link.",
   },
   {
-    accent: "coral",
     title: "Built to help you act",
     body: "See which offer borrows least, which has the lowest fixed monthly payment, and where paying only the minimum quietly costs more.",
   },
@@ -55,14 +52,30 @@ export function HomePage() {
   return (
     <main className="home-page">
       <section className="home-hero">
-        <div className="hero-aurora hero-aurora-one" aria-hidden="true" />
-        <div className="hero-aurora hero-aurora-two" aria-hidden="true" />
+        {reduce ? (
+          <div className="home-hero-video-bg home-hero-poster" aria-hidden="true" />
+        ) : (
+          <video
+            className="home-hero-video-bg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster="/hero-bg-poster.jpg"
+            aria-hidden="true"
+            tabIndex={-1}
+          >
+            <source src="/hero-bg.mp4" type="video/mp4" />
+          </video>
+        )}
+        <div className="home-hero-scrim" aria-hidden="true" />
         <div className="home-hero-inner">
           <motion.div
             className="home-hero-copy"
-            initial={reduce ? false : { opacity: 0, y: 24 }}
+            initial={reduce ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
             <TypedHeadline />
             <p className="home-lede">
@@ -82,17 +95,14 @@ export function HomePage() {
 
           <motion.div
             className="home-hero-visual"
-            initial={reduce ? false : { opacity: 0, y: 30, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{
-              duration: 0.8,
-              delay: 0.12,
+              duration: 0.6,
+              delay: 0.08,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
-            <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
-            <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
-
             <div className="preview-panel">
               <div className="preview-panel-head">
                 <div>
@@ -107,11 +117,11 @@ export function HomePage() {
                   <motion.div
                     className="preview-offer"
                     key={offer.name}
-                    initial={reduce ? false : { opacity: 0, x: 14 }}
-                    animate={{ opacity: 1, x: 0 }}
+                    initial={reduce ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{
-                      duration: 0.5,
-                      delay: 0.28 + index * 0.1,
+                      duration: 0.4,
+                      delay: 0.18 + index * 0.06,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                   >
@@ -124,7 +134,7 @@ export function HomePage() {
                         <AnimatedNumber
                           value={offer.amount}
                           prefix="$"
-                          duration={1.1}
+                          duration={0.9}
                         />
                       </div>
                     </div>
@@ -134,8 +144,8 @@ export function HomePage() {
                         initial={reduce ? false : { width: 0 }}
                         animate={{ width: `${offer.width}%` }}
                         transition={{
-                          duration: 1,
-                          delay: 0.45 + index * 0.1,
+                          duration: 0.8,
+                          delay: 0.28 + index * 0.06,
                           ease: [0.22, 1, 0.36, 1],
                         }}
                       />
@@ -166,33 +176,6 @@ export function HomePage() {
                 may differ.
               </p>
             </div>
-
-            <motion.div
-              className="floating-note floating-note-top"
-              animate={reduce ? undefined : { y: [0, -8, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <div>
-                <strong>Carleton: $19,265 borrowed</strong>
-                <span>Private aid can beat the sticker price</span>
-              </div>
-            </motion.div>
-
-            <motion.div
-              className="floating-note floating-note-bottom"
-              animate={reduce ? undefined : { y: [0, 8, 0] }}
-              transition={{
-                duration: 6.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: 0.7,
-              }}
-            >
-              <div>
-                <strong>Paying minimums costs more</strong>
-                <span>See the savings on every plan</span>
-              </div>
-            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -230,8 +213,8 @@ export function HomePage() {
 
         <div className="feature-grid">
           {features.map((feature, index) => (
-            <Reveal key={feature.title} delay={index * 0.08}>
-              <article className={`feature-card feature-${feature.accent}`}>
+            <Reveal key={feature.title} delay={index * 0.06}>
+              <article className="feature-card">
                 <h3>{feature.title}</h3>
                 <p>{feature.body}</p>
               </article>

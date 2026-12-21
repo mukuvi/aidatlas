@@ -21,9 +21,12 @@ https://getaidatlas.vercel.app.
   and count-up numbers.
 - All motion respects `prefers-reduced-motion` through `useReducedMotion` and a
   global reduced-motion CSS rule.
-- The visual system is a dark neutral theme with lime, sky, coral, and gold
-  accents, self-hosted Poppins typography, the provided AidAtlas logo, an
-  icon-free interface, and neutral panel fills instead of green gradients.
+- The visual system follows the AidAtlas logo with deep navy (#001548),
+  electric blue (#018AF6), sky blue (#19B0FB), and sparing orange (#FD8002)
+  accents. White and light blue-grey sections use subtle borders and shadows,
+  self-hosted Inter typography, and a deep navy footer.
+- The home hero uses a lightweight looping background video with a reduced
+  motion poster fallback.
 - The home headline uses a typed text animation without a blinking cursor.
 - The header opens a full-screen mobile menu that slides in from right to left.
 - Numbers use tabular figures and `AnimatedNumber` count-up formatting.
@@ -105,7 +108,7 @@ cards, prioritizing a no-plan warning when one exists.
   includes the profile numbers so the receiver can rerun the same comparison.
   The UI warns about this when sharing.
 - The Download PDF action uses jsPDF in the browser to generate a clean report
-  with embedded Poppins fonts, the AidAtlas logo, comparison metrics, insights,
+  with embedded Inter fonts, the AidAtlas logo, comparison metrics, insights,
   and offer details. It does not include the page URL or browser headers.
 - On `/compare`, the address bar is cleaned to `/compare` after loading the
   sample, local scenario, or shared scenario, so the long encoded URL is never
@@ -115,7 +118,7 @@ cards, prioritizing a no-plan warning when one exists.
 
 ## PDF reports
 
-`lib/pdf.ts` runs client side with jsPDF. It embeds the Poppins regular and
+`lib/pdf.ts` runs client side with jsPDF. It embeds the Inter regular and
 semibold TTF files plus `public/logo-pdf.png`, draws the student profile,
 offer comparison table, key insights, and offer details, and paginates only
 when needed. The report does not include the page URL, and the browser print

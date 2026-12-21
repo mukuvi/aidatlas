@@ -16,9 +16,9 @@ respective authors.
 
 ## Fonts
 
-- Poppins, Google Fonts: SIL Open Font License 1.1
+- Inter, Google Fonts: SIL Open Font License 1.1
 
-Poppins is self-hosted for the site interface and for generated PDF reports.
+Inter is self-hosted for the site interface and for generated PDF reports.
 
 ## Data and planning API
 

@@ -11,12 +11,13 @@ const MARGIN = 44;
 const CONTENT_W = PAGE_W - MARGIN * 2;
 const FOOTER_Y = PAGE_H - 42;
 
-const NAVY: [number, number, number] = [13, 27, 46];
-const SLATE: [number, number, number] = [66, 78, 94];
-const MUTED: [number, number, number] = [116, 128, 142];
-const LINE: [number, number, number] = [220, 226, 233];
-const SOFT: [number, number, number] = [244, 247, 250];
-const ORANGE: [number, number, number] = [220, 104, 24];
+const NAVY: [number, number, number] = [0, 21, 72];
+const SLATE: [number, number, number] = [51, 74, 107];
+const MUTED: [number, number, number] = [92, 111, 140];
+const LINE: [number, number, number] = [220, 232, 247];
+const SOFT: [number, number, number] = [244, 247, 251];
+const BLUE: [number, number, number] = [0, 105, 201];
+const ORANGE: [number, number, number] = [253, 128, 2];
 
 async function fetchBase64(url: string): Promise<string> {
   const response = await fetch(url);
@@ -74,15 +75,15 @@ export async function generateComparisonPdf(
   let logoData: string | null = null;
   try {
     const [regular, semibold, logo] = await Promise.all([
-      fetchBase64("/fonts/poppins-400.ttf"),
-      fetchBase64("/fonts/poppins-600.ttf"),
+      fetchBase64("/fonts/inter-400.ttf"),
+      fetchBase64("/fonts/inter-600.ttf"),
       fetchBase64("/logo-pdf.png"),
     ]);
-    doc.addFileToVFS("Poppins-Regular.ttf", regular);
-    doc.addFont("Poppins-Regular.ttf", "Poppins", "normal");
-    doc.addFileToVFS("Poppins-SemiBold.ttf", semibold);
-    doc.addFont("Poppins-SemiBold.ttf", "Poppins", "bold");
-    family = "Poppins";
+    doc.addFileToVFS("Inter-Regular.ttf", regular);
+    doc.addFont("Inter-Regular.ttf", "Inter", "normal");
+    doc.addFileToVFS("Inter-SemiBold.ttf", semibold);
+    doc.addFont("Inter-SemiBold.ttf", "Inter", "bold");
+    family = "Inter";
     logoData = `data:image/png;base64,${logo}`;
   } catch {
     family = "helvetica";
@@ -137,7 +138,7 @@ export async function generateComparisonPdf(
   const sectionTitle = (label: string) => {
     ensureSpace(30);
     y += 4;
-    setFont("bold", 9.5, ORANGE);
+    setFont("bold", 9.5, BLUE);
     doc.setCharSpace(0.8);
     doc.text(label.toUpperCase(), MARGIN, y);
     doc.setCharSpace(0);
@@ -312,7 +313,7 @@ export async function generateComparisonPdf(
         { align: "right" },
       );
     } else {
-      setFont("bold", 8.4, [174, 72, 48]);
+      setFont("bold", 8.4, [180, 78, 0]);
       doc.text("No workable plan", colRight.borrowed + 6, rowY, {
         align: "right",
       });

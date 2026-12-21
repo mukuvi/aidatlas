@@ -69,10 +69,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#06101d",
+  themeColor: "#001548",
   width: "device-width",
   initialScale: 1,
-  colorScheme: "dark",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -104,7 +104,7 @@ export default function RootLayout({
           "GradBuddy Plan API loan plans",
           "Outside scholarship scenarios",
           "Shareable comparison links",
-          "Accessible charts and print reports",
+          "Accessible charts and PDF reports",
         ],
       },
     ],

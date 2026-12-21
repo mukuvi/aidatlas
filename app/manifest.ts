@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Compare college aid offers side by side with real loan plans.",
     start_url: "/",
     display: "standalone",
-    background_color: "#06101d",
-    theme_color: "#06101d",
+    background_color: "#F4F7FB",
+    theme_color: "#001548",
     icons: [
       {
         src: "/icon-192.png",

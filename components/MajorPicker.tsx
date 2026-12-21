@@ -89,6 +89,8 @@ export function MajorPicker({
     }).length;
   }, [majors, query]);
 
+  const showList = Boolean(selected) === false || query.trim().length > 0;
+
   return (
     <div className="picker">
       <label className="field-label" htmlFor={inputId}>
@@ -142,13 +144,16 @@ export function MajorPicker({
           <p className="field-hint">
             {query.trim()
               ? `${totalMatches} matching major${totalMatches === 1 ? "" : "s"}.`
-              : `${majors.length} majors at this school. Showing ${filtered.length} with strong earnings data first.`}
+              : selected
+                ? `${majors.length} majors at this school. Search to choose a different major.`
+                : `${majors.length} majors at this school. Showing ${filtered.length} with strong earnings data first.`}
           </p>
-          {filtered.length === 0 ? (
+          {showList && filtered.length === 0 ? (
             <div className="empty-picker">
               No majors match this search. Try a broader word.
             </div>
-          ) : (
+          ) : null}
+          {showList && filtered.length > 0 ? (
             <ul
               className="picker-list picker-list-majors"
               role="listbox"
@@ -186,7 +191,7 @@ export function MajorPicker({
                 );
               })}
             </ul>
-          )}
+          ) : null}
         </>
       ) : null}
     </div>
