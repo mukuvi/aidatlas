@@ -56,6 +56,7 @@ export function CompareWorkspace() {
   const [drawer, setDrawer] = useState<DrawerState>(CLOSED_DRAWER);
   const [states, setStates] = useState<Record<string, OfferResultState>>({});
   const [reloadNonce, setReloadNonce] = useState(0);
+  const [shareCopied, setShareCopied] = useState(false);
   const cacheRef = useRef<Map<string, PlanAnswer>>(new Map());
   const didInitRef = useRef(false);
 
@@ -273,11 +274,14 @@ export function CompareWorkspace() {
     }
     if (!copied) {
       window.prompt("Copy your share link:", url);
+    } else {
+      setShareCopied(true);
+      window.setTimeout(() => setShareCopied(false), 2200);
     }
     pushToast({
       title: copied ? "Share link copied" : "Share link ready",
       description: copied
-        ? "It includes the profile numbers you entered."
+        ? "Your comparison link is on your clipboard, ready to paste."
         : "Copy the link from the prompt and share it with someone you trust.",
       tone: "success",
     });
@@ -334,6 +338,7 @@ export function CompareWorkspace() {
             onEditProfile={openEditProfile}
             onEditOffer={openEditOffer}
             onShare={handleShare}
+            shareCopied={shareCopied}
             onDownloadPdf={handleDownloadPdf}
             onReset={handleReset}
             onRetry={handleRetry}

@@ -19,6 +19,7 @@ export function ComparisonView({
   onEditProfile,
   onEditOffer,
   onShare,
+  shareCopied,
   onDownloadPdf,
   onReset,
   onRetry,
@@ -28,6 +29,7 @@ export function ComparisonView({
   onEditProfile: () => void;
   onEditOffer: (offerId: string) => void;
   onShare: () => void;
+  shareCopied: boolean;
   onDownloadPdf: () => void;
   onReset: () => void;
   onRetry: () => void;
@@ -106,6 +108,7 @@ export function ComparisonView({
           <source src="/backgrounds/earth-horizon.mp4" type="video/mp4" />
         </video>
         <div className="compare-heading">
+          <span className="compare-hero-kicker">Offer comparison</span>
           <h1>
             {scenario.offers.length === 1
               ? "Your offer, turned into a real plan."
@@ -130,7 +133,7 @@ export function ComparisonView({
             className="btn btn-small btn-secondary"
             onClick={onShare}
           >
-            Share
+            {shareCopied ? "Copied" : "Share"}
           </button>
           <button
             type="button"

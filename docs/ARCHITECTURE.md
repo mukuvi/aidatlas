@@ -108,7 +108,7 @@ cards, prioritizing a no-plan warning when one exists.
 - No account and no server database.
 - The latest scenario is stored in `localStorage` so a reload keeps the
   comparison.
-- A share link stores the scenario as URL-safe base64 in `/compare?s=`. It
+- A share link stores a compact scenario compressed with LZ-string in `/compare?s=`. It
   includes the profile numbers so the receiver can rerun the same comparison.
   The UI warns about this when sharing.
 - The Download PDF action uses jsPDF in the browser to generate a clean report

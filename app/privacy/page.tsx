@@ -168,9 +168,6 @@ export default function PrivacyPage() {
         </Reveal>
       </section>
 
-      <div className="subpage-footnote">
-        Questions about privacy can be raised in the public GitHub repository.
-      </div>
     </main>
   );
 }

@@ -85,6 +85,7 @@ describe("scenarioSchema and share links", () => {
     const scenario = sampleScenario();
     const encoded = encodeScenario(scenario);
     expect(encoded).toMatch(/^[A-Za-z0-9_-]+$/);
+    expect(encoded.length).toBeLessThan(600);
     expect(decodeScenario(encoded)).toEqual(scenario);
     expect(planRequestSchema.safeParse(planRequestBody(scenario, scenario.offers[0])).success).toBe(true);
   });
