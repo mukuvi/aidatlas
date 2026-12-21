@@ -1,6 +1,13 @@
 node_modules/
 dist/
 build/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.vercel/
 .env
 .env.*
 !.env.example
