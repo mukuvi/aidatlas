@@ -1,9 +1,9 @@
 # Devpost submission copy
 
-Status: submitted as a draft-complete entry on December 21, 2026.
-Public project page: https://devpost.com/software/aidatlas-ojpwbt
+Status: submitted on Devpost. This file reflects the updated production UI,
+new domain, new multi-page architecture, and new demo video.
 
-Use this as the source of truth for edits to the submitted project.
+Public project page: https://devpost.com/software/aidatlas-ojpwbt
 
 ## Project name
 
@@ -23,12 +23,12 @@ James Ngandu (@mukuvi), solo. One team member, same division.
 
 ## "Try it out" links
 
-- Live demo: https://aidatlas-seven.vercel.app
-- Demo video, YouTube unlisted: https://youtu.be/Fy2gcDSFJxk
-- Demo video, direct MP4: https://aidatlas-seven.vercel.app/aidatlas-demo.mp4
-- Public Devpost page: https://devpost.com/software/aidatlas-ojpwbt
+- Live demo: https://getaidatlas.vercel.app
+- Demo video, YouTube unlisted: https://youtu.be/WMrN1hLU1sI
+- Demo video, direct MP4: https://getaidatlas.vercel.app/aidatlas-demo.mp4
 - GitHub repository: https://github.com/mukuvi/cosmo-hacks-2026
 - GradBuddy API docs: https://uat.gradbuddy.io/developers
+- Public Devpost page: https://devpost.com/software/aidatlas-ojpwbt
 
 ## Built with tags
 
@@ -44,19 +44,25 @@ Up to 25 tags, each 64 characters or fewer:
 8. Node.js
 9. CSS
 10. lucide-react
-11. Vitest
-12. Playwright
-13. GitHub Actions
+11. Framer Motion
+12. Vitest
+13. Playwright
+14. GitHub Actions
+15. SEO
 
 ## Project story
 
-### Inspiration
+**Live demo:** https://getaidatlas.vercel.app
+**Demo video:** https://youtu.be/WMrN1hLU1sI
+**Code:** https://github.com/mukuvi/cosmo-hacks-2026
+
+## Inspiration
 
 College aid letters are hard to compare. One school offers a big grant, another has a lower sticker price, and a third needs private loans. Families can read the first-year numbers, but they rarely see the monthly payment, total interest, or how much paying only the minimum really costs.
 
 I built AidAtlas for students, families, and the counselors who help them. The goal is one clear view of up to four offers, using the same student profile, so everyone can compare the real loan outcome before a deposit deadline arrives.
 
-### What it does
+## What it does
 
 AidAtlas turns up to four college and major offers into a side-by-side comparison of real plans from the GradBuddy Plan API.
 
@@ -69,9 +75,11 @@ AidAtlas turns up to four college and major offers into a side-by-side compariso
 - Open the signed GradBuddy plan for every offer.
 - Share a comparison link or print a clean report. The app works on mobile and needs no account.
 
-### How I built it
+The product is a multi-page site with dedicated Home, Compare, How it works, and Privacy pages, a shared navigation with animated active states, and a production-ready footer.
 
-AidAtlas is a Next.js 16 App Router app written in TypeScript with React 19. Validation uses Zod. Styling is a custom CSS system with self-hosted Fraunces and DM Sans fonts, lucide icons, and custom accessible charts and tables.
+## How I built it
+
+AidAtlas is a Next.js 16 App Router app written in TypeScript with React 19. Validation uses Zod. Styling is a custom dark glass CSS system with self-hosted Fraunces and DM Sans fonts, lucide icons, and custom accessible charts and tables. Framer Motion powers page transitions, scroll reveals, animated numbers, chart bars, drawer springs, and toast notifications while respecting reduced motion.
 
 The server has four route handlers:
 
@@ -80,9 +88,11 @@ The server has four route handlers:
 - GET /api/colleges/[unitId]/majors loads majors for a college and degree type.
 - GET /api/health checks the app and GradBuddy health.
 
-The browser stores the current scenario in localStorage and can encode it in a share URL. There is no database and no login. Plan results are cached in memory by request key so editing one offer does not recalculate the others.
+The browser stores the current scenario in localStorage and can encode it in a share URL under /compare. There is no database and no login. Plan results are cached in memory by request key so editing one offer does not recalculate the others.
 
-### How the GradBuddy API is used
+The site also includes SEO metadata, canonical URLs, Open Graph and Twitter cards, a 1200x630 social image, JSON-LD structured data, a sitemap, robots rules, a web manifest, and generated favicons.
+
+## How the GradBuddy API is used
 
 GradBuddy is the core planning engine. AidAtlas adds multi-offer comparison, scenario editing, transparent estimate labels, and presentation on top of it.
 
@@ -90,23 +100,24 @@ One detail mattered a lot. GradBuddy's docs explain that sending a scholarships 
 
 AidAtlas also uses GradBuddy's own explanation text, estimate metadata, signed plan link, and error metadata including Retry-After and closest valid values.
 
-### Challenges
+## Challenges
 
 - Making four asynchronous plan requests feel calm and clear instead of showing a wall of spinners.
 - Preserving GradBuddy's estimated grant when adding outside scholarships.
 - Handling no-plan results honestly instead of displaying fake zeros.
 - Keeping family income and profile data out of server storage while still allowing shareable comparisons.
+- Building a multipage experience with smooth motion that still stays fast, accessible, readable on phones, and printable for counselors.
 - Validating inputs and limiting request rates without making the experience feel heavy.
-- Keeping the layout readable on phones and printable for counselors.
 
-### What I learned
+## What I learned
 
 - The monthly payment number students care about is different from the aggressive recommended payoff payment. Showing both the lowest fixed monthly payment and GradBuddy's recommendation gives a more honest picture.
 - API docs details matter. The scholarship replacement rule changes the result significantly.
 - Clear loading, error, and no-plan states are part of the product, not edge cases.
 - Testing the API proxy with mocked GradBuddy responses and testing the browser flows separately made debugging much faster.
+- Motion works best when it supports hierarchy: page fades, staggered cards, animated bars, count-up numbers, and quiet toasts.
 
-### What's next
+## What's next
 
 - Save multiple named scenarios in the browser for a student to revisit.
 - Add a side-by-side award letter checklist for counselors.
@@ -114,26 +125,26 @@ AidAtlas also uses GradBuddy's own explanation text, estimate metadata, signed p
 - Add a comparison of in-state and out-of-state housing scenarios in one view.
 - Add a counselor mode with a simpler read-only share page.
 
-### AI use disclosure
+## AI use disclosure
 
 AI tools are allowed at Cosmo Hacks. An AI coding assistant helped draft code, propose architecture, write tests, and edit documentation. I directed the product decisions, reviewed the code, and verified the behavior with tests and live checks. No large language model runs in AidAtlas at runtime: GradBuddy solves the plan and AidAtlas's comparison logic is deterministic TypeScript. Full disclosure is in docs/AI_USE.md in the repository.
 
-### Team and division
+## Team and division
 
 Solo entry by James Ngandu (@mukuvi), competing in the College+ division. All work was completed during the official Cosmo Hacks 2026 build window.
 
 ## Submission checklist
 
-- [ ] Project name: AidAtlas
-- [ ] Elevator pitch: 200 characters or fewer
-- [ ] Thumbnail: public/screenshots/thumbnail.png, 3:2 ratio
-- [ ] Image gallery: comparison.png, editor.png, mobile-landing.png
-- [ ] Built with tags added
-- [ ] Try it out links: live demo, video, and GitHub
-- [ ] Video demo: 2:39 video at /aidatlas-demo.mp4, states College+ division in first 15 seconds
-- [ ] Public GitHub repository linked
-- [ ] Division selected: College+
-- [ ] Teammates confirmed: solo, James Ngandu
-- [ ] Terms and Official Rules checked
+- [x] Project name: AidAtlas
+- [x] Elevator pitch: 150 characters
+- [x] Thumbnail: public/screenshots/thumbnail.png, 3:2 ratio, updated to new UI
+- [x] Image gallery: updated comparison, editor, and mobile screenshots
+- [x] Built with tags added, including Framer Motion and SEO
+- [x] Try it out links: live demo, YouTube video, and GitHub
+- [x] Video demo: 2:21, male narrator, states College+ division in first 15 seconds
+- [x] Public GitHub repository linked
+- [x] Division selected: College+
+- [x] Teammates confirmed: solo, James Ngandu
+- [x] Terms and Official Rules checked
 - [ ] Workshop attendance forms and recording takeaways submitted before the deadline
-- [ ] Live links tested after submission
+- [x] Live links tested after submission

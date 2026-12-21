@@ -1,9 +1,10 @@
 "use client";
 
 import { useId, useState } from "react";
+import { motion } from "framer-motion";
 import { BarChart3 } from "lucide-react";
 import type { ComparisonItem, PlanMetrics } from "@/lib/compare";
-import { formatCurrency, formatMonthly } from "@/lib/format";
+import { AnimatedNumber } from "./AnimatedNumber";
 
 type MetricId = "borrowed" | "repaid" | "monthly" | "aid";
 
@@ -12,7 +13,7 @@ const METRICS: {
   label: string;
   tabLabel: string;
   helper: string;
-  format: (value: number) => string;
+  suffix?: string;
   get: (metrics: PlanMetrics) => number | null;
 }[] = [
   {
@@ -20,7 +21,6 @@ const METRICS: {
     label: "Total borrowed across college",
     tabLabel: "Borrowed",
     helper: "Shorter bars are better. This is the loan total each plan leaves you with.",
-    format: formatCurrency,
     get: (metrics) => metrics.borrowed,
   },
   {
@@ -28,7 +28,6 @@ const METRICS: {
     label: "Total repaid after graduation",
     tabLabel: "Repaid",
     helper: "Shorter bars are better. This includes interest over the life of the loans.",
-    format: formatCurrency,
     get: (metrics) => metrics.totalRepaid,
   },
   {
@@ -36,7 +35,7 @@ const METRICS: {
     label: "Lowest fixed monthly payment",
     tabLabel: "Monthly",
     helper: "Shorter bars are better. This is the lowest fixed payment that still clears the loans.",
-    format: formatMonthly,
+    suffix: "/mo",
     get: (metrics) => metrics.lowestMonthlyPayment,
   },
   {
@@ -44,12 +43,11 @@ const METRICS: {
     label: "Estimated aid and scholarships per year",
     tabLabel: "Aid / yr",
     helper: "Longer bars are better. This is the grant and scholarship estimate for year one.",
-    format: formatCurrency,
     get: (metrics) => metrics.aidPerYear,
   },
 ];
 
-const BAR_COLORS = ["bar-sage", "bar-clay", "bar-gold", "bar-teal"];
+const BAR_COLORS = ["bar-lime", "bar-sky", "bar-coral", "bar-gold"];
 
 export function MetricChart({ items }: { items: ComparisonItem[] }) {
   const [metricId, setMetricId] = useState<MetricId>("borrowed");
@@ -73,18 +71,25 @@ export function MetricChart({ items }: { items: ComparisonItem[] }) {
     .map(({ item, value }) =>
       value === null
         ? `${item.offer.college.name}: no workable plan`
-        : `${item.offer.college.name}: ${metric.format(value)}`,
+        : `${item.offer.college.name}: $${Math.round(value).toLocaleString("en-US")}${metric.suffix ?? ""}`,
     )
     .join(". ");
 
   return (
-    <section className="chart-card" aria-labelledby={`${panelId}-title`}>
+    <motion.section
+      className="chart-card"
+      aria-labelledby={`${panelId}-title`}
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="chart-head">
         <div>
-          <p className="eyebrow">
+          <span className="panel-label">
             <BarChart3 size={14} aria-hidden="true" />
             Visual comparison
-          </p>
+          </span>
           <h2 id={`${panelId}-title`}>{metric.label}</h2>
           <p className="chart-helper">{metric.helper}</p>
         </div>
@@ -110,14 +115,18 @@ export function MetricChart({ items }: { items: ComparisonItem[] }) {
             item.offer.college.short_name || item.offer.college.name;
           const noPlan = !item.metrics.feasible;
           const numeric = typeof value === "number" && Number.isFinite(value);
-          const width = numeric && value > 0 ? Math.max(4, (value / maxValue) * 100) : 0;
+          const width =
+            numeric && value > 0 ? Math.max(4, (value / maxValue) * 100) : 0;
+          const colorClass = BAR_COLORS[index % BAR_COLORS.length];
           return (
-            <div className="chart-row" key={item.offer.id}>
+            <motion.div
+              className="chart-row"
+              key={item.offer.id}
+              layout
+              transition={{ duration: 0.25 }}
+            >
               <div className="chart-row-label">
-                <span
-                  className={`chart-swatch ${BAR_COLORS[index % BAR_COLORS.length]}`}
-                  aria-hidden="true"
-                />
+                <span className={`chart-swatch ${colorClass}`} aria-hidden="true" />
                 <span className="chart-name" title={item.offer.college.name}>
                   {shortName}
                 </span>
@@ -126,20 +135,29 @@ export function MetricChart({ items }: { items: ComparisonItem[] }) {
                 {noPlan ? (
                   <span className="chart-noplan">No workable plan</span>
                 ) : (
-                  <div
-                    className={`chart-bar ${BAR_COLORS[index % BAR_COLORS.length]}`}
-                    style={{ width: `${width}%` }}
+                  <motion.div
+                    className={`chart-bar ${colorClass}`}
+                    initial={{ width: 0 }}
+                    animate={{ width: `${width}%` }}
+                    transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
                   />
                 )}
               </div>
               <div className={`chart-value ${noPlan ? "chart-value-muted" : ""}`}>
-                {noPlan
-                  ? "Not feasible"
-                  : numeric
-                    ? metric.format(value)
-                    : "Not available"}
+                {noPlan ? (
+                  "Not feasible"
+                ) : numeric ? (
+                  <AnimatedNumber
+                    value={value}
+                    prefix="$"
+                    suffix={metric.suffix ?? ""}
+                    duration={0.65}
+                  />
+                ) : (
+                  "Not available"
+                )}
               </div>
-            </div>
+            </motion.div>
           );
         })}
       </div>
@@ -160,7 +178,7 @@ export function MetricChart({ items }: { items: ComparisonItem[] }) {
                   <th scope="row">{item.offer.college.name}</th>
                   <td>
                     {item.metrics.feasible && typeof value === "number"
-                      ? metric.format(value)
+                      ? `$${Math.round(value).toLocaleString("en-US")}${metric.suffix ?? ""}`
                       : "No workable plan"}
                   </td>
                 </tr>
@@ -169,6 +187,6 @@ export function MetricChart({ items }: { items: ComparisonItem[] }) {
           </table>
         </div>
       </details>
-    </section>
+    </motion.section>
   );
 }

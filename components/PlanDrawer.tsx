@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   Check,
@@ -185,20 +186,28 @@ export function PlanDrawer({
     profileForm.homeState;
 
   return (
-    <div
+    <motion.div
       className="drawer-backdrop"
       role="presentation"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div
+      <motion.div
         className="plan-drawer"
         role="dialog"
         aria-modal="true"
         aria-labelledby="plan-drawer-title"
         ref={dialogRef}
         tabIndex={-1}
+        initial={{ opacity: 0, y: 26, scale: 0.975 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 20, scale: 0.98 }}
+        transition={{ type: "spring", stiffness: 320, damping: 32 }}
       >
         <header className="drawer-header">
           <div className="drawer-title-wrap">
@@ -603,7 +612,7 @@ export function PlanDrawer({
             )}
           </footer>
         ) : null}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

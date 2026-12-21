@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "framer-motion";
 import {
   CalendarClock,
   CircleAlert,
@@ -21,7 +24,7 @@ export function InsightCards({ insights }: { insights: Insight[] }) {
     <section className="insights-section" aria-labelledby="insights-title">
       <div className="section-heading-row">
         <div>
-          <p className="eyebrow">Read the result</p>
+          <span className="panel-label">Read the result</span>
           <h2 id="insights-title">What the numbers say</h2>
         </div>
         <p className="section-heading-note">
@@ -29,10 +32,19 @@ export function InsightCards({ insights }: { insights: Insight[] }) {
         </p>
       </div>
       <div className="insight-grid">
-        {insights.map((insight) => (
-          <article
+        {insights.map((insight, index) => (
+          <motion.article
             className={`insight-card insight-card-${insight.tone}`}
             key={insight.id}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{
+              duration: 0.48,
+              delay: index * 0.07,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            whileHover={{ y: -4 }}
           >
             <div className="insight-top">
               <span className="insight-icon">
@@ -42,7 +54,7 @@ export function InsightCards({ insights }: { insights: Insight[] }) {
             </div>
             <h3>{insight.title}</h3>
             <p>{insight.body}</p>
-          </article>
+          </motion.article>
         ))}
       </div>
     </section>

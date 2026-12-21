@@ -1,7 +1,43 @@
 # Architecture
 
-AidAtlas is a single Next.js 16 App Router application deployed on Vercel. It
-has no database and no login.
+AidAtlas is a multipage Next.js 16 App Router application deployed on Vercel.
+It has no database and no login. The canonical URL is
+https://getaidatlas.vercel.app.
+
+## Pages
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Production home page with hero, sample preview, stats, feature cards, workflow panel, and CTA |
+| `/compare` | Comparison workspace with onboarding, results, charts, cards, share, print, and scenario editor |
+| `/how-it-works` | Methodology, GradBuddy API flow, metric explanations, and FAQ with FAQPage structured data |
+| `/privacy` | Privacy, share link behavior, GradBuddy data flow, and limitations |
+| `/api/*` | Plan proxy, college lookup, major lookup, and health check |
+
+## Motion and UI system
+
+- Framer Motion handles page transitions (`app/template.tsx`), hero and card
+  reveals, animated bar widths, accordion and drawer springs, animated toasts,
+  and count-up numbers.
+- All motion respects `prefers-reduced-motion` through `useReducedMotion` and a
+  global reduced-motion CSS rule.
+- The visual system is a dark night-sky theme with lime, sky, coral, and gold
+  accents. Cards and sections use surface fills, gradients, and soft shadows
+  instead of outlines.
+- Numbers use tabular figures and `AnimatedNumber` count-up formatting.
+
+## SEO and metadata
+
+- Root metadata in `app/layout.tsx` sets title templates, description, keywords,
+  canonical URL, Open Graph, Twitter card, icons, manifest, and robots rules.
+- Each route exports its own title, description, canonical path, and Open Graph
+  data.
+- JSON-LD covers `WebSite` and `SoftwareApplication` globally and `FAQPage` on
+  the How it works page.
+- `app/sitemap.ts` lists all public pages.
+- `app/robots.ts` allows crawling and points to the sitemap.
+- `app/manifest.ts` and generated PNG/SVG icons provide install metadata.
+- `public/og.png` is a 1200x630 social preview image.
 
 ## High-level flow
 
@@ -63,9 +99,9 @@ cards, prioritizing a no-plan warning when one exists.
 - No account and no server database.
 - The latest scenario is stored in `localStorage` so a reload keeps the
   comparison.
-- A share link stores the scenario as URL-safe base64 in `?s=`. It includes the
-  profile numbers so the receiver can rerun the same comparison. The UI warns
-  about this when sharing.
+- A share link stores the scenario as URL-safe base64 in `/compare?s=`. It
+  includes the profile numbers so the receiver can rerun the same comparison.
+  The UI warns about this when sharing.
 - Plan results are cached only in memory by request key. If one offer changes,
   unchanged offers do not need a new GradBuddy call.
 

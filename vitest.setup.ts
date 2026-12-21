@@ -12,6 +12,35 @@ class ResizeObserverMock {
   disconnect() {}
 }
 
+class IntersectionObserverMock {
+  root = null;
+  rootMargin = "";
+  thresholds = [];
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+}
+
+if (
+  typeof window !== "undefined" &&
+  typeof (window as unknown as { IntersectionObserver?: unknown })
+    .IntersectionObserver === "undefined"
+) {
+  (
+    window as unknown as {
+      IntersectionObserver: typeof IntersectionObserverMock;
+    }
+  ).IntersectionObserver = IntersectionObserverMock;
+  (
+    globalThis as unknown as {
+      IntersectionObserver: typeof IntersectionObserverMock;
+    }
+  ).IntersectionObserver = IntersectionObserverMock;
+}
+
 if (
   typeof window !== "undefined" &&
   typeof (window as unknown as { ResizeObserver?: unknown }).ResizeObserver ===
@@ -25,7 +54,7 @@ if (
 if (typeof window !== "undefined" && !window.matchMedia) {
   window.matchMedia = (query: string) =>
     ({
-      matches: false,
+      matches: query.includes("prefers-reduced-motion"),
       media: query,
       onchange: null,
       addListener: () => {},

@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo } from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   BookOpen,
   Check,
@@ -13,7 +15,6 @@ import {
   Scale,
   Share2,
   SlidersHorizontal,
-  Sparkles,
 } from "lucide-react";
 import { offerRequestKey } from "@/lib/client";
 import { buildInsights, compareResults, type OfferResult } from "@/lib/compare";
@@ -21,8 +22,6 @@ import { formatCurrency } from "@/lib/format";
 import { US_STATES } from "@/lib/schemas";
 import type { Scenario } from "@/lib/types";
 import type { OfferResultState } from "@/lib/result-state";
-import { BrandLink } from "./AtlasMark";
-import { Footer } from "./Footer";
 import { InsightCards } from "./InsightCards";
 import { MetricChart } from "./MetricChart";
 import { OfferCard } from "./OfferCard";
@@ -95,127 +94,108 @@ export function ComparisonView({
   const yearlyContribution =
     profile.parentContribution + profile.studentContribution;
 
+  const statusTone =
+    loadingCount > 0 ? "is-loading" : errorCount > 0 ? "is-warning" : "is-ready";
+
   return (
-    <div className="results-page">
-      <header className="app-header">
-        <div className="app-header-inner">
-          <div className="app-header-brand">
-            <BrandLink />
-            <span className="header-divider" aria-hidden="true" />
-            <span className="header-context">Offer comparison</span>
-          </div>
-          <div className="header-actions">
+    <motion.div
+      className="compare-content"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <section className="compare-top">
+        <div className="compare-heading">
+          <h1>
+            {scenario.offers.length === 1
+              ? "Your offer, turned into a real plan."
+              : `${scenario.offers.length} offers, one clear picture.`}
+          </h1>
+          <p className="compare-sub">
+            Built for a student from {stateName} with{" "}
+            {formatCurrency(profile.familyIncome)} in household income and{" "}
+            {formatCurrency(yearlyContribution)} in yearly contributions.
+          </p>
+        </div>
+        <div className="compare-actions">
+          <button
+            type="button"
+            className="btn btn-small btn-secondary"
+            onClick={onEditProfile}
+          >
+            <SlidersHorizontal size={15} aria-hidden="true" />
+            Edit plan
+          </button>
+          <button
+            type="button"
+            className="btn btn-small btn-secondary"
+            onClick={onShare}
+          >
+            <Share2 size={15} aria-hidden="true" />
+            Share
+          </button>
+          <button
+            type="button"
+            className="btn btn-small btn-secondary"
+            onClick={onPrint}
+          >
+            <Printer size={15} aria-hidden="true" />
+            Print
+          </button>
+          <button
+            type="button"
+            className="btn btn-small btn-primary"
+            onClick={onReset}
+          >
+            <Plus size={15} aria-hidden="true" />
+            New
+          </button>
+        </div>
+      </section>
+
+      <section className="compare-overview" aria-label="Student profile and plan status">
+        <div className="profile-panel">
+          <div className="profile-panel-head">
+            <div>
+              <span className="panel-label">Student profile</span>
+              <h2>{stateName} student</h2>
+            </div>
             <button
               type="button"
               className="btn btn-small btn-ghost"
               onClick={onEditProfile}
             >
-              <SlidersHorizontal size={15} aria-hidden="true" />
-              Edit plan
-            </button>
-            <button
-              type="button"
-              className="btn btn-small btn-ghost"
-              onClick={onShare}
-            >
-              <Share2 size={15} aria-hidden="true" />
-              Share
-            </button>
-            <button
-              type="button"
-              className="btn btn-small btn-ghost"
-              onClick={onPrint}
-            >
-              <Printer size={15} aria-hidden="true" />
-              Print
-            </button>
-            <button
-              type="button"
-              className="btn btn-small btn-ink"
-              onClick={onReset}
-            >
-              <Plus size={15} aria-hidden="true" />
-              New
+              <Pencil size={13} aria-hidden="true" />
+              Edit profile
             </button>
           </div>
-        </div>
-      </header>
-
-      <main id="main" className="results-main">
-        <section className="results-hero">
-          <div className="results-hero-copy">
-            <p className="eyebrow-pill eyebrow-pill-soft">
-              <Sparkles size={14} aria-hidden="true" />
-              Your comparison
-            </p>
-            <h1>
-              {scenario.offers.length === 1
-                ? "Your offer, turned into a real plan."
-                : `${scenario.offers.length} offers, one clear picture.`}
-            </h1>
-            <p className="hero-lede results-lede">
-              Built for a student from {stateName} with{" "}
-              {formatCurrency(profile.familyIncome)} in household income and{" "}
-              {formatCurrency(yearlyContribution)} in yearly contributions.
-            </p>
-          </div>
-
-          <div className="profile-card">
-            <div className="profile-card-head">
-              <div>
-                <p className="eyebrow">Student profile</p>
-                <h2>{stateName} student</h2>
-              </div>
-              <button
-                type="button"
-                className="btn btn-small btn-ghost"
-                onClick={onEditProfile}
-              >
-                <Pencil size={13} aria-hidden="true" />
-                Edit profile
-              </button>
+          <dl className="profile-chip-grid">
+            <div>
+              <dt>Home state</dt>
+              <dd>{stateName}</dd>
             </div>
-            <dl className="profile-chip-grid">
-              <div>
-                <dt>Home state</dt>
-                <dd>{stateName}</dd>
-              </div>
-              <div>
-                <dt>Household income</dt>
-                <dd>{formatCurrency(profile.familyIncome)}</dd>
-              </div>
-              <div>
-                <dt>Family pays / yr</dt>
-                <dd>{formatCurrency(profile.parentContribution)}</dd>
-              </div>
-              <div>
-                <dt>Student pays / yr</dt>
-                <dd>{formatCurrency(profile.studentContribution)}</dd>
-              </div>
-            </dl>
-          </div>
-        </section>
+            <div>
+              <dt>Household income</dt>
+              <dd>{formatCurrency(profile.familyIncome)}</dd>
+            </div>
+            <div>
+              <dt>Family pays / yr</dt>
+              <dd>{formatCurrency(profile.parentContribution)}</dd>
+            </div>
+            <div>
+              <dt>Student pays / yr</dt>
+              <dd>{formatCurrency(profile.studentContribution)}</dd>
+            </div>
+          </dl>
+        </div>
 
-        <div
-          className={`results-status ${
-            loadingCount > 0
-              ? "is-loading"
-              : errorCount > 0
-                ? "is-warning"
-                : "is-ready"
-          }`}
-          role="status"
-          aria-live="polite"
-        >
+        <div className={`status-pill ${statusTone}`} role="status" aria-live="polite">
           {loadingCount > 0 ? (
             <>
               <LoaderCircle className="spin" size={17} aria-hidden="true" />
               <span>
                 GradBuddy is solving {loadingCount} of {scenario.offers.length}{" "}
                 plan{scenario.offers.length === 1 ? "" : "s"}...
-              </span>
-              <span className="status-note">
-                Each plan usually takes a few seconds.
               </span>
             </>
           ) : errorCount > 0 ? (
@@ -231,102 +211,111 @@ export function ComparisonView({
               <Check size={17} aria-hidden="true" />
               <span>
                 All {scenario.offers.length} plan
-                {scenario.offers.length === 1 ? "" : "s"} updated with
-                GradBuddy. Estimates are ready to compare.
+                {scenario.offers.length === 1 ? "" : "s"} updated with GradBuddy.
               </span>
             </>
           )}
         </div>
+      </section>
 
-        {comparisonItems.length >= 2 ? (
-          <MetricChart items={comparisonItems} />
-        ) : null}
+      {comparisonItems.length >= 2 ? (
+        <MetricChart items={comparisonItems} />
+      ) : null}
 
-        <InsightCards insights={insights} />
+      <InsightCards insights={insights} />
 
-        <section className="offers-section" aria-labelledby="offers-title">
-          <div className="section-heading-row">
-            <div>
-              <p className="eyebrow">Offer by offer</p>
-              <h2 id="offers-title">The details behind each number</h2>
-            </div>
-            <p className="section-heading-note">
-              Every card opens the exact signed plan on GradBuddy. Expand a card
-              to see the year-by-year estimate.
-            </p>
+      <section className="offers-section" aria-labelledby="offers-title">
+        <div className="section-heading-row">
+          <div>
+            <span className="panel-label">Offer by offer</span>
+            <h2 id="offers-title">The details behind each number</h2>
           </div>
-          <div
-            className={`offer-grid ${
-              scenario.offers.length === 1 ? "offer-grid-single" : ""
-            }`}
-          >
-            {scenario.offers.map((offer) => {
-              const state = effectiveStates[offer.id];
-              const item = itemsById.get(offer.id);
-              return (
+          <p className="section-heading-note">
+            Every card opens the exact signed plan on GradBuddy. Expand a card
+            to see the year-by-year estimate.
+          </p>
+        </div>
+        <div
+          className={`offer-grid ${
+            scenario.offers.length === 1 ? "offer-grid-single" : ""
+          }`}
+        >
+          {scenario.offers.map((offer, index) => {
+            const state = effectiveStates[offer.id];
+            const item = itemsById.get(offer.id);
+            return (
+              <motion.div
+                key={offer.id}
+                className="offer-grid-motion"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.07,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
                 <OfferCard
-                  key={offer.id}
                   offer={offer}
                   state={state}
                   item={state?.status === "success" ? item : undefined}
                   onEdit={() => onEditOffer(offer.id)}
                   onRetry={onRetry}
                 />
-              );
-            })}
-          </div>
-        </section>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
 
-        <section className="next-steps-section" aria-labelledby="next-title">
-          <div className="section-heading-row">
-            <div>
-              <p className="eyebrow">Before you commit</p>
-              <h2 id="next-title">Turn the comparison into a conversation</h2>
-            </div>
+      <section className="next-steps-section" aria-labelledby="next-title">
+        <div className="section-heading-row">
+          <div>
+            <span className="panel-label">Before you commit</span>
+            <h2 id="next-title">Turn the comparison into a conversation</h2>
           </div>
-          <div className="next-grid">
-            <article className="next-card">
-              <span className="next-icon">
-                <BookOpen size={19} aria-hidden="true" />
-              </span>
-              <h3>Confirm renewal rules</h3>
-              <p>
-                Ask whether each grant renews for all four years and what GPA,
-                income, or enrollment rules apply after year one.
-              </p>
-            </article>
-            <article className="next-card">
-              <span className="next-icon next-icon-clay">
-                <Scale size={19} aria-hidden="true" />
-              </span>
-              <h3>Compare net price, not sticker price</h3>
-              <p>
-                A private college with a large grant can cost less than a public
-                option. Check that the aid letter matches the estimate here.
-              </p>
-            </article>
-            <article className="next-card">
-              <span className="next-icon next-icon-gold">
-                <Info size={19} aria-hidden="true" />
-              </span>
-              <h3>Use the signed plan when you call</h3>
-              <p>
-                Open the GradBuddy link for the offer you are discussing, so a
-                counselor or financial aid office can see the exact math.
-              </p>
-            </article>
-          </div>
-          <div className="method-note">
-            <strong>How AidAtlas works:</strong> AidAtlas sends your profile to
-            the GradBuddy Plan API for each offer. GradBuddy estimates costs,
-            aid, and salary, solves the loan plan, and signs a share link.
-            AidAtlas turns up to four results into this side-by-side view.
-            Estimates are not official financial aid offers.
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </div>
+        </div>
+        <div className="next-grid">
+          <article className="next-card">
+            <span className="next-icon">
+              <BookOpen size={19} aria-hidden="true" />
+            </span>
+            <h3>Confirm renewal rules</h3>
+            <p>
+              Ask whether each grant renews for all four years and what GPA,
+              income, or enrollment rules apply after year one.
+            </p>
+          </article>
+          <article className="next-card">
+            <span className="next-icon next-icon-coral">
+              <Scale size={19} aria-hidden="true" />
+            </span>
+            <h3>Compare net price, not sticker price</h3>
+            <p>
+              A private college with a large grant can cost less than a public
+              option. Check that the aid letter matches the estimate here.
+            </p>
+          </article>
+          <article className="next-card">
+            <span className="next-icon next-icon-sky">
+              <Info size={19} aria-hidden="true" />
+            </span>
+            <h3>Use the signed plan when you call</h3>
+            <p>
+              Open the GradBuddy link for the offer you are discussing, so a
+              counselor or financial aid office can see the exact math.
+            </p>
+          </article>
+        </div>
+        <div className="method-note">
+          <strong>How AidAtlas works:</strong> AidAtlas sends your profile to
+          the GradBuddy Plan API for each offer. GradBuddy estimates costs,
+          aid, and salary, solves the loan plan, and signs a share link.
+          AidAtlas turns up to four results into this side-by-side view.
+          Estimates are not official financial aid offers.{" "}
+          <Link href="/how-it-works">Learn how the numbers work</Link>.
+        </div>
+      </section>
+    </motion.div>
   );
 }

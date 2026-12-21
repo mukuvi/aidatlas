@@ -6,6 +6,7 @@ respective authors.
 ## Runtime dependencies
 
 - Next.js, React, React DOM: MIT License
+- Framer Motion: MIT License
 - Zod: MIT License
 - lucide-react: ISC License
 

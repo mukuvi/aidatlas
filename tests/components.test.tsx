@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Landing } from "@/components/Landing";
+import { HomePage } from "@/components/HomePage";
 import { MetricChart } from "@/components/MetricChart";
 import { OfferCard } from "@/components/OfferCard";
 import { compareResults } from "@/lib/compare";
@@ -16,23 +16,24 @@ import {
 const offers = sampleScenario().offers;
 const [umnOffer, carletonOffer, macalesterOffer] = offers;
 
-describe("Landing", () => {
-  it("explains the product and calls the start and sample handlers", async () => {
-    const onStart = vi.fn();
-    const onSample = vi.fn();
-    const user = userEvent.setup();
-    render(<Landing onStart={onStart} onSample={onSample} />);
+describe("HomePage", () => {
+  it("explains the product and links to the comparison routes", () => {
+    render(<HomePage />);
 
     expect(
       screen.getByRole("heading", { name: /the college offer is real/i }),
     ).toBeInTheDocument();
     expect(screen.getAllByText(/No account needed/i).length).toBeGreaterThan(0);
-
-    await user.click(screen.getByRole("button", { name: /build my comparison/i }));
-    expect(onStart).toHaveBeenCalledTimes(1);
-
-    await user.click(screen.getAllByRole("button", { name: /see a live sample/i })[0]);
-    expect(onSample).toHaveBeenCalledTimes(1);
+    expect(screen.getAllByRole("link", { name: /start comparing/i })[0]).toHaveAttribute(
+      "href",
+      "/compare?start=1",
+    );
+    expect(screen.getAllByRole("link", { name: /see a live sample/i })[0]).toHaveAttribute(
+      "href",
+      "/compare?sample=1",
+    );
+    expect(screen.getByText(/Why AidAtlas/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Cosmo Hacks/i)).not.toBeInTheDocument();
   });
 });
 

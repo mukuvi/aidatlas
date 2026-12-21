@@ -44,7 +44,6 @@ async function mockApis(
     offer: Record<string, unknown>;
   }> = [];
   let failedOnce = false;
-  let sawFirstPlanRequest = false;
 
   await page.route(
     (url) => url.pathname.endsWith("/majors"),
@@ -92,7 +91,6 @@ async function mockApis(
         };
       };
       planRequests.push(body);
-      sawFirstPlanRequest = true;
 
       if (options.failFirst && !failedOnce && body.offer.collegeId === "174066") {
         failedOnce = true;
@@ -125,28 +123,6 @@ async function mockApis(
         plan = MACALESTER_PLAN;
       }
 
-      const sourcePlan =
-        body.offer.collegeId === "173258"
-          ? CARLETON_PLAN
-          : body.offer.collegeId === "174066"
-            ? UMN_WITH_AWARD
-            : MACALESTER_PLAN;
-      if (
-        options.replaceMacalesterWithNoPlan &&
-        body.offer.collegeId === "173902"
-      ) {
-        plan = NO_PLAN;
-      } else {
-        plan = {
-          ...plan,
-          context: {
-            ...sourcePlan.context,
-            college_id: String(body.offer.collegeId),
-            college_name: plan.context?.college_name,
-          },
-        };
-      }
-
       await route.fulfill({
         status: 200,
         contentType: "application/json",
@@ -169,7 +145,7 @@ async function expectNoHorizontalOverflow(page: Page) {
   expect(scrollWidth).toBeLessThanOrEqual(innerWidth + 1);
 }
 
-test("landing page loads a live sample, compares offers, and shares the result", async ({
+test("home page loads a live sample, compares offers, and shares the result", async ({
   page,
 }) => {
   const pageErrors: string[] = [];
@@ -182,8 +158,9 @@ test("landing page loads a live sample, compares offers, and shares the result",
   ).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
-  await page.getByRole("button", { name: /see a live sample/i }).click();
-  await expect(page.locator(".results-status")).toContainText("All 3 plans updated", {
+  await page.getByRole("link", { name: /see a live sample/i }).click();
+  await expect(page).toHaveURL(/\/compare\?s=/);
+  await expect(page.locator(".status-pill")).toContainText("All 3 plans updated", {
     timeout: 15000,
   });
   await expect(page.locator('[data-testid^="offer-card-"]')).toHaveCount(3);
@@ -218,14 +195,16 @@ test("landing page loads a live sample, compares offers, and shares the result",
   );
 
   await page.getByRole("button", { name: /^share$/i }).click();
-  await expect(page.locator(".toast")).toContainText(/Share link copied/i);
+  await expect(
+    page.locator(".toast").filter({ hasText: /Share link copied/i }),
+  ).toBeVisible();
   const sharedUrl = await page.evaluate(() => navigator.clipboard.readText());
-  expect(sharedUrl).toContain("?s=");
+  expect(sharedUrl).toContain("/compare?s=");
 
   const secondPage = await page.context().newPage();
   await mockApis(secondPage);
   await secondPage.goto(sharedUrl);
-  await expect(secondPage.locator(".results-status")).toContainText(
+  await expect(secondPage.locator(".status-pill")).toContainText(
     "All 3 plans updated",
     { timeout: 15000 },
   );
@@ -238,9 +217,8 @@ test("editing an offer adds an outside scholarship and reruns the plan", async (
   page,
 }) => {
   const { planRequests } = await mockApis(page);
-  await page.goto("/");
-  await page.getByRole("button", { name: /see a live sample/i }).click();
-  await expect(page.locator(".results-status")).toContainText("All 3 plans updated", {
+  await page.goto("/compare?sample=1");
+  await expect(page.locator(".status-pill")).toContainText("All 3 plans updated", {
     timeout: 15000,
   });
 
@@ -260,11 +238,11 @@ test("editing an offer adds an outside scholarship and reruns the plan", async (
   await expect(drawer.getByText("1 outside award")).toBeVisible();
 
   await drawer.getByRole("button", { name: /save comparison/i }).click();
-  await expect(page.locator(".results-status")).toContainText("All 3 plans updated", {
+  await expect(umnCard.locator(".offer-main strong")).toHaveText("$8,752", {
     timeout: 15000,
   });
-  await expect(umnCard.locator(".offer-main strong")).toHaveText("$8,752");
   await expect(umnCard).toContainText("1 outside award");
+  await expect(page.locator(".status-pill")).toContainText("All 3 plans updated");
 
   const withScholarship = planRequests.find(
     (request) =>
@@ -285,7 +263,7 @@ test("builds a comparison from scratch with the drawer", async ({ page }) => {
   const { planRequests } = await mockApis(page);
   await page.goto("/");
 
-  await page.getByRole("button", { name: /build my comparison/i }).click();
+  await page.getByRole("link", { name: /start comparing/i }).first().click();
   const drawer = page.locator(".plan-drawer");
   await expect(drawer.getByRole("heading", { name: "Tell us who the plan is for" })).toBeVisible();
   await expect(drawer.getByLabel("Household income, before taxes")).toHaveValue("52000");
@@ -298,6 +276,7 @@ test("builds a comparison from scratch with the drawer", async ({ page }) => {
 
   await expect(drawer.getByRole("heading", { name: "Add a college offer" })).toBeVisible();
   await expect(drawer.getByText("Wisconsin")).toBeVisible();
+
   const collegeInput = drawer.getByPlaceholder(/start typing a college name/i);
   await expect(drawer.getByRole("option", { name: /Carleton College/i })).toBeVisible();
   await collegeInput.fill("Carleton");
@@ -309,7 +288,8 @@ test("builds a comparison from scratch with the drawer", async ({ page }) => {
   await expect(drawer.getByText("1 offer ready to compare")).toBeVisible();
 
   await drawer.getByRole("button", { name: /save comparison/i }).click();
-  await expect(page.locator(".results-status")).toContainText("All 1 plan updated", {
+  await expect(page).toHaveURL(/\/compare\?s=/);
+  await expect(page.locator(".status-pill")).toContainText("All 1 plan updated", {
     timeout: 15000,
   });
   await expect(
@@ -317,8 +297,8 @@ test("builds a comparison from scratch with the drawer", async ({ page }) => {
   ).toBeVisible();
   await expect(page.locator('[data-testid^="offer-card-"]')).toHaveCount(1);
   await expect(page.locator(".offer-card")).toContainText("Carleton College");
-  await expect(page.locator(".profile-card")).toContainText("Wisconsin");
-  await expect(page.locator(".profile-card")).toContainText("$64,000");
+  await expect(page.locator(".profile-panel")).toContainText("Wisconsin");
+  await expect(page.locator(".profile-panel")).toContainText("$64,000");
 
   expect(planRequests).toHaveLength(1);
   expect(planRequests[0].profile).toEqual({
@@ -338,21 +318,22 @@ test("builds a comparison from scratch with the drawer", async ({ page }) => {
 
 test("recovers from a temporary solver error with retry", async ({ page }) => {
   await mockApis(page, { failFirst: true });
-  await page.goto("/");
-  await page.getByRole("button", { name: /see a live sample/i }).click();
+  await page.goto("/compare?sample=1");
 
   const umnCard = page.locator('[data-testid="offer-card-sample-umn"]');
   await expect(umnCard).toContainText("Could not build this plan", {
     timeout: 15000,
   });
   await expect(umnCard).toContainText("All solvers were busy.");
-  await expect(page.locator(".results-status")).toContainText("2 plans ready. 1 need attention.");
+  await expect(page.locator(".status-pill")).toContainText(
+    "2 plans ready. 1 need attention.",
+  );
   await expect(page.locator('[data-testid="offer-card-sample-carleton"]')).toContainText(
     "$19,265",
   );
 
   await umnCard.getByRole("button", { name: /try again/i }).click();
-  await expect(page.locator(".results-status")).toContainText("All 3 plans updated", {
+  await expect(page.locator(".status-pill")).toContainText("All 3 plans updated", {
     timeout: 15000,
   });
   await expect(umnCard.locator(".offer-main strong")).toHaveText("$28,752");
@@ -360,15 +341,14 @@ test("recovers from a temporary solver error with retry", async ({ page }) => {
 
 test("shows a warning insight for an offer without a workable plan", async ({ page }) => {
   await mockApis(page, { replaceMacalesterWithNoPlan: true });
-  await page.goto("/");
-  await page.getByRole("button", { name: /see a live sample/i }).click();
-  await expect(page.locator(".results-status")).toContainText("All 3 plans updated", {
+  await page.goto("/compare?sample=1");
+  await expect(page.locator(".status-pill")).toContainText("All 3 plans updated", {
     timeout: 15000,
   });
 
   const macCard = page.locator('[data-testid="offer-card-sample-macalester"]');
   await expect(macCard).toContainText("Needs attention");
-  await expect(macCard.getByText("$2,126/mo")).toBeVisible();
+  await expect(macCard.locator(".offer-main strong")).toHaveText("$2,126/mo");
   await macCard.getByRole("button", { name: /why this plan/i }).click();
   await expect(macCard.getByText("Ways to close the gap")).toBeVisible();
 
@@ -378,9 +358,60 @@ test("shows a warning insight for an offer without a workable plan", async ({ pa
   await expect(page.locator(".chart-noplan")).toHaveCount(1);
 });
 
-test("mobile layout has no horizontal overflow on landing and results", async ({
+test("multipage navigation, production copy, and SEO routes work", async ({
   page,
+  request,
 }) => {
+  await mockApis(page);
+  await page.goto("/");
+  const bodyText = await page.locator("body").innerText();
+  expect(bodyText).not.toMatch(/cosmo hacks|hackathon|built for cosmo/i);
+  await expect(page).toHaveTitle(/AidAtlas/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    /college aid offers/i,
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    /getaidatlas\.vercel\.app/,
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    /og\.png/,
+  );
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+
+  await page.getByRole("link", { name: "How it works" }).first().click();
+  await expect(page).toHaveURL(/\/how-it-works$/);
+  await expect(
+    page.getByRole("heading", { name: /from confusing letters to a plan/i }),
+  ).toBeVisible();
+  expect(
+    await page.locator('script[type="application/ld+json"]').last().textContent(),
+  ).toContain("FAQPage");
+
+  await page.getByRole("link", { name: "Privacy" }).first().click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await expect(
+    page.getByRole("heading", { name: /your numbers are yours/i }),
+  ).toBeVisible();
+  const privacyText = await page.locator("body").innerText();
+  expect(privacyText).not.toMatch(/cosmo hacks|hackathon/i);
+
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.status()).toBe(200);
+  expect(await sitemap.text()).toContain(`${"https://getaidatlas.vercel.app"}/compare`);
+
+  const robots = await request.get("/robots.txt");
+  expect(robots.status()).toBe(200);
+  expect(await robots.text()).toContain("Sitemap:");
+
+  const manifest = await request.get("/manifest.webmanifest");
+  expect(manifest.status()).toBe(200);
+  expect(await manifest.text()).toContain("AidAtlas");
+});
+
+test("mobile layout and navigation have no horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await mockApis(page);
   await page.goto("/");
@@ -389,8 +420,13 @@ test("mobile layout has no horizontal overflow on landing and results", async ({
   ).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
-  await page.getByRole("button", { name: /see a live sample/i }).click();
-  await expect(page.locator(".results-status")).toContainText("All 3 plans updated", {
+  await page.getByRole("button", { name: /open navigation/i }).click();
+  await expect(page.locator("#mobile-navigation")).toBeVisible();
+  await page.locator("#mobile-navigation").getByRole("link", { name: "How it works" }).click();
+  await expect(page).toHaveURL(/\/how-it-works$/);
+  await page.goto("/");
+  await page.getByRole("link", { name: /see a live sample/i }).click();
+  await expect(page.locator(".status-pill")).toContainText("All 3 plans updated", {
     timeout: 15000,
   });
   await expectNoHorizontalOverflow(page);

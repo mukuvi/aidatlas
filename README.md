@@ -7,8 +7,8 @@ what a student will actually borrow, pay each month, and owe after graduation.
 Add up to four college and major offers, adjust outside scholarships, and see
 real loan plans from the **GradBuddy Plan API** next to each other.
 
-- **Live demo:** https://aidatlas-seven.vercel.app
-- **Demo video (2:39):** https://youtu.be/Fy2gcDSFJxk
+- **Live demo:** https://getaidatlas.vercel.app
+- **Demo video (2:21):** https://youtu.be/WMrN1hLU1sI
 - **Devpost page:** https://devpost.com/software/aidatlas-ojpwbt
 - **Repository:** https://github.com/mukuvi/cosmo-hacks-2026
 - **Event:** Cosmo Hacks 2026, Tech for Student and Community Life
@@ -49,6 +49,9 @@ and the counselors or mentors who sit with them.
   matches the numbers in AidAtlas.
 - **Share or print** a comparison. Share links encode the scenario in the URL,
   and printing produces a clean report.
+- **Multi-page product site:** dedicated Home, Compare, How it works, and Privacy pages with a shared navigation and footer.
+- **Smooth, accessible motion:** Framer Motion page transitions, scroll reveals, animated numbers, animated chart bars, drawer springs, and a toast notification system, all respecting reduced motion.
+- **Production-ready presentation:** new logo and favicons, no section borders, responsive layout for phones, tablets, and desktops, SEO metadata, Open Graph image, sitemap, robots rules, manifest, and structured data.
 - **Works on mobile**, with no account required.
 
 ![AidAtlas comparison results](public/screenshots/comparison.png)
@@ -90,13 +93,16 @@ The GradBuddy docs are at https://uat.gradbuddy.io/developers.
 
 ## Tech stack
 
-- **Framework:** Next.js 16 App Router, React 19, TypeScript
+- **Framework:** Next.js 16 App Router with multipage routes, React 19, TypeScript
+- **Motion:** Framer Motion for page transitions, reveals, animated values, chart bars, and toasts
 - **Validation:** Zod strict request schemas
 - **API proxy:** Next.js route handlers for `/api/plan`, `/api/colleges`,
   `/api/colleges/[unitId]/majors`, and `/api/health`
-- **UI:** custom CSS design system, self-hosted Fraunces and DM Sans fonts,
-  lucide icons, custom accessible chart and tables
-- **Tests:** Vitest, Testing Library, Playwright
+- **UI:** custom dark glass design system, self-hosted Fraunces and DM Sans fonts,
+  lucide icons, custom accessible chart and tables, responsive at every breakpoint
+- **SEO:** metadata, canonical URLs, Open Graph and Twitter cards, JSON-LD,
+  sitemap, robots, manifest, and generated icons
+- **Tests:** 48 Vitest tests plus 7 Playwright browser tests
 - **Hosting:** Vercel
 - **CI:** GitHub Actions
 
@@ -150,10 +156,11 @@ The repository has three test layers:
 - **API route tests:** mock GradBuddy responses verify request construction,
   the two-call scholarship flow, error forwarding, 413 and 400 handling, and
   rate limiting. No real GradBuddy quota is used by the test suite.
-- **Browser tests:** 6 Playwright tests verify the sample flow, chart tabs,
+- **Browser tests:** 7 Playwright tests verify the sample flow, chart tabs,
   details disclosure, share links, editing an offer with an outside
   scholarship, building a comparison from scratch, retrying a failed solver
-  call, a no-plan warning, and mobile overflow.
+  call, a no-plan warning, multipage navigation, production copy, SEO routes,
+  and mobile overflow.
 
 Run them locally:
 
@@ -167,7 +174,7 @@ npm run test:e2e
 Run the live smoke check against the deployment:
 
 ```bash
-npm run smoke -- https://aidatlas-seven.vercel.app
+npm run smoke -- https://getaidatlas.vercel.app
 ```
 
 The smoke check verifies the home page, `/api/health`, college search, major
@@ -216,27 +223,45 @@ contained the event README and repository scaffold.
 ```text
 app/
   api/                 API route handlers and health check
-  globals.css          Design system and responsive styles
-  layout.tsx           Metadata and root layout
-  page.tsx             Main entry
+  compare/             Dedicated comparison workspace page
+  how-it-works/        Methodology, GradBuddy API, metric guide, FAQ
+  privacy/             Privacy and trust page
+  page.tsx             Production home page
+  layout.tsx           Root metadata, structured data, header, footer, toasts
+  template.tsx         Framer Motion page transition
+  sitemap.ts           XML sitemap
+  robots.ts            robots.txt rules
+  manifest.ts          Web app manifest
+  icon.svg             App favicon and logo mark
 components/
-  AidAtlasApp.tsx      Client state, plan requests, persistence, share links
-  Landing.tsx          Marketing and sample entry
-  ComparisonView.tsx   Results page layout
-  MetricChart.tsx      Accessible metric comparison chart
+  SiteHeader.tsx       Glass navigation with animated active state and mobile menu
+  SiteFooter.tsx       Production footer
+  HomePage.tsx         Home hero, interactive preview, features, workflow, CTA
+  CompareWorkspace.tsx Client state, plan requests, persistence, share links
+  ComparisonView.tsx   Results layout and next steps
+  MetricChart.tsx      Animated accessible comparison chart
   InsightCards.tsx     Generated takeaways
-  OfferCard.tsx        Per-offer plan card and details
-  PlanDrawer.tsx       Profile and offer setup drawer
+  OfferCard.tsx        Per-offer plan card, animated numbers, expandable details
+  PlanDrawer.tsx       Animated profile and offer setup drawer
   OfferForm.tsx        College, major, housing, and scholarship editor
   CollegePicker.tsx    Debounced college search
   MajorPicker.tsx      Major search and school-data markers
+  AnimatedNumber.tsx   Count-up metrics with reduced-motion support
+  Reveal.tsx           Scroll reveal wrapper
+  ToastProvider.tsx    Animated toast notifications
 lib/
   compare.ts           Pure comparison metrics, badges, insights
   gradbuddy.ts         Server-side GradBuddy client and caches
   schemas.ts           Zod request and scenario schemas
   share.ts             URL-safe scenario encoding
+  site.ts              Canonical site URL and SEO defaults
   rate-limit.ts        In-memory request guard
   sample.ts            Sample Minnesota comparison
+public/
+  og.png               1200x630 social preview image
+  icon-192.png, icon-512.png, apple-touch-icon.png
+  screenshots/         Devpost gallery and README images
+  aidatlas-demo.mp4    Hosted demo video
 tests/                 Vitest tests and fixtures
 e2e/                   Playwright browser tests
 docs/                  Architecture, AI disclosure, submission copy, demo script

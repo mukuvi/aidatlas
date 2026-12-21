@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   BadgeCheck,
@@ -12,10 +13,11 @@ import {
   RefreshCw,
 } from "lucide-react";
 import type { ComparisonItem, PlanMetrics } from "@/lib/compare";
-import { formatCurrency, formatMonthly } from "@/lib/format";
+import { formatCurrency } from "@/lib/format";
 import { DEGREE_LABELS, HOUSING_OPTIONS } from "@/lib/schemas";
 import type { OfferInput } from "@/lib/types";
 import type { OfferResultState } from "@/lib/result-state";
+import { AnimatedNumber } from "./AnimatedNumber";
 
 function housingLabel(value: OfferInput["housing"]): string {
   return (
@@ -212,9 +214,15 @@ export function OfferCard({
         <div className="offer-main offer-main-warning">
           <span>Monthly budget gap</span>
           <strong>
-            {metrics.monthlyGap !== null
-              ? `${formatCurrency(metrics.monthlyGap)}/mo`
-              : "No workable plan"}
+            {metrics.monthlyGap !== null ? (
+              <AnimatedNumber
+                value={metrics.monthlyGap}
+                prefix="$"
+                suffix="/mo"
+              />
+            ) : (
+              "No workable plan"
+            )}
           </strong>
           <em>
             {metrics.monthlyGap !== null
@@ -225,7 +233,9 @@ export function OfferCard({
       ) : (
         <div className="offer-main">
           <span>Total borrowed</span>
-          <strong>{formatCurrency(metrics.borrowed)}</strong>
+          <strong>
+            <AnimatedNumber value={metrics.borrowed} prefix="$" />
+          </strong>
           <em>
             {noLoans
               ? "Aid and contributions cover the full cost"
@@ -239,34 +249,52 @@ export function OfferCard({
           <>
             <div>
               <dt>Aid and scholarships / yr</dt>
-              <dd>{formatCurrency(metrics.aidPerYear)}</dd>
+              <dd>
+                <AnimatedNumber value={metrics.aidPerYear} prefix="$" />
+              </dd>
             </div>
             <div>
               <dt>Net price / yr</dt>
-              <dd>{formatCurrency(metrics.netPricePerYear)}</dd>
+              <dd>
+                <AnimatedNumber value={metrics.netPricePerYear} prefix="$" />
+              </dd>
             </div>
             <div>
               <dt>Cost of attendance / yr</dt>
-              <dd>{formatCurrency(metrics.costPerYear)}</dd>
+              <dd>
+                <AnimatedNumber value={metrics.costPerYear} prefix="$" />
+              </dd>
             </div>
             <div>
               <dt>Starting salary estimate</dt>
-              <dd>{formatCurrency(metrics.startingSalary)}</dd>
+              <dd>
+                <AnimatedNumber value={metrics.startingSalary} prefix="$" />
+              </dd>
             </div>
           </>
         ) : (
           <>
             <div>
               <dt>Lowest fixed / mo</dt>
-              <dd>{formatMonthly(metrics.lowestMonthlyPayment)}</dd>
+              <dd>
+                <AnimatedNumber
+                  value={metrics.lowestMonthlyPayment}
+                  prefix="$"
+                  suffix="/mo"
+                />
+              </dd>
             </div>
             <div>
               <dt>Total repaid</dt>
-              <dd>{formatCurrency(metrics.totalRepaid)}</dd>
+              <dd>
+                <AnimatedNumber value={metrics.totalRepaid} prefix="$" />
+              </dd>
             </div>
             <div>
               <dt>Aid and scholarships / yr</dt>
-              <dd>{formatCurrency(metrics.aidPerYear)}</dd>
+              <dd>
+                <AnimatedNumber value={metrics.aidPerYear} prefix="$" />
+              </dd>
             </div>
             <div>
               <dt>Debt-free by</dt>
@@ -325,106 +353,116 @@ export function OfferCard({
         </button>
       </div>
 
-      {detailsOpen ? (
-        <div className="offer-details" id={detailsId}>
-          {plan.explanation.details?.length > 0 ? (
-            <div className="detail-block">
-              <h4>From GradBuddy</h4>
-              <ul className="detail-list">
-                {plan.explanation.details.map((detail) => (
-                  <li key={detail}>{detail}</li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-
-          {noPlan && plan.explanation.fixes?.length ? (
-            <div className="detail-block">
-              <h4>Ways to close the gap</h4>
-              <ul className="fix-list">
-                {plan.explanation.fixes.map((fix) => (
-                  <li key={fix.key}>
-                    <strong>{fix.title}</strong>
-                    <p>{fix.body}</p>
-                    {fix.amount ? (
-                      <span className="fix-amount">{fix.amount}</span>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-
-          {collegeYears.length > 0 ? (
-            <div className="detail-block">
-              <h4>Year by year</h4>
-              <div className="table-scroll">
-                <table className="data-table data-table-compact">
-                  <caption className="sr-only">
-                    Estimated yearly costs for {offer.college.name}
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Year</th>
-                      <th scope="col">Cost</th>
-                      <th scope="col">Aid</th>
-                      <th scope="col">Net price</th>
-                      <th scope="col">Borrowed</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {collegeYears.map((year, index) => (
-                      <tr key={index}>
-                        <th scope="row">{index + 1}</th>
-                        <td>{formatCurrency(year.cost)}</td>
-                        <td>{formatCurrency(year.grants)}</td>
-                        <td>{formatCurrency(year.price)}</td>
-                        <td>{formatCurrency(year.borrowed)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+      <AnimatePresence initial={false}>
+        {detailsOpen ? (
+          <motion.div
+            className="offer-details"
+            id={detailsId}
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {plan.explanation.details?.length > 0 ? (
+              <div className="detail-block">
+                <h4>From GradBuddy</h4>
+                <ul className="detail-list">
+                  {plan.explanation.details.map((detail) => (
+                    <li key={detail}>{detail}</li>
+                  ))}
+                </ul>
               </div>
+            ) : null}
+
+            {noPlan && plan.explanation.fixes?.length ? (
+              <div className="detail-block">
+                <h4>Ways to close the gap</h4>
+                <ul className="fix-list">
+                  {plan.explanation.fixes.map((fix) => (
+                    <li key={fix.key}>
+                      <strong>{fix.title}</strong>
+                      <p>{fix.body}</p>
+                      {fix.amount ? (
+                        <span className="fix-amount">{fix.amount}</span>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {collegeYears.length > 0 ? (
+              <div className="detail-block">
+                <h4>Year by year</h4>
+                <div className="table-scroll">
+                  <table className="data-table data-table-compact">
+                    <caption className="sr-only">
+                      Estimated yearly costs for {offer.college.name}
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Year</th>
+                        <th scope="col">Cost</th>
+                        <th scope="col">Aid</th>
+                        <th scope="col">Net price</th>
+                        <th scope="col">Borrowed</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {collegeYears.map((year, index) => (
+                        <tr key={index}>
+                          <th scope="row">{index + 1}</th>
+                          <td>{formatCurrency(year.cost)}</td>
+                          <td>{formatCurrency(year.grants)}</td>
+                          <td>{formatCurrency(year.price)}</td>
+                          <td>{formatCurrency(year.borrowed)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ) : null}
+
+            <div className="detail-block">
+              <h4>How this was estimated</h4>
+              <ul className="source-list">
+                {plan.defaults?.salary ? (
+                  <li>
+                    Estimated first-year salary:{" "}
+                    <strong>{formatCurrency(plan.defaults.salary.amount)}</strong>,
+                    based on {salarySourceLabel(plan.defaults.salary.basis?.source)}.
+                  </li>
+                ) : null}
+                {plan.defaults?.aid ? (
+                  <li>
+                    Estimated grants and scholarships:{" "}
+                    <strong>{formatCurrency(plan.defaults.aid.grants)}</strong>{" "}
+                    for year one. This is an estimate based on household income.
+                  </li>
+                ) : null}
+                {plan.defaults?.costs ? (
+                  <li>
+                    Estimated first-year cost of attendance:{" "}
+                    <strong>{formatCurrency(plan.defaults.costs.total)}</strong>,
+                    including tuition, housing, food, books, and personal costs.
+                  </li>
+                ) : null}
+                {plan.defaults?.notes?.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+                {plan.link.note ? <li>{plan.link.note}</li> : null}
+              </ul>
             </div>
-          ) : null}
 
-          <div className="detail-block">
-            <h4>How this was estimated</h4>
-            <ul className="source-list">
-              {plan.defaults?.salary ? (
-                <li>
-                  Estimated first-year salary:{" "}
-                  <strong>{formatCurrency(plan.defaults.salary.amount)}</strong>,
-                  based on {salarySourceLabel(plan.defaults.salary.basis?.source)}.
-                </li>
-              ) : null}
-              {plan.defaults?.aid ? (
-                <li>
-                  Estimated grants and scholarships:{" "}
-                  <strong>{formatCurrency(plan.defaults.aid.grants)}</strong> for
-                  year one. This is an estimate based on household income.
-                </li>
-              ) : null}
-              {plan.defaults?.costs ? (
-                <li>
-                  Estimated first-year cost of attendance:{" "}
-                  <strong>{formatCurrency(plan.defaults.costs.total)}</strong>,
-                  including tuition, housing, food, books, and personal costs.
-                </li>
-              ) : null}
-              {plan.defaults?.notes?.map((note) => (
-                <li key={note}>{note}</li>
-              ))}
-              {plan.link.note ? <li>{plan.link.note}</li> : null}
-            </ul>
-          </div>
-
-          <p className="detail-disclaimer">
-            Estimates only, not an official financial aid offer. Confirm costs,
-            aid, and loan terms with the college&apos;s financial aid office.
-          </p>
-        </div>
-      ) : null}
+            <p className="detail-disclaimer">
+              Estimates only, not an official financial aid offer. Confirm
+              costs, aid, and loan terms with the college&apos;s financial aid
+              office.
+            </p>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </article>
   );
 }

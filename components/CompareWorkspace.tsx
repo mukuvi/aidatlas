@@ -1,7 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LoaderCircle } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Layers,
+  LoaderCircle,
+  Play,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import {
   ApiClientError,
   offerRequestKey,
@@ -11,12 +20,11 @@ import { sampleScenario } from "@/lib/sample";
 import { decodeScenario, encodeScenario } from "@/lib/share";
 import type { OfferInput, PlanAnswer, Scenario } from "@/lib/types";
 import type { OfferResultState } from "@/lib/result-state";
-import { AtlasMark } from "./AtlasMark";
 import { ComparisonView } from "./ComparisonView";
-import { Landing } from "./Landing";
 import { PlanDrawer } from "./PlanDrawer";
+import { useToast } from "./ToastProvider";
 
-const STORAGE_KEY = "aidatlas:scenario:v1";
+const STORAGE_KEY = "aidatlas:scenario:v2";
 
 const BLANK_SCENARIO: Scenario = {
   version: 1,
@@ -49,32 +57,47 @@ function friendlyRetryDelay(seconds?: number): string {
   return `Please wait about ${minutes} minute${minutes === 1 ? "" : "s"} and try again.`;
 }
 
-export function AidAtlasApp() {
+export function CompareWorkspace() {
+  const { pushToast } = useToast();
   const [hydrated, setHydrated] = useState(false);
   const [scenario, setScenario] = useState<Scenario | null>(null);
   const [drawer, setDrawer] = useState<DrawerState>(CLOSED_DRAWER);
   const [states, setStates] = useState<Record<string, OfferResultState>>({});
   const [reloadNonce, setReloadNonce] = useState(0);
-  const [toast, setToast] = useState<{ message: string; id: number } | null>(
-    null,
-  );
   const cacheRef = useRef<Map<string, PlanAnswer>>(new Map());
+  const didInitRef = useRef(false);
 
   useEffect(() => {
+    if (didInitRef.current) return;
+    didInitRef.current = true;
     try {
       const params = new URLSearchParams(window.location.search);
       const shared = params.get("s");
+      const wantsSample = params.get("sample") === "1";
+      const wantsStart = params.get("start") === "1";
+
       let initial = shared ? decodeScenario(shared) : null;
-      if (!initial) {
+      if (!initial && !wantsSample) {
         const stored = window.localStorage.getItem(STORAGE_KEY);
         if (stored) initial = decodeScenario(stored);
       }
+      if (wantsSample) {
+        initial = sampleScenario();
+        pushToast({
+          title: "Sample comparison loaded",
+          description: "Three Minnesota economics offers, ready to compare.",
+          tone: "info",
+        });
+      }
       if (initial) setScenario(initial);
+      if (wantsStart || (!initial && !shared)) {
+        setDrawer({ open: true, tab: "profile", firstRun: !initial });
+      }
     } catch {
-      // Ignore storage access errors and start on the landing page.
+      // Storage can be unavailable in strict privacy modes.
     }
     setHydrated(true);
-  }, []);
+  }, [pushToast]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -83,24 +106,21 @@ export function AidAtlasApp() {
         const encoded = encodeScenario(scenario);
         window.localStorage.setItem(STORAGE_KEY, encoded);
         const url = new URL(window.location.href);
+        url.pathname = "/compare";
+        url.search = "";
         url.searchParams.set("s", encoded);
         window.history.replaceState({}, "", url.toString());
       } else {
         window.localStorage.removeItem(STORAGE_KEY);
         const url = new URL(window.location.href);
-        url.searchParams.delete("s");
+        url.pathname = "/compare";
+        url.search = "";
         window.history.replaceState({}, "", url.toString());
       }
     } catch {
-      // Storage can be disabled in private modes; the app still works in memory.
+      // Keep working in memory when storage is unavailable.
     }
   }, [scenario, hydrated]);
-
-  useEffect(() => {
-    if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 3400);
-    return () => window.clearTimeout(timer);
-  }, [toast]);
 
   useEffect(() => {
     if (!scenario) {
@@ -175,19 +195,20 @@ export function AidAtlasApp() {
               },
             };
           });
+          pushToast({
+            title: "A plan needs attention",
+            description: "Open the offer card to retry or adjust the details.",
+            tone: "warning",
+          });
         });
     }
 
     return () => controller.abort();
-  }, [scenario, reloadNonce]);
+  }, [scenario, reloadNonce, pushToast]);
 
   const closeDrawer = useCallback(() => {
     setDrawer((current) => ({ ...current, open: false }));
   }, []);
-
-  function showToast(message: string) {
-    setToast({ message, id: Date.now() });
-  }
 
   function openFirstRun() {
     setDrawer({ open: true, tab: "profile", firstRun: true });
@@ -204,14 +225,22 @@ export function AidAtlasApp() {
   function handleSaveDrawer(nextScenario: Scenario) {
     setScenario(nextScenario);
     setDrawer(CLOSED_DRAWER);
-    showToast("Comparison saved. GradBuddy is building fresh plans.");
+    pushToast({
+      title: "Comparison saved",
+      description: "GradBuddy is refreshing your loan plans.",
+      tone: "success",
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function handleSample() {
     setScenario(sampleScenario());
     setDrawer(CLOSED_DRAWER);
-    showToast("Sample loaded: three Minnesota economics offers.");
+    pushToast({
+      title: "Sample comparison loaded",
+      description: "Three Minnesota economics offers, ready to compare.",
+      tone: "info",
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -219,14 +248,18 @@ export function AidAtlasApp() {
     setScenario(null);
     setStates({});
     setDrawer(CLOSED_DRAWER);
-    showToast("Started a new comparison.");
+    pushToast({
+      title: "Started a new comparison",
+      description: "Your previous results were cleared from this browser.",
+      tone: "info",
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   async function handleShare() {
     if (!scenario) return;
     const encoded = encodeScenario(scenario);
-    const url = `${window.location.origin}${window.location.pathname}?s=${encoded}`;
+    const url = `${window.location.origin}/compare?s=${encoded}`;
     window.history.replaceState({}, "", url);
     let copied = false;
     try {
@@ -252,11 +285,13 @@ export function AidAtlasApp() {
         copied = false;
       }
     }
-    showToast(
-      copied
-        ? "Share link copied. It includes the profile numbers you entered."
-        : "Share link is ready in your address bar.",
-    );
+    pushToast({
+      title: copied ? "Share link copied" : "Share link ready",
+      description: copied
+        ? "It includes the profile numbers you entered."
+        : "The link is in your address bar.",
+      tone: "success",
+    });
   }
 
   function handlePrint() {
@@ -265,52 +300,121 @@ export function AidAtlasApp() {
 
   function handleRetry() {
     setReloadNonce((value) => value + 1);
+    pushToast({
+      title: "Retrying plan request",
+      description: "Reaching GradBuddy for the latest result.",
+      tone: "info",
+    });
   }
 
   if (!hydrated) {
     return (
-      <div className="app-boot" role="status" aria-live="polite">
-        <AtlasMark />
-        <LoaderCircle className="spin" size={20} aria-hidden="true" />
-        <span>Opening AidAtlas...</span>
-      </div>
+      <main className="compare-page">
+        <div className="app-boot" role="status" aria-live="polite">
+          <span className="boot-mark" aria-hidden="true" />
+          <LoaderCircle className="spin" size={20} aria-hidden="true" />
+          <span>Opening AidAtlas...</span>
+        </div>
+      </main>
     );
   }
 
   return (
-    <>
-      {scenario ? (
-        <ComparisonView
-          scenario={scenario}
-          states={states}
-          onEditProfile={openEditProfile}
-          onEditOffer={openEditOffer}
-          onShare={handleShare}
-          onPrint={handlePrint}
-          onReset={handleReset}
-          onRetry={handleRetry}
-        />
-      ) : (
-        <Landing onStart={openFirstRun} onSample={handleSample} />
-      )}
+    <main className="compare-page">
+      <AnimatePresence mode="wait" initial={false}>
+        {scenario ? (
+          <ComparisonView
+            key="comparison"
+            scenario={scenario}
+            states={states}
+            onEditProfile={openEditProfile}
+            onEditOffer={openEditOffer}
+            onShare={handleShare}
+            onPrint={handlePrint}
+            onReset={handleReset}
+            onRetry={handleRetry}
+          />
+        ) : (
+          <motion.section
+            key="empty"
+            className="compare-empty"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="compare-empty-copy">
+              <span className="hero-eyebrow">
+                <Sparkles size={14} aria-hidden="true" />
+                Your comparison starts here
+              </span>
+              <h1>
+                See the real number behind every college offer.
+              </h1>
+              <p>
+                Add one shared profile, bring up to four college offers, and
+                compare real GradBuddy loan plans side by side. No account and
+                nothing saved on our servers.
+              </p>
+              <div className="hero-actions">
+                <button
+                  type="button"
+                  className="btn btn-primary btn-large"
+                  onClick={openFirstRun}
+                >
+                  Build my comparison
+                  <ArrowRight size={18} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-large"
+                  onClick={handleSample}
+                >
+                  <Play size={16} aria-hidden="true" />
+                  Load a live sample
+                </button>
+              </div>
+              <ul className="hero-trust">
+                <li>
+                  <ShieldCheck size={15} aria-hidden="true" />
+                  No account needed
+                </li>
+                <li>
+                  <BadgeCheck size={15} aria-hidden="true" />
+                  Real GradBuddy plans
+                </li>
+              </ul>
+            </div>
+            <div className="compare-empty-panel">
+              <div className="empty-panel-head">
+                <span className="stage-number">01</span>
+                <Layers size={19} aria-hidden="true" />
+              </div>
+              <h2>What you will see</h2>
+              <ul>
+                <li>Total borrowed for each offer</li>
+                <li>Lowest fixed monthly payment</li>
+                <li>Total repaid and debt-free year</li>
+                <li>A signed GradBuddy plan link for every card</li>
+              </ul>
+            </div>
+          </motion.section>
+        )}
+      </AnimatePresence>
 
-      {drawer.open ? (
-        <PlanDrawer
-          key={`${drawer.tab}-${drawer.offerId ?? "none"}-${drawer.firstRun}`}
-          initialScenario={scenario ?? BLANK_SCENARIO}
-          initialTab={drawer.tab}
-          focusOfferId={drawer.offerId}
-          isFirstRun={drawer.firstRun}
-          onClose={closeDrawer}
-          onSave={handleSaveDrawer}
-        />
-      ) : null}
-
-      {toast ? (
-        <div className="toast" role="status" aria-live="polite" key={toast.id}>
-          {toast.message}
-        </div>
-      ) : null}
-    </>
+      <AnimatePresence>
+        {drawer.open ? (
+          <PlanDrawer
+            key={`${drawer.tab}-${drawer.offerId ?? "none"}-${drawer.firstRun}`}
+            initialScenario={scenario ?? BLANK_SCENARIO}
+            initialTab={drawer.tab}
+            focusOfferId={drawer.offerId}
+            isFirstRun={drawer.firstRun}
+            onClose={closeDrawer}
+            onSave={handleSaveDrawer}
+          />
+        ) : null}
+      </AnimatePresence>
+    </main>
   );
 }
