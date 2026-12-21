@@ -3,7 +3,7 @@
 Status: submitted on Devpost; this file holds the copy for the next update after
 the brand refresh is approved. It reflects the deep navy, electric blue, sky
 blue, and sparing orange brand system, Inter typography, the provided logo, an
-icon-free interface, a clean home hero background video, clean /compare URLs,
+icon-free interface, an on-brand hero image, clean /compare URLs,
 and PDF report download.
 
 Public project page: https://devpost.com/software/aidatlas-ojpwbt

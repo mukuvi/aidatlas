@@ -25,8 +25,8 @@ https://getaidatlas.vercel.app.
   electric blue (#018AF6), sky blue (#19B0FB), and sparing orange (#FD8002)
   accents. White and light blue-grey sections use subtle borders and shadows,
   self-hosted Inter typography, and a deep navy footer.
-- The home hero uses a lightweight looping background video with a reduced
-  motion poster fallback.
+- The home hero uses an optimized on-brand image with a deep navy gradient
+  overlay for text contrast.
 - The home headline uses a typed text animation without a blinking cursor.
 - The header opens a full-screen mobile menu that slides in from right to left.
 - Numbers use tabular figures and `AnimatedNumber` count-up formatting.
@@ -108,7 +108,7 @@ cards, prioritizing a no-plan warning when one exists.
   includes the profile numbers so the receiver can rerun the same comparison.
   The UI warns about this when sharing.
 - The Download PDF action uses jsPDF in the browser to generate a clean report
-  with embedded Inter fonts, the AidAtlas logo, comparison metrics, insights,
+  with embedded Poppins fonts, the AidAtlas logo, comparison metrics, insights,
   and offer details. It does not include the page URL or browser headers.
 - On `/compare`, the address bar is cleaned to `/compare` after loading the
   sample, local scenario, or shared scenario, so the long encoded URL is never
@@ -118,7 +118,7 @@ cards, prioritizing a no-plan warning when one exists.
 
 ## PDF reports
 
-`lib/pdf.ts` runs client side with jsPDF. It embeds the Inter regular and
+`lib/pdf.ts` runs client side with jsPDF. It embeds the Poppins regular and
 semibold TTF files plus `public/logo-pdf.png`, draws the student profile,
 offer comparison table, key insights, and offer details, and paginates only
 when needed. The report does not include the page URL, and the browser print

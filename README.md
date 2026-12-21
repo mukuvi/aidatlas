@@ -49,11 +49,11 @@ and the counselors or mentors who sit with them.
   matches the numbers in AidAtlas.
 - **Share or download a report.** Share links encode the scenario in the URL
   while the visible `/compare` address stays clean. The Download PDF action
-  builds a one or two page report with the AidAtlas logo, Inter typography,
+  builds a one or two page report with the AidAtlas logo, Poppins typography,
   comparison table, key insights, and offer details, and no browser URL.
 - **Multi-page product site:** dedicated Home, Compare, How it works, and Privacy pages with a shared navigation and footer.
 - **Smooth, accessible motion:** Framer Motion page transitions, scroll reveals, animated numbers, animated chart bars, drawer springs, and a toast notification system, all respecting reduced motion.
-- **Premium brand presentation:** deep navy, electric blue, sky blue, and sparing orange accents match the logo. White and light blue-grey sections use Inter typography, an icon-free interface, subtle shadows, a deep navy footer, and a full-screen mobile menu that slides in from the right. The home hero uses a lightweight looping background video with a poster fallback for reduced motion. The layout is responsive for phones, tablets, and desktops with metadata, Open Graph image, sitemap, robots rules, manifest, and structured data.
+- **Premium brand presentation:** deep navy, electric blue, sky blue, and sparing orange accents match the logo. White and light blue-grey sections use Inter typography, an icon-free interface, subtle shadows, a deep navy footer, and a full-screen mobile menu that slides in from the right. The home hero uses an optimized on-brand hero image with a deep navy gradient for readable text. The layout is responsive for phones, tablets, and desktops with metadata, Open Graph image, sitemap, robots rules, manifest, and structured data.
 
 ![AidAtlas comparison results](public/screenshots/comparison.png)
 
@@ -100,7 +100,7 @@ The GradBuddy docs are at https://uat.gradbuddy.io/developers.
 - **API proxy:** Next.js route handlers for `/api/plan`, `/api/colleges`,
   `/api/colleges/[unitId]/majors`, and `/api/health`
 - **UI:** custom brand system using deep navy, electric blue, sky blue, and
-  sparing orange accents, self-hosted Inter fonts, an icon-free interface,
+  sparing orange accents, self-hosted Inter fonts on the site and Poppins for PDF reports, an icon-free interface,
   custom accessible charts and tables, and responsive layouts at every
   breakpoint
 - **SEO:** metadata, canonical URLs, Open Graph and Twitter cards, JSON-LD,
