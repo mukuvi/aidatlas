@@ -118,7 +118,7 @@ export function CollegePicker({
         </div>
       ) : null}
       {results.length > 0 ? (
-        <ul className="picker-list" role="listbox" aria-label="College results">
+        <ul className="picker-list" role="listbox" aria-label="College results" data-lenis-prevent>
           {results.map((college) => (
             <li key={college.unit_id} role="option" aria-selected={false}>
               <button

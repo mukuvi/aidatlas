@@ -72,6 +72,19 @@ export default function PrivacyPage() {
   return (
     <main className="subpage">
       <section className="subpage-hero subpage-hero-arcs">
+        <video
+          className="subpage-video-bg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/backgrounds/horizon-arcs-poster.jpg"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src="/backgrounds/horizon-arcs.mp4" type="video/mp4" />
+        </video>
         <div className="subpage-hero-inner">
           <h1 className="subpage-title">
             Your numbers are{" "}

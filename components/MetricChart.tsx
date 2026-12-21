@@ -160,7 +160,7 @@ export function MetricChart({ items }: { items: ComparisonItem[] }) {
 
       <details className="chart-table-details">
         <summary>View this chart as a table</summary>
-        <div className="table-scroll">
+        <div className="table-scroll" data-lenis-prevent>
           <table className="data-table">
             <thead>
               <tr>

@@ -29,16 +29,32 @@ export function HomePage() {
   return (
     <main className="home-page">
       <section className="home-hero">
-        <img
-          className="home-hero-bg"
-          src="/backgrounds/campus-globe.gif"
-          alt=""
-          width={552}
-          height={309}
-          fetchPriority="high"
-          decoding="async"
-          aria-hidden="true"
-        />
+        {reduce ? (
+          <img
+            className="home-hero-bg"
+            src="/backgrounds/campus-globe-poster.jpg"
+            alt=""
+            width={1600}
+            height={900}
+            fetchPriority="high"
+            decoding="async"
+            aria-hidden="true"
+          />
+        ) : (
+          <video
+            className="home-hero-bg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster="/backgrounds/campus-globe-poster.jpg"
+            aria-hidden="true"
+            tabIndex={-1}
+          >
+            <source src="/backgrounds/campus-globe.mp4" type="video/mp4" />
+          </video>
+        )}
         <div className="home-hero-scrim" aria-hidden="true" />
         <div className="home-hero-inner home-hero-inner-single">
           <motion.div

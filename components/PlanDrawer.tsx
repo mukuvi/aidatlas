@@ -240,7 +240,7 @@ export function PlanDrawer({
           </button>
         </div>
 
-        <div className="drawer-body">
+        <div className="drawer-body" data-lenis-prevent>
           {tab === "profile" ? (
             <div className="profile-step">
               <div className="profile-step-intro">
@@ -369,17 +369,6 @@ export function PlanDrawer({
                 </label>
               </div>
 
-              <div className="privacy-callout">
-                <div>
-                  <strong>Your numbers stay in your browser</strong>
-                  <p>
-                    AidAtlas sends them to GradBuddy only to calculate a plan,
-                    and we do not save your profile or income on our server.
-                    Share links encode this profile so the comparison can
-                    reopen, so only share them with people you trust.
-                  </p>
-                </div>
-              </div>
             </div>
           ) : (
             <div className="offers-step">

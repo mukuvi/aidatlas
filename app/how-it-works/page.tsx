@@ -112,6 +112,19 @@ export default function HowItWorksPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <section className="subpage-hero subpage-hero-orbit">
+        <video
+          className="subpage-video-bg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/backgrounds/global-orbit-poster.jpg"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src="/backgrounds/global-orbit.mp4" type="video/mp4" />
+        </video>
         <div className="subpage-hero-inner">
           <h1 className="subpage-title">
             From confusing letters to a plan you can{" "}

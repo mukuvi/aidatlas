@@ -158,6 +158,7 @@ export function MajorPicker({
               className="picker-list picker-list-majors"
               role="listbox"
               aria-label="Major results"
+              data-lenis-prevent
             >
               {filtered.map((major) => {
                 const isSelected =

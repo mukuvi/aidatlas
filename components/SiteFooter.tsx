@@ -5,6 +5,19 @@ import { DynamicYear } from "./DynamicYear";
 export function SiteFooter() {
   return (
     <footer className="site-footer">
+      <video
+        className="footer-video-bg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster="/backgrounds/earth-horizon-poster.jpg"
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        <source src="/backgrounds/earth-horizon.mp4" type="video/mp4" />
+      </video>
       <div className="footer-glow" aria-hidden="true" />
       <div className="footer-inner">
         <div className="footer-brand">

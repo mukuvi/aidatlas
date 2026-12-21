@@ -362,7 +362,7 @@ export function OfferCard({
             {collegeYears.length > 0 ? (
               <div className="detail-block">
                 <h4>Year by year</h4>
-                <div className="table-scroll">
+                <div className="table-scroll" data-lenis-prevent>
                   <table className="data-table data-table-compact">
                     <caption className="sr-only">
                       Estimated yearly costs for {offer.college.name}

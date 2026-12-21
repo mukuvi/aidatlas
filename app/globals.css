@@ -7842,3 +7842,269 @@ html {
 .data-table tbody tr + tr td {
   padding-top: 4px;
 }
+
+/* ==========================================================================
+   Video backdrops, 100vh hero, per-letter headline, orange actions, mobile footer
+   ========================================================================== */
+
+.subpage-video-bg,
+.footer-video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.subpage-video-bg {
+  z-index: 0;
+}
+
+.subpage-hero-orbit::before {
+  background-image: url("/backgrounds/global-orbit-poster.jpg");
+}
+
+.subpage-hero-arcs::before {
+  background-image: url("/backgrounds/horizon-arcs-poster.jpg");
+}
+
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.footer-video-bg {
+  z-index: 0;
+  opacity: 0.55;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 21, 72, 0.82) 0%, rgba(0, 21, 72, 0.92) 65%, #001548 100%);
+}
+
+.footer-inner,
+.footer-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+/* Landing hero fills the first viewport and keeps both actions visible */
+
+.home-hero {
+  min-height: calc(100vh - 70px);
+  min-height: calc(100svh - 70px);
+  display: flex;
+  align-items: center;
+  padding: 58px 24px 96px;
+}
+
+.home-hero-bg {
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.home-hero-inner-single {
+  display: flex;
+  align-items: center;
+  min-height: 0;
+}
+
+/* Per-letter wave animation */
+
+.headline-line {
+  display: block;
+  overflow: visible;
+}
+
+.headline-word {
+  display: inline-block;
+  white-space: nowrap;
+  margin-right: 0.22em;
+}
+
+.headline-letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: headline-wave 3.1s ease-in-out infinite;
+  animation-delay: calc(var(--letter-order) * 0.055s);
+}
+
+.headline-letter-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@keyframes headline-wave {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-1.4deg);
+  }
+}
+
+/* Orange prioritized buttons, no border colors */
+
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-glass,
+.btn-ghost {
+  border: 0 !important;
+}
+
+.btn-primary {
+  background: var(--orange) !important;
+  color: var(--navy) !important;
+  box-shadow: 0 12px 26px -14px rgba(253, 128, 2, 0.55);
+}
+
+.btn-primary:hover {
+  background: var(--orange) !important;
+  filter: brightness(1.06);
+  box-shadow: 0 16px 30px -15px rgba(253, 128, 2, 0.55);
+}
+
+.btn-secondary,
+.btn-glass {
+  background: #ffffff !important;
+  color: var(--navy) !important;
+  box-shadow: 0 10px 22px -18px rgba(0, 21, 72, 0.25);
+}
+
+.btn-secondary:hover,
+.btn-glass:hover {
+  background: var(--bg) !important;
+}
+
+.home-hero .btn-primary {
+  background: var(--orange) !important;
+  color: var(--navy) !important;
+}
+
+.home-hero .btn-secondary {
+  background: rgba(253, 128, 2, 0.14) !important;
+  color: var(--orange) !important;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.home-hero .btn-secondary:hover {
+  background: rgba(253, 128, 2, 0.22) !important;
+}
+
+.workflow-panel .btn-primary,
+.cta-panel .btn-primary {
+  background: var(--orange) !important;
+  color: var(--navy) !important;
+}
+
+.workflow-panel .btn-secondary,
+.cta-panel .btn-secondary {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  box-shadow: none;
+}
+
+/* No border colors on dark cards or drawers */
+
+.workflow-point {
+  border: 0 !important;
+}
+
+.mobile-menu-overlay {
+  border-top: 0 !important;
+}
+
+.plan-drawer {
+  border: 0 !important;
+}
+
+.preview-panel {
+  border: 0 !important;
+}
+
+/* Let offer card text breathe and wrap cleanly */
+
+.offer-card {
+  padding: 26px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.offer-card-head h3,
+.offer-main strong,
+.offer-main em,
+.offer-metrics dt,
+.offer-metrics dd,
+.offer-lead,
+.plan-banner p,
+.plan-banner strong {
+  overflow-wrap: anywhere;
+}
+
+.offer-metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.offer-badges {
+  row-gap: 6px;
+}
+
+/* Mobile footer uses flex columns */
+
+@media (max-width: 680px) {
+  .home-hero {
+    min-height: calc(100vh - 61px);
+    min-height: calc(100svh - 61px);
+    padding: 42px 18px 82px;
+  }
+
+  .home-hero-bg {
+    object-position: 62% center;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 20px;
+  }
+
+  .footer-brand {
+    flex: 1 1 100%;
+  }
+
+  .footer-column {
+    flex: 1 1 calc(50% - 10px);
+    min-width: 0;
+  }
+
+  .footer-notes {
+    flex: 1 1 100%;
+  }
+
+  .footer-column a {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headline-letter {
+    animation: none !important;
+  }
+
+  .subpage-video-bg,
+  .footer-video-bg {
+    display: none;
+  }
+}
