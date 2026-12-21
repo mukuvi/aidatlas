@@ -1,10 +1,7 @@
 # Devpost submission copy
 
-Status: submitted on Devpost; this file holds the copy for the next update after
-the brand refresh is approved. It reflects the deep navy, electric blue, sky
-blue, and sparing orange brand system, Inter typography, the provided logo, an
-icon-free interface, an on-brand hero image, clean /compare URLs,
-and PDF report download.
+Status: submitted on Devpost. This file tracks the current copy for the AidAtlas
+project, including the brand refresh, new screenshots, and new demo video.
 
 Public project page: https://devpost.com/software/aidatlas-ojpwbt
 
@@ -27,7 +24,7 @@ James Ngandu (@mukuvi), solo. One team member, same division.
 ## "Try it out" links
 
 - Live demo: https://getaidatlas.vercel.app
-- Demo video, YouTube unlisted: https://youtu.be/Ph6TiVXtl2M
+- Demo video, YouTube unlisted: https://youtu.be/jAzqeur92Pc
 - Demo video, direct MP4: https://getaidatlas.vercel.app/aidatlas-demo.mp4
 - GitHub repository: https://github.com/mukuvi/aidatlas
 - GradBuddy API docs: https://uat.gradbuddy.io/developers
@@ -47,16 +44,20 @@ Up to 25 tags, each 64 characters or fewer:
 8. Node.js
 9. CSS
 10. jsPDF
-11. Framer Motion
-12. Vitest
-13. Playwright
-14. GitHub Actions
-15. SEO
+11. Inter
+12. Poppins
+13. Manrope
+14. Framer Motion
+15. Lenis
+16. Vitest
+17. Playwright
+18. GitHub Actions
+19. SEO
 
 ## Project story
 
 **Live demo:** https://getaidatlas.vercel.app
-**Demo video:** https://youtu.be/Ph6TiVXtl2M
+**Demo video:** https://youtu.be/jAzqeur92Pc
 **Code:** https://github.com/mukuvi/aidatlas
 
 ## Inspiration
@@ -74,15 +75,15 @@ AidAtlas turns up to four college and major offers into a side-by-side compariso
 - Add up to four offers and optionally add outside scholarships to any offer.
 - See each plan's total borrowed, lowest fixed monthly payment, total repaid, yearly aid, and debt-free year.
 - Compare offers with an accessible chart that switches between borrowed, repaid, monthly payment, and yearly aid.
-- Read automatic insights such as lowest borrowing, lowest monthly payment, where paying minimums costs more, and a warning when an offer has no workable plan.
+- Read clear insights such as lowest borrowing, lowest monthly payment, where paying minimums costs more, and a warning when an offer has no workable plan.
 - Open the signed GradBuddy plan for every offer.
-- Share a comparison link or download a clean PDF report with the logo, comparison table, insights, and offer details. The address bar stays clean on /compare.
+- Share a comparison with a short compressed link, or download a clean one-page PDF report with the logo, comparison metrics, insights, and offer details. The address bar stays clean on /compare.
 
-The product is a multi-page site with dedicated Home, Compare, How it works, and Privacy pages, a shared navigation with animated active states, a full-screen mobile menu, and a production-ready footer with an automatic copyright year.
+The product is a multi-page site with Home, Compare, How it works, and Privacy pages. It has a navy, electric blue, sky blue, and orange brand system matching the logo, full-height animated video heroes, smooth scrolling, per-letter headline motion, aligned comparison cards, a full-screen mobile menu, and a responsive compare workspace.
 
 ## How I built it
 
-AidAtlas is a Next.js 16 App Router app written in TypeScript with React 19. Validation uses Zod. Styling is a custom dark neutral CSS system with self-hosted Inter typography, the provided AidAtlas logo and PNG favicons, an icon-free interface, and custom accessible charts and tables. Framer Motion powers page transitions, scroll reveals, a typed home headline, animated numbers, chart bars, drawer springs, and toast notifications while respecting reduced motion. jsPDF generates the downloadable report with embedded Inter fonts and the AidAtlas logo.
+AidAtlas is a Next.js 16 App Router app written in TypeScript with React 19. Validation uses Zod. The visual system uses deep navy, electric blue, sky blue, and orange accents from the AidAtlas logo, with Inter body text, Manrope headings, an icon-free interface, and accessible charts and tables. Framer Motion powers page transitions, scroll reveals, a letter-by-letter headline reveal, animated numbers, chart bars, drawer springs, and toast notifications while respecting reduced motion. Lenis adds smooth scrolling. jsPDF generates the downloadable report with embedded Poppins fonts and the AidAtlas logo.
 
 The server has four route handlers:
 
@@ -91,7 +92,7 @@ The server has four route handlers:
 - GET /api/colleges/[unitId]/majors loads majors for a college and degree type.
 - GET /api/health checks the app and GradBuddy health.
 
-The browser stores the current scenario in localStorage and can encode it in a share URL under /compare. Opening a sample or editing a comparison keeps the visible /compare address clean, while copying a share link still provides a link that reopens the scenario. There is no database and no login. Plan results are cached in memory by request key so editing one offer does not recalculate the others.
+The browser stores the current scenario in localStorage and can encode it in a share URL under /compare. Share links use a compact scenario format compressed with LZ-string, which keeps links much shorter, and the visible /compare address is cleaned after loading. There is no database and no login. Plan results are cached in memory by request key so editing one offer does not recalculate the others.
 
 The site also includes SEO metadata, canonical URLs, Open Graph and Twitter cards, a 1200x630 social image, JSON-LD structured data, a sitemap, robots rules, a web manifest, and PNG favicons built from the provided logo.
 
@@ -140,9 +141,9 @@ Solo entry by James Ngandu (@mukuvi), competing in the College+ division. All wo
 
 - [x] Project name: AidAtlas
 - [x] Elevator pitch: 150 characters
-- [x] Thumbnail: public/screenshots/thumbnail.png, 3:2 ratio, updated to the branded Inter UI with the new logo
+- [x] Thumbnail: public/screenshots/thumbnail.png, 3:2 ratio, updated to the branded UI with the new logo
 - [x] Image gallery: updated comparison, editor, and mobile screenshots
-- [x] Built with tags added, including Framer Motion and SEO
+- [x] Built with tags added, including Framer Motion, Lenis, and SEO
 - [x] Try it out links: live demo, YouTube video, and GitHub
 - [x] Video demo: 2:30, Kenyan male narrator, states College+ division in first 15 seconds
 - [x] Public GitHub repository linked

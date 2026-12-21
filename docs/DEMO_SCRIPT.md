@@ -52,6 +52,6 @@ AI tools helped me draft code, tests, and documentation, and I reviewed and test
 - File: public/aidatlas-demo.mp4
 - Length: 2:30
 - YouTube channel: MUKUVI RECORDS
-- YouTube (unlisted): https://youtu.be/Ph6TiVXtl2M
+- YouTube (unlisted): https://youtu.be/jAzqeur92Pc
 - Local hosted URL: https://getaidatlas.vercel.app/aidatlas-demo.mp4
 - Devpost video field uses the YouTube link.

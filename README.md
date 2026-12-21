@@ -4,7 +4,7 @@
 
 AidAtlas helps students and families compare college aid offers by showing the real loan outcome of each choice. Instead of comparing sticker prices in a spreadsheet, you can see what you will actually borrow, pay each month, repay over time, and owe after graduation, side by side.
 
-[Live demo](https://getaidatlas.vercel.app) · [Demo video](https://youtu.be/Ph6TiVXtl2M) · [Devpost](https://devpost.com/software/aidatlas-ojpwbt) · [Repository](https://github.com/mukuvi/aidatlas)
+[Live demo](https://getaidatlas.vercel.app) · [Demo video](https://youtu.be/jAzqeur92Pc) · [Devpost](https://devpost.com/software/aidatlas-ojpwbt) · [Repository](https://github.com/mukuvi/aidatlas)
 
 ![AidAtlas home page](public/screenshots/thumbnail.png)
 

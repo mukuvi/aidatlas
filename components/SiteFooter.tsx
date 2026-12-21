@@ -51,7 +51,7 @@ export function SiteFooter() {
           >
             GitHub repository
           </a>
-          <a href="https://youtu.be/Ph6TiVXtl2M" target="_blank" rel="noreferrer">
+          <a href="https://youtu.be/jAzqeur92Pc" target="_blank" rel="noreferrer">
             Watch the demo
           </a>
         </div>

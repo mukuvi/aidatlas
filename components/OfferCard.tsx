@@ -347,7 +347,7 @@ export function OfferCard({
               <div className="detail-block">
                 <h4>Year by year</h4>
                 <div className="table-scroll" data-lenis-prevent>
-                  <table className="data-table data-table-compact">
+                  <table className="data-table data-table-compact year-table">
                     <caption className="sr-only">
                       Estimated yearly costs for {offer.college.name}
                     </caption>
@@ -407,11 +407,6 @@ export function OfferCard({
               </ul>
             </div>
 
-            <p className="detail-disclaimer">
-              Estimates only, not an official financial aid offer. Confirm
-              costs, aid, and loan terms with the college&apos;s financial aid
-              office.
-            </p>
           </motion.div>
         ) : null}
       </AnimatePresence>
