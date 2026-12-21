@@ -8636,3 +8636,24 @@ h4,
     letter-spacing: 0.03em;
   }
 }
+
+/* Flexible aligned action row across all offer cards */
+
+.offer-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.offer-card-actions .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+  text-align: center;
+}
+
+.offer-card-no-plan .offer-lead {
+  color: var(--muted);
+}
